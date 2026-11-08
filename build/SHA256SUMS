@@ -1,0 +1,5 @@
+65154ae793ae398d093d250406d2952578665286dd45f2190a286b5cb2ae8256  kernel/stm32mp257f-fota-mx.dtb
+b5af9fee67b2d2e0964224d480b5341249815e8321721f89e95af72df61b3e1f  op-tee/source/stm32mp257f-dk-ca35tdcid-ostl-rif.dtsi
+860d7df23ddd35ab84721747a7fbfb2fa9a40d27a7208aa521fcd5a32f86cb4b  op-tee/tee-header_v2-stm32mp257f-dk-ca35tdcid-ostl-optee.bin
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  op-tee/tee-pageable_v2-stm32mp257f-dk-ca35tdcid-ostl-optee.bin
+5051a0aa29ef49ee2ca90774fed12161352bf9eb4a27704fd77cccbc308ad464  op-tee/tee-pager_v2-stm32mp257f-dk-ca35tdcid-ostl-optee.bin

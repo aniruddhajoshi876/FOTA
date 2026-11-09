@@ -1,0 +1,8 @@
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_ucpd.h:356:22:LL_UCPD_Disable	16	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:7638:22:LL_RCC_UCPD1_EnableClock	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:7694:22:LL_RCC_UCPD1_DisableClock	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:7862:22:LL_RCC_UCPD1_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:7906:22:LL_RCC_UCPD1_ReleaseReset	4	static
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_ll_ucpd.c:79:13:LL_UCPD_DeInit	24	static
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_ll_ucpd.c:115:13:LL_UCPD_Init	16	static
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_ll_ucpd.c:143:6:LL_UCPD_StructInit	16	static

@@ -1,0 +1,33 @@
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_gpio.h:325:22:LL_GPIO_SetPinMode	48	static,ignoring_inline_asm
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_gpio.h:395:22:LL_GPIO_SetPinOutputType	24	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_gpio.h:466:22:LL_GPIO_SetPinSpeed	48	static,ignoring_inline_asm
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_gpio.h:540:22:LL_GPIO_SetPinPull	48	static,ignoring_inline_asm
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_gpio.h:613:22:LL_GPIO_SetAFPin_0_7	48	static,ignoring_inline_asm
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_gpio.h:690:22:LL_GPIO_SetAFPin_8_15	48	static,ignoring_inline_asm
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2082:22:LL_RCC_GPIOK_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2094:22:LL_RCC_GPIOJ_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2105:22:LL_RCC_GPIOI_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2115:22:LL_RCC_GPIOH_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2125:22:LL_RCC_GPIOG_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2135:22:LL_RCC_GPIOF_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2145:22:LL_RCC_GPIOE_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2155:22:LL_RCC_GPIOD_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2165:22:LL_RCC_GPIOC_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2175:22:LL_RCC_GPIOB_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2185:22:LL_RCC_GPIOA_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2196:22:LL_RCC_GPIOK_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2208:22:LL_RCC_GPIOJ_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2219:22:LL_RCC_GPIOI_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2229:22:LL_RCC_GPIOH_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2239:22:LL_RCC_GPIOG_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2249:22:LL_RCC_GPIOF_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2259:22:LL_RCC_GPIOE_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2269:22:LL_RCC_GPIOD_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2279:22:LL_RCC_GPIOC_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2289:22:LL_RCC_GPIOB_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:2299:22:LL_RCC_GPIOA_ReleaseReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:3451:22:LL_RCC_GPIOZ_ForceReset	4	static
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:3520:22:LL_RCC_GPIOZ_ReleaseReset	4	static
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_ll_gpio.c:112:13:LL_GPIO_DeInit	24	static
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_ll_gpio.c:206:13:LL_GPIO_Init	40	static,ignoring_inline_asm
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_ll_gpio.c:286:6:LL_GPIO_StructInit	16	static

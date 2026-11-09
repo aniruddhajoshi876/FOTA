@@ -1,0 +1,8 @@
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_i2c_ex.c:101:19:HAL_I2CEx_ConfigAnalogFilter	3
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_i2c_ex.c:145:19:HAL_I2CEx_ConfigDigitalFilter	3
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_i2c_ex.c:213:19:HAL_I2CEx_EnableWakeUp	3
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_i2c_ex.c:252:19:HAL_I2CEx_DisableWakeUp	3
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_i2c_ex.c:309:19:HAL_I2CEx_ConfigFastModePlus	4
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_i2c_ex.c:377:19:HAL_I2CEx_SetConfigAutonomousMode	3
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_i2c_ex.c:425:19:HAL_I2CEx_GetConfigAutonomousMode	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_i2c_ex.c:464:19:HAL_I2CEx_ClearConfigAutonomousMode	3

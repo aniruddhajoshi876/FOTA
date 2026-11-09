@@ -1,0 +1,11 @@
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_bus.h:7638:22:LL_RCC_UCPD1_EnableClock	1
+../Core/Src/main.c:77:5:main	1
+../Core/Src/main.c:129:6:SystemClock_Config	1
+../Core/Src/main.c:138:13:MX_ADC3_Init	3
+../Core/Src/main.c:196:13:MX_I2C1_Init	4
+../Core/Src/main.c:244:13:MX_IPCC1_Init	2
+../Core/Src/main.c:270:13:MX_RTC_Init	1
+../Core/Src/main.c:291:13:MX_UART5_Init	5
+../Core/Src/main.c:339:13:MX_UCPD1_Init	1
+../Core/Src/main.c:363:13:MX_GPIO_Init	1
+../Core/Src/main.c:437:6:Error_Handler	1

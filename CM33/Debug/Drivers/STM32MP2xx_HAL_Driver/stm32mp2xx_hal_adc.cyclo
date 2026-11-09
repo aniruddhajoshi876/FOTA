@@ -1,0 +1,72 @@
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2186:22:LL_ADC_SetCommonClock	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2249:22:LL_ADC_SetCommonPathInternalCh	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2335:26:LL_ADC_GetCommonPathInternalCh	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2375:22:LL_ADC_SetPathInternalCh	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2461:26:LL_ADC_GetPathInternalCh	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2736:22:LL_ADC_SetOffsetChannel	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2804:26:LL_ADC_GetOffsetChannel	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2838:22:LL_ADC_SetOffsetLevel	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2899:22:LL_ADC_SetOffsetSign	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2950:22:LL_ADC_SetOffsetSignedSaturation	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:2998:22:LL_ADC_SetOffsetUnsignedSaturation	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:3048:22:LL_ADC_SetGainCompensation	2
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:3168:26:LL_ADC_REG_IsTriggerSourceSWStart	2
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:3543:22:LL_ADC_REG_SetSequencerRanks	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:3935:26:LL_ADC_INJ_IsTriggerSourceSWStart	2
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:4333:22:LL_ADC_SetChannelSamplingTime	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:4486:22:LL_ADC_SetChannelSingleDiff	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:4689:22:LL_ADC_SetAnalogWDMonitChannels	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:4950:22:LL_ADC_SetAnalogWDThresholds	2
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5038:22:LL_ADC_SetAWDFilteringConfiguration	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5451:22:LL_ADC_EnableDeepPowerDown	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5474:22:LL_ADC_DisableDeepPowerDown	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5488:26:LL_ADC_IsDeepPowerDownEnabled	2
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5509:22:LL_ADC_Enable	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5529:22:LL_ADC_Disable	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5548:26:LL_ADC_IsEnabled	2
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5559:26:LL_ADC_IsDisableOngoing	2
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5685:22:LL_ADC_REG_StartConversion	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5705:22:LL_ADC_REG_StopConversion	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5721:26:LL_ADC_REG_IsConversionOngoing	2
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5857:22:LL_ADC_INJ_StopConversion	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:5873:26:LL_ADC_INJ_IsConversionOngoing	2
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:6235:22:LL_ADC_ClearFlag_AWD1	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:6246:22:LL_ADC_ClearFlag_AWD2	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:6257:22:LL_ADC_ClearFlag_AWD3	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:6595:22:LL_ADC_EnableIT_AWD1	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:6606:22:LL_ADC_EnableIT_AWD2	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:6617:22:LL_ADC_EnableIT_AWD3	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:6705:22:LL_ADC_DisableIT_AWD1	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:6716:22:LL_ADC_DisableIT_AWD2	1
+../../Drivers/STM32MP2xx_HAL_Driver/Inc/stm32mp2xx_ll_adc.h:6727:22:LL_ADC_DisableIT_AWD3	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:409:19:HAL_ADC_Init	19
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:694:19:HAL_ADC_DeInit	11
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:901:13:HAL_ADC_MspInit	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:918:13:HAL_ADC_MspDeInit	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:1198:19:HAL_ADC_Start	6
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:1330:19:HAL_ADC_Stop	4
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:1382:19:HAL_ADC_PollForConversion	14
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:1565:19:HAL_ADC_PollForEvent	13
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:1699:19:HAL_ADC_Start_IT	9
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:1903:19:HAL_ADC_Stop_IT	4
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:1954:19:HAL_ADC_Start_DMA	14
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2154:19:HAL_ADC_Stop_DMA	7
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2241:10:HAL_ADC_GetValue	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2272:9:HAL_ADC_GetSignedValue	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2293:19:HAL_ADC_StartSampling	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2315:19:HAL_ADC_StopSampling	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2332:6:HAL_ADC_IRQHandler	37
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2670:13:HAL_ADC_ConvCpltCallback	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2685:13:HAL_ADC_ConvHalfCpltCallback	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2700:13:HAL_ADC_LevelOutOfWindowCallback	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2722:13:HAL_ADC_ErrorCallback	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:2768:19:HAL_ADC_ConfigChannel	60
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:3014:19:HAL_ADC_AnalogWDGConfig	44
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:3306:10:HAL_ADC_GetState	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:3320:10:HAL_ADC_GetError	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:3350:19:ADC_ConversionStop	19
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:3482:19:ADC_Enable	7
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:3554:19:ADC_Disable	7
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:3616:6:ADC_DMAConvCplt	9
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:3694:6:ADC_DMAHalfConvCplt	1
+C:/Users/aniru/OneDrive - McGill University/mfe/FOTA/Drivers/STM32MP2xx_HAL_Driver/Src/stm32mp2xx_hal_adc.c:3712:6:ADC_DMAError	1

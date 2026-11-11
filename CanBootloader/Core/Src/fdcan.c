@@ -200,6 +200,9 @@ HAL_StatusTypeDef fdcan1_tx(uint8_t* iData, uint32_t iId, uint8_t iLen)
 }
 
 
+static bool wSizeReceived = false;
+static bool wCRCReceived = false;
+
 void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 {
 	if ((RxFifo0ITs & FDCAN_IT_RX_FIFO0_NEW_MESSAGE) == 0) {return;}
@@ -211,13 +214,38 @@ void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
 
 	uint32_t wId = wRxHeader.Identifier;
 
-	if (wId == IMAGE_SIZE_ID) {gImageSize = (uint32_t)wRxData[0] | (uint32_t)wRxData[1] << 8 |
-        (uint32_t)wRxData[2] << 16 | (uint32_t)wRxData[3] << 24;}
+	if (wId == BOOTLOADER_ID) 
+  {
+    if (!wSizeReceived)
+    {
+      wSizeReceived = true;
+      gImageSize = (uint32_t)wRxData[0] | (uint32_t)wRxData[1] << 8 |
+        (uint32_t)wRxData[2] << 16 | (uint32_t)wRxData[3] << 24;
+      return;
+    }
+
+    if (!wCRCReceived)
+    {
+      wCRCReceived = true;
+      gExpectedCRC = (uint32_t)wRxData[0] | (uint32_t)wRxData[1] << 8 |
+        (uint32_t)wRxData[2] << 16 | (uint32_t)wRxData[3] << 24;
+      return;
+    }
+
+    if (wRxData[0] == 0xBEEF && wRxData[1] == 0xDEAD)
+    {
+      gImageComplete = true;
+      return;
+    }
+
+    for (int i = 0; i < wRxHeader.DataLength; i++)
+    {
+      gImageBuffer[gWriteIdx] = wRxData[i];
+      gWriteIdx++;
+    }
 
 
-
-
-
+  }
 
 }
 /* USER CODE END 1 */

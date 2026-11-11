@@ -21,6 +21,7 @@
 #include "fdcan.h"
 
 /* USER CODE BEGIN 0 */
+#include "bootloader.h"
 
 /* USER CODE END 0 */
 
@@ -198,4 +199,25 @@ HAL_StatusTypeDef fdcan1_tx(uint8_t* iData, uint32_t iId, uint8_t iLen)
   return HAL_FDCAN_AddMessageToTxFifoQ(&hfdcan1, &hdr, iData);
 }
 
+
+void HAL_FDCAN_RxFifo0Callback(FDCAN_HandleTypeDef *hfdcan, uint32_t RxFifo0ITs)
+{
+	if ((RxFifo0ITs & FDCAN_IT_RX_FIFO0_NEW_MESSAGE) == 0) {return;}
+
+	FDCAN_RxHeaderTypeDef wRxHeader;
+	uint8_t wRxData[8];
+
+	if (HAL_FDCAN_GetRxMessage(hfdcan, FDCAN_RX_FIFO0, &wRxHeader, wRxData) != HAL_OK) {return;}
+
+	uint32_t wId = wRxHeader.Identifier;
+
+	if (wId == IMAGE_SIZE_ID) {gImageSize = (uint32_t)wRxData[0] | (uint32_t)wRxData[1] << 8 |
+        (uint32_t)wRxData[2] << 16 | (uint32_t)wRxData[3] << 24;}
+
+
+
+
+
+
+}
 /* USER CODE END 1 */

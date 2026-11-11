@@ -5,7 +5,8 @@
  *      Author: aniru
  */
 
+#include "bootloader.h"
 
-
+volatile uint32_t gImageSize;
 
 

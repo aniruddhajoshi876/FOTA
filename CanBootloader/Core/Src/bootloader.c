@@ -8,7 +8,7 @@
 #include "bootloader.h"
 
 volatile uint32_t gImageSize;
-__attribute__((aligned(4))) uint8_t gImageBuffer[MAX_BUFFER_SIZE];
+__attribute__((aligned(8))) uint8_t gImageBuffer[MAX_BUFFER_SIZE];
 volatile uint32_t gExpectedCRC;
 volatile uint8_t gWriteIdx = 0;
 volatile bool gImageComplete = false;
@@ -33,15 +33,6 @@ static void jump_to_prev_application(void)
     app_reset_handler();
 }
 
-static HAL_StatusTypeDef EraseFlash(uint32_t iStartAdr, uint32_t iSize)
-{
-  FLASH_EraseInitTypeDef wEraseHandle;
-  uint32_t wPageError=0;
-
-  //the first page where you begin erasing flash
-  uint32_t start_page = (start_address - FLASH_BASE) / FLASH_PAGE_SIZE;
-
-}
 static void WriteImage(void)
 {
   __disable_irq();
@@ -55,31 +46,64 @@ static void WriteImage(void)
   }
 
   //Clear any lingering error flags from previous operations
-  // (Crucial step for STM32G4 to ensure smooth writes)
   __HAL_FLASH_CLEAR_FLAG(FLASH_FLAG_ALL_ERRORS);
 
+  HAL_FLASH_Unlock();
 
+  /* 1. Erase destination pages */
+  FLASH_EraseInitTypeDef wEraseHandle = {0};
+  uint32_t wPageError;
+
+  //the first page where you begin erasing flash
+  uint32_t start_page = (APP_START_ADDRESS - FLASH_BASE) / FLASH_PAGE_SIZE;
+
+  wEraseHandle.TypeErase = FLASH_TYPEERASE_PAGES;
+  wEraseHandle.Banks = FLASH_BANK_1;
+  wEraseHandle.Page = start_page;
+  wEraseHandle.NbPages = (gImageSize + FLASH_PAGE_SIZE - 1U) / FLASH_PAGE_SIZE;
+
+  HAL_FLASHEx_Erase(&wEraseHandle, &wPageError);
+
+  if (wPageError != 0xFFFFFFFFU) {return;}
+  uint64_t wData = UINT64_MAX;
+  uint32_t wRemaining;
+  uint32_t wCount;
+  HAL_StatusTypeDef wStatus;
+  for (int Offset; Offset < gImageSize; Offset+=8)
+  {
+	  wRemaining = gImageSize - Offset;
+	  wCount = wRemaining < 8U ? wRemaining : 8U;
+	  memcpy(&wData, &gImageBuffer[Offset], sizeof(wCount));
+	  wStatus = HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD, APP_START_ADDRESS, wData);
+
+	  if (wStatus != HAL_OK) {return;}
+  }
+
+  HAL_FLASH_Lock();
 }
 
-static void enterApplication(void)
+__attribute__((naked, noreturn)) static void jumpToApp(uint32_t iMsp, uint32_t iResetHandler)
 {
-  //set msp
-  //call reset handler
+    __asm volatile(
+        "msr msp, r0 \n"
+        "bx r1      \n"
+    );
 }
-
-
 void runBootloader(void)
 {
   static uint32_t wStartTime = 0;
-  while (!gImageComplete || HAL_GetTick() - wStartTime <= 10000)
+  while (!gImageComplete || HAL_GetTick() - wStartTime >= 10000)
   {
   }
 
-  if (!gImageComplete || gExpectedCRC != HAL_CRC_Calculate(&hcrc, (uint32_t*)gImageBuffer, gImageSize)
+  if (!gImageComplete || gExpectedCRC != HAL_CRC_Calculate(&hcrc, (uint32_t*)gImageBuffer, gImageSize))
   {
-    jump_to_prev_application();
     return;
   }
+
+  WriteImage();
+
+  jumpToApp(*(volatile uint32_t *)APP_START_ADDRESS, *(volatile uint32_t *)(APP_START_ADDRESS + 4U));
    
 
 

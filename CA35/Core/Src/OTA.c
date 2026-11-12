@@ -7,6 +7,7 @@
 #include <sys/ioctl.h>
 #include <stdint.h>
 #include <libsocketcan.h>
+#include <string.h>
 
 int fd;
 
@@ -40,13 +41,8 @@ int CAN_init(const char* iCanHandle, uint32_t iBitrate)
 
 int CAN_RX(uint8_t* iRxData, struct can_frame* iRxFrame)
 {
-  NBytes = read(fd, iRxFrame, sizeof(*iRxFrame));
+  if (read(fd, iRxFrame, sizeof(*iRxFrame) < 0)) {return 1;}
 
-  if (iRxFrame->can_dlc == 0)
-  {
-    return 1;
-  }
-  
   memcpy(iRxData, iRxFrame->data, iRxFrame->can_dlc);
   return 0;
 }
@@ -56,6 +52,7 @@ int CAN_TX(uint32_t iId, uint8_t iLen, uint8_t* iData)
   struct can_frame txFrame;
   memset(&txFrame, 0, sizeof(txFrame));
   memcpy(txFrame.data, iData, iLen);
+  txFrame.
   return write(fd, &txFrame, sizeof(struct can_frame));
 }
 
@@ -67,7 +64,7 @@ int main()
   struct socket_can;
   int fd;
   
-  if (CAN_init("can0", 1000000, &fd) < 0);
+  if (CAN_init("can0", 1000000, &fd) < 0) {return 1;}
   uint8_t* RxData;
 
   if (fd < 0) { return 1; }

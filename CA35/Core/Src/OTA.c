@@ -9,6 +9,8 @@
 #include <libsocketcan.h>
 #include <string.h>
 
+#include "../../../CanBootloader/Core/Inc/bootloader.h"
+
 int fd;
 
 int CAN_init(const char* iCanHandle, uint32_t iBitrate)
@@ -26,9 +28,9 @@ int CAN_init(const char* iCanHandle, uint32_t iBitrate)
   strcpy(ifr.ifr_name, "can0");
   ioctl(fd, SIOCGIFINDEX, &ifr);
 
-  //Populate struct sockaddr_can
+  //configure socket
   struct sockaddr_can addr;
-  memset(&addr, 0, sizeof(addr));
+  memset(&addr, 0, sizeof(addr)); 
   addr.can_family = AF_CAN;
   addr.can_ifindex = ifr.ifr_ifindex;
 
@@ -39,12 +41,9 @@ int CAN_init(const char* iCanHandle, uint32_t iBitrate)
 
 }
 
-int CAN_RX(uint8_t* iRxData, struct can_frame* iRxFrame)
+int CAN_RX(struct can_frame* iRxFrame)
 {
-  if (read(fd, iRxFrame, sizeof(*iRxFrame) < 0)) {return 1;}
-
-  memcpy(iRxData, iRxFrame->data, iRxFrame->can_dlc);
-  return 0;
+  return read(fd, iRxFrame, sizeof(*iRxFrame);
 }
 
 int CAN_TX(uint32_t iId, uint8_t iLen, uint8_t* iData)
@@ -52,27 +51,38 @@ int CAN_TX(uint32_t iId, uint8_t iLen, uint8_t* iData)
   struct can_frame txFrame;
   memset(&txFrame, 0, sizeof(txFrame));
   memcpy(txFrame.data, iData, iLen);
-  txFrame.
+  txFrame.id = iId;
+  txFrame.dlc = iLen;
   return write(fd, &txFrame, sizeof(struct can_frame));
 }
 
 int main()
 {
-
-  uint32_t NBytes;
   struct can_frame RxFrame;
   struct socket_can;
   int fd;
+  uint8_t* RxData;
+  int32_t ImageSize = 0;
+  uint8_t sizeAckId = 0x01;
   
   if (CAN_init("can0", 1000000, &fd) < 0) {return 1;}
-  uint8_t* RxData;
+  
 
   if (fd < 0) { return 1; }
+
+  bool sizeAck, ImageAck, CRCAck = false;
 
   while (1)
   {
 
-
+    while (!sizeAck)
+    {
+      CAN_TX(BOOTLOADER_ID, 4, ImageSize);
+      if (!CAN_RX(RxData, RxFrame) && RxFrame.Id == BOOTLOADER_ID && RxFrame.data == sizeAckId)
+      {
+        sizeAck = true;
+      }
+    }
 
 
   }

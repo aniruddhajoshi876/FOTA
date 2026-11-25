@@ -41,6 +41,8 @@ extern FDCAN_HandleTypeDef hfdcan1;
 void MX_FDCAN1_Init(void);
 
 /* USER CODE BEGIN Prototypes */
+HAL_StatusTypeDef configureFdcan1(void);
+HAL_StatusTypeDef fdcan1_tx(uint8_t* iData, uint32_t iId, uint8_t iLen);
 
 /* USER CODE END Prototypes */
 

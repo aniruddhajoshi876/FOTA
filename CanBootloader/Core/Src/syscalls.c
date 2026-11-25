@@ -29,6 +29,7 @@
 #include <time.h>
 #include <sys/time.h>
 #include <sys/times.h>
+#include "SEGGER_RTT.h"
 
 
 /* Variables */
@@ -77,16 +78,11 @@ __attribute__((weak)) int _read(int file, char *ptr, int len)
   return len;
 }
 
+/* printf -> SEGGER RTT channel 0 (view with J-Link RTT Viewer) */
 __attribute__((weak)) int _write(int file, char *ptr, int len)
 {
   (void)file;
-  int DataIdx;
-
-  for (DataIdx = 0; DataIdx < len; DataIdx++)
-  {
-    __io_putchar(*ptr++);
-  }
-  return len;
+  return (int)SEGGER_RTT_Write(0, ptr, (unsigned)len);
 }
 
 int _close(int file)

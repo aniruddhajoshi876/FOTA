@@ -28,6 +28,7 @@
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
 #include "SEGGER_RTT.h"
+#include "mcp2515.h"
 
 /* USER CODE END Includes */
 
@@ -46,6 +47,11 @@
  * Set back to 0 for normal operation. */
 #define CAN_POLARITY_TEST 0
 
+/* MCP2515 crystal frequency: must match the crystal on the board (often 8 or 16 MHz).
+ * 1 Mbit/s needs a 16 MHz crystal; with 8 MHz the max is 500 kbit/s. */
+#define MCP2515_OSC_HZ   16000000UL
+#define CAN_BITRATE      500000UL
+
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -56,6 +62,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+static MCP2515_Handle hmcp = { &hspi1, MCP_CS_GPIO_Port, MCP_CS_Pin, MCP2515_OSC_HZ };
 
 /* USER CODE END PV */
 
@@ -67,6 +74,55 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+/* The MCP2515 has no LEC register: it detects bit/stuff/form/CRC/ACK errors
+ * but only reports "TX error" (TXERR) plus the TEC/REC counters. This infers
+ * the most likely error type from how the counters behave (ISO 11898-1 rules):
+ *  - ACK error: TEC +8 per attempt up to 128, then frozen at 128 while error
+ *    passive (an error-passive transmitter does not count ACK errors further).
+ *  - Bit/stuff/form errors on our own TX: TEC keeps climbing past 128 to bus-off.
+ *  - REC rising: errors in frames received from other nodes (bit-rate mismatch,
+ *    noise, bad termination). */
+static void print_inferred_error(uint8_t tec, uint8_t rec, uint8_t eflg, uint8_t txbctrl)
+{
+  static uint8_t prevTec = 0, prevRec = 0;
+  const char *lec;
+
+  if (eflg & MCP2515_EFLG_TXBO)
+  {
+    lec = "BUS-OFF: repeated bit/stuff/form errors on TX (wiring, CANH/CANL swap, bit rate)";
+  }
+  else if ((txbctrl & MCP2515_TXB_TXERR) == 0U)
+  {
+    lec = (txbctrl & MCP2515_TXB_MLOA) ? "None (lost arbitration to a higher-priority frame)" : "None";
+  }
+  else if (tec == 128U && tec == prevTec && rec == prevRec)
+  {
+    lec = "ACK error (NACK): frame sent but no node acknowledged it";
+  }
+  else if (tec > 128U || (tec > prevTec && rec > prevRec))
+  {
+    lec = "Bit/stuff/form error: bus disturbed (bit-rate mismatch, noise, termination)";
+  }
+  else if (tec > prevTec && rec == prevRec)
+  {
+    lec = "Likely ACK error (TEC rising, no RX errors)";
+  }
+  else
+  {
+    lec = "TX error, type unknown";
+  }
+
+  if (rec > prevRec)
+  {
+    printf("RX errors increasing (+%u): bit-rate mismatch or noise from other nodes\r\n",
+           (unsigned)(rec - prevRec));
+  }
+  printf("Inferred LEC: %s\r\n", lec);
+
+  prevTec = tec;
+  prevRec = rec;
+}
 
 /* USER CODE END 0 */
 
@@ -134,8 +190,26 @@ int main(void)
   }
 #endif
 
-  configureFdcan1();
+  {
+    MCP2515_Status st = MCP2515_Init(&hmcp, CAN_BITRATE, MCP2515_MODE_NORMAL);
 
+    if (MCP2515_Detect(&hmcp))
+    {
+      printf("MCP2515 detected\r\n");
+    }
+    else
+    {
+      printf("MCP2515 NOT detected - check SPI wiring, CS (PB6) and power\r\n");
+    }
+
+    if (st != MCP2515_OK)
+    {
+      printf("MCP2515 init failed: %d\r\n", (int)st);
+      Error_Handler();
+    }
+    printf("MCP2515 init OK (%lu bit/s, %lu Hz crystal)\r\n",
+           (unsigned long)CAN_BITRATE, (unsigned long)MCP2515_OSC_HZ);
+  }
 
   /* USER CODE END 2 */
 
@@ -146,94 +220,81 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	  if (HAL_OK == fdcan1_tx((uint8_t[]){0x01, 0x02, 0x03}, 0x03, 3))
-	  {
-	      uint32_t mask = HAL_FDCAN_GetLatestTxFifoQRequestBuffer(&hfdcan1);
-	      uint32_t start = HAL_GetTick();
+    MCP2515_Frame tx = { .id = 0x03, .extended = false, .rtr = false,
+                         .dlc = 3, .data = { 0x01, 0x02, 0x03 } };
+    MCP2515_Status st = MCP2515_Transmit(&hmcp, &tx);
 
-	      while ((FDCAN1->TXBRP & mask) && (HAL_GetTick() - start < 100))
-	      {
-	      }
+    if (st == MCP2515_OK)
+    {
+      uint8_t status = 0;
+      uint32_t start = HAL_GetTick();
+      const uint8_t txReq = MCP2515_STAT_TX0REQ | MCP2515_STAT_TX1REQ | MCP2515_STAT_TX2REQ;
 
-	      if (FDCAN1->TXBTO & mask)
-	      {
-	          printf("Transmitted successfully\r\n");
-	      }
-	      else
-	      {
-	          printf("Transmission failed or timed out\r\n");
-	      }
-	  }
-	  else
-	  {
-	      printf("Failed to queue message\r\n");
-	  }
+      do
+      {
+        MCP2515_ReadStatus(&hmcp, &status);
+      } while ((status & txReq) && (HAL_GetTick() - start < 100));
 
-	  uint32_t psr = FDCAN1->PSR;
-	  uint32_t ecr = FDCAN1->ECR;
+      if (status & txReq)
+      {
+        printf("Transmission failed or timed out\r\n");
+        MCP2515_AbortAll(&hmcp);   /* free the buffer so the next attempt can queue */
+      }
+      else
+      {
+        printf("Transmitted successfully\r\n");
+      }
+    }
+    else
+    {
+      printf("Failed to queue message (%d)\r\n", (int)st);
+    }
 
-	  printf("LEC: %lu\r\n", (unsigned long)(psr & 0x7));
+    {
+      uint8_t tec = 0, rec = 0, eflg = 0, intf = 0, canstat = 0, txb0 = 0;
+      uint8_t cnf[3] = { 0 };   /* CNF3, CNF2, CNF1 */
 
-	  printf("TXBTO: 0x%lX, TXBRP: 0x%lX\r\n",
-	         (unsigned long)FDCAN1->TXBTO,
-	         (unsigned long)FDCAN1->TXBRP);
+      MCP2515_GetErrorCounters(&hmcp, &tec, &rec);
+      MCP2515_GetErrorFlags(&hmcp, &eflg);
+      MCP2515_GetInterrupts(&hmcp, &intf);
+      MCP2515_ReadRegister(&hmcp, MCP2515_CANSTAT, &canstat);
+      MCP2515_ReadRegister(&hmcp, MCP2515_TXB0CTRL, &txb0);
+      MCP2515_ReadRegisters(&hmcp, MCP2515_CNF3, cnf, 3);
 
-	  printf("PSR: 0x%lX, CCCR: 0x%lX\r\n",
-	         (unsigned long)psr,
-	         (unsigned long)FDCAN1->CCCR);
+      printf("TEC: %u, REC: %u\r\n", tec, rec);
+      printf("EFLG: 0x%02X (bus off: %u, TX passive: %u, RX passive: %u)\r\n",
+             eflg, (eflg & MCP2515_EFLG_TXBO) != 0, (eflg & MCP2515_EFLG_TXEP) != 0,
+             (eflg & MCP2515_EFLG_RXEP) != 0);
+      printf("CANSTAT: 0x%02X (mode 0x%02X), CANINTF: 0x%02X\r\n",
+             canstat, canstat & MCP2515_CANSTAT_OPMOD_MASK, intf);
+      printf("TXB0CTRL: 0x%02X (TXREQ %u, TXERR %u, MLOA %u, ABTF %u)\r\n", txb0,
+             (txb0 & MCP2515_TXB_TXREQ) != 0, (txb0 & MCP2515_TXB_TXERR) != 0,
+             (txb0 & MCP2515_TXB_MLOA) != 0, (txb0 & MCP2515_TXB_ABTF) != 0);
 
-	  printf("TEC: %lu, REC: %lu\r\n",
-	         (unsigned long)(ecr & 0xFF),
-	         (unsigned long)((ecr >> 8) & 0x7F));
+      /* Actual bit timing as programmed in the MCP2515 */
+      {
+        uint32_t brp  = (cnf[2] & 0x3FU) + 1U;
+        uint32_t sjw  = ((cnf[2] >> 6) & 0x03U) + 1U;
+        uint32_t prop = (cnf[1] & 0x07U) + 1U;
+        uint32_t ps1  = ((cnf[1] >> 3) & 0x07U) + 1U;
+        uint32_t ps2  = (cnf[0] & 0x07U) + 1U;
+        uint32_t ntq  = 1U + prop + ps1 + ps2;
+        uint32_t bps  = MCP2515_OSC_HZ / (2U * brp * ntq);
 
-	  printf("Bus off: %lu\r\n",
-	         (unsigned long)((psr >> 7) & 1));
+        printf("CNF1: 0x%02X, CNF2: 0x%02X, CNF3: 0x%02X\r\n", cnf[2], cnf[1], cnf[0]);
+        printf("HW timing: BRP=%lu PROP=%lu PS1=%lu PS2=%lu SJW=%lu -> %lu bit/s, SP=%lu%%\r\n",
+               (unsigned long)brp, (unsigned long)prop, (unsigned long)ps1,
+               (unsigned long)ps2, (unsigned long)sjw, (unsigned long)bps,
+               (unsigned long)((100U * (1U + prop + ps1)) / ntq));
+      }
 
-	  printf("ACT: %lu\r\n",
-	         (unsigned long)((psr >> 3) & 0x3));
+      print_inferred_error(tec, rec, eflg, txb0);
+      printf("INT pin (PB4): %d\r\n", HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_4));
+    }
 
-	  printf("RX pin (PA11): %d\r\n",
-	         HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_11));
+    printf("-------------------------\r\n");
 
-	  printf("TX pin (PA12): %d\r\n",
-	         HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_12));
-
-	  printf("3v3 pin: %d\r\n",
-	         HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_4));
-
-	  printf("Prescaler: %lu\r\n", hfdcan1.Init.NominalPrescaler);
-	  printf("TimeSeg1: %lu\r\n", hfdcan1.Init.NominalTimeSeg1);
-	  printf("TimeSeg2: %lu\r\n", hfdcan1.Init.NominalTimeSeg2);
-	  printf("SJW: %lu\r\n", hfdcan1.Init.NominalSyncJumpWidth);
-
-	  printf("FDCAN clock: %lu Hz\r\n",
-	         HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_FDCAN));
-
-	  {
-	      /* Actual bit timing as programmed in hardware (not the HAL struct) */
-	      uint32_t ckdiv = FDCAN_CONFIG->CKDIV & 0xFU;
-	      uint32_t nbtp  = FDCAN1->NBTP;
-	      uint32_t div   = (ckdiv == 0U) ? 1U : (2U * ckdiv);
-	      uint32_t brp   = ((nbtp >> 16) & 0x1FFU) + 1U;
-	      uint32_t tseg1 = ((nbtp >> 8)  & 0xFFU)  + 1U;
-	      uint32_t tseg2 = ( nbtp        & 0x7FU)  + 1U;
-	      uint32_t sjw   = ((nbtp >> 25) & 0x7FU)  + 1U;
-	      uint32_t ntq   = 1U + tseg1 + tseg2;
-	      uint32_t bps   = HAL_RCCEx_GetPeriphCLKFreq(RCC_PERIPHCLK_FDCAN) / div / brp / ntq;
-
-	      printf("CKDIV: %lu (/%lu), NBTP: 0x%08lX\r\n",
-	             (unsigned long)ckdiv, (unsigned long)div, (unsigned long)nbtp);
-	      printf("HW timing: BRP=%lu TSEG1=%lu TSEG2=%lu SJW=%lu -> %lu bit/s, SP=%lu%%\r\n",
-	             (unsigned long)brp, (unsigned long)tseg1, (unsigned long)tseg2,
-	             (unsigned long)sjw, (unsigned long)bps,
-	             (unsigned long)((100U * (1U + tseg1)) / ntq));
-	      printf("DAR (auto-retx disabled): %lu\r\n",
-	             (unsigned long)((FDCAN1->CCCR >> 6) & 1U));
-	  }
-
-	  printf("-------------------------\r\n");
-
-	  HAL_Delay(500);
+    HAL_Delay(500);
   }
   /* USER CODE END 3 */
 }

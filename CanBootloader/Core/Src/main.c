@@ -62,7 +62,6 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-static MCP2515_Handle hmcp = { &hspi1, MCP_CS_GPIO_Port, MCP_CS_Pin, MCP2515_OSC_HZ };
 
 /* USER CODE END PV */
 
@@ -83,46 +82,6 @@ void SystemClock_Config(void);
  *  - Bit/stuff/form errors on our own TX: TEC keeps climbing past 128 to bus-off.
  *  - REC rising: errors in frames received from other nodes (bit-rate mismatch,
  *    noise, bad termination). */
-static void print_inferred_error(uint8_t tec, uint8_t rec, uint8_t eflg, uint8_t txbctrl)
-{
-  static uint8_t prevTec = 0, prevRec = 0;
-  const char *lec;
-
-  if (eflg & MCP2515_EFLG_TXBO)
-  {
-    lec = "BUS-OFF: repeated bit/stuff/form errors on TX (wiring, CANH/CANL swap, bit rate)";
-  }
-  else if ((txbctrl & MCP2515_TXB_TXERR) == 0U)
-  {
-    lec = (txbctrl & MCP2515_TXB_MLOA) ? "None (lost arbitration to a higher-priority frame)" : "None";
-  }
-  else if (tec == 128U && tec == prevTec && rec == prevRec)
-  {
-    lec = "ACK error (NACK): frame sent but no node acknowledged it";
-  }
-  else if (tec > 128U || (tec > prevTec && rec > prevRec))
-  {
-    lec = "Bit/stuff/form error: bus disturbed (bit-rate mismatch, noise, termination)";
-  }
-  else if (tec > prevTec && rec == prevRec)
-  {
-    lec = "Likely ACK error (TEC rising, no RX errors)";
-  }
-  else
-  {
-    lec = "TX error, type unknown";
-  }
-
-  if (rec > prevRec)
-  {
-    printf("RX errors increasing (+%u): bit-rate mismatch or noise from other nodes\r\n",
-           (unsigned)(rec - prevRec));
-  }
-  printf("Inferred LEC: %s\r\n", lec);
-
-  prevTec = tec;
-  prevRec = rec;
-}
 
 /* USER CODE END 0 */
 
@@ -163,53 +122,7 @@ int main(void)
   SEGGER_RTT_Init();
   printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n");
 
-#if CAN_POLARITY_TEST
-  {
-    /* Take PA12 away from FDCAN1_TX and drive it manually */
-    GPIO_InitTypeDef g = {0};
-    g.Pin   = GPIO_PIN_12;
-    g.Mode  = GPIO_MODE_OUTPUT_PP;
-    g.Pull  = GPIO_NOPULL;
-    g.Speed = GPIO_SPEED_FREQ_LOW;
-    HAL_GPIO_Init(GPIOA, &g);
 
-    while (1)
-    {
-      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, GPIO_PIN_RESET);
-      HAL_Delay(10);
-      printf("DOMINANT  (TX=0)  RX(PA11)=%d  -> measure pin7-pin2 now\r\n",
-             HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_11));
-      HAL_Delay(4990);
-
-      HAL_GPIO_WritePin(GPIOA, GPIO_PIN_12, GPIO_PIN_SET);
-      HAL_Delay(10);
-      printf("RECESSIVE (TX=1)  RX(PA11)=%d  -> should read ~0 V\r\n",
-             HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_11));
-      HAL_Delay(4990);
-    }
-  }
-#endif
-
-  {
-    MCP2515_Status st = MCP2515_Init(&hmcp, CAN_BITRATE, MCP2515_MODE_NORMAL);
-
-    if (MCP2515_Detect(&hmcp))
-    {
-      printf("MCP2515 detected\r\n");
-    }
-    else
-    {
-      printf("MCP2515 NOT detected - check SPI wiring, CS (PB6) and power\r\n");
-    }
-
-    if (st != MCP2515_OK)
-    {
-      printf("MCP2515 init failed: %d\r\n", (int)st);
-      Error_Handler();
-    }
-    printf("MCP2515 init OK (%lu bit/s, %lu Hz crystal)\r\n",
-           (unsigned long)CAN_BITRATE, (unsigned long)MCP2515_OSC_HZ);
-  }
 
   /* USER CODE END 2 */
 
@@ -220,76 +133,15 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    MCP2515_Frame tx = { .id = 0x03, .extended = false, .rtr = false,
-                         .dlc = 3, .data = { 0x01, 0x02, 0x03 } };
-    MCP2515_Status st = MCP2515_Transmit(&hmcp, &tx);
+    uint8_t msg[] = "Hello from CanBootloader\r\n";
+    HAL_UART_Transmit(&huart1, msg, sizeof(msg) - 1, HAL_MAX_DELAY);
 
-    if (st == MCP2515_OK)
+    uint8_t rx[8];
+    HAL_StatusTypeDef st = HAL_UART_Receive(&huart1, rx, 1, HAL_MAX_DELAY); // 1 s timeout
+
+    if (st == HAL_OK)
     {
-      uint8_t status = 0;
-      uint32_t start = HAL_GetTick();
-      const uint8_t txReq = MCP2515_STAT_TX0REQ | MCP2515_STAT_TX1REQ | MCP2515_STAT_TX2REQ;
-
-      do
-      {
-        MCP2515_ReadStatus(&hmcp, &status);
-      } while ((status & txReq) && (HAL_GetTick() - start < 100));
-
-      if (status & txReq)
-      {
-        printf("Transmission failed or timed out\r\n");
-        MCP2515_AbortAll(&hmcp);   /* free the buffer so the next attempt can queue */
-      }
-      else
-      {
-        printf("Transmitted successfully\r\n");
-      }
-    }
-    else
-    {
-      printf("Failed to queue message (%d)\r\n", (int)st);
-    }
-
-    {
-      uint8_t tec = 0, rec = 0, eflg = 0, intf = 0, canstat = 0, txb0 = 0;
-      uint8_t cnf[3] = { 0 };   /* CNF3, CNF2, CNF1 */
-
-      MCP2515_GetErrorCounters(&hmcp, &tec, &rec);
-      MCP2515_GetErrorFlags(&hmcp, &eflg);
-      MCP2515_GetInterrupts(&hmcp, &intf);
-      MCP2515_ReadRegister(&hmcp, MCP2515_CANSTAT, &canstat);
-      MCP2515_ReadRegister(&hmcp, MCP2515_TXB0CTRL, &txb0);
-      MCP2515_ReadRegisters(&hmcp, MCP2515_CNF3, cnf, 3);
-
-      printf("TEC: %u, REC: %u\r\n", tec, rec);
-      printf("EFLG: 0x%02X (bus off: %u, TX passive: %u, RX passive: %u)\r\n",
-             eflg, (eflg & MCP2515_EFLG_TXBO) != 0, (eflg & MCP2515_EFLG_TXEP) != 0,
-             (eflg & MCP2515_EFLG_RXEP) != 0);
-      printf("CANSTAT: 0x%02X (mode 0x%02X), CANINTF: 0x%02X\r\n",
-             canstat, canstat & MCP2515_CANSTAT_OPMOD_MASK, intf);
-      printf("TXB0CTRL: 0x%02X (TXREQ %u, TXERR %u, MLOA %u, ABTF %u)\r\n", txb0,
-             (txb0 & MCP2515_TXB_TXREQ) != 0, (txb0 & MCP2515_TXB_TXERR) != 0,
-             (txb0 & MCP2515_TXB_MLOA) != 0, (txb0 & MCP2515_TXB_ABTF) != 0);
-
-      /* Actual bit timing as programmed in the MCP2515 */
-      {
-        uint32_t brp  = (cnf[2] & 0x3FU) + 1U;
-        uint32_t sjw  = ((cnf[2] >> 6) & 0x03U) + 1U;
-        uint32_t prop = (cnf[1] & 0x07U) + 1U;
-        uint32_t ps1  = ((cnf[1] >> 3) & 0x07U) + 1U;
-        uint32_t ps2  = (cnf[0] & 0x07U) + 1U;
-        uint32_t ntq  = 1U + prop + ps1 + ps2;
-        uint32_t bps  = MCP2515_OSC_HZ / (2U * brp * ntq);
-
-        printf("CNF1: 0x%02X, CNF2: 0x%02X, CNF3: 0x%02X\r\n", cnf[2], cnf[1], cnf[0]);
-        printf("HW timing: BRP=%lu PROP=%lu PS1=%lu PS2=%lu SJW=%lu -> %lu bit/s, SP=%lu%%\r\n",
-               (unsigned long)brp, (unsigned long)prop, (unsigned long)ps1,
-               (unsigned long)ps2, (unsigned long)sjw, (unsigned long)bps,
-               (unsigned long)((100U * (1U + prop + ps1)) / ntq));
-      }
-
-      print_inferred_error(tec, rec, eflg, txb0);
-      printf("INT pin (PB4): %d\r\n", HAL_GPIO_ReadPin(GPIOB, GPIO_PIN_4));
+    	printf("RX (%u bytes): %s\r\n", 1, (char *)rx);
     }
 
     printf("-------------------------\r\n");

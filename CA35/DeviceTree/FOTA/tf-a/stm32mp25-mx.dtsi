@@ -13,7 +13,7 @@
  * System frequency: 1200000kHz
  * Address mapping type: RBC
  *
- * Save Date: 2026.11.26, save Time: 22:51:22
+ * Save Date: 2026.11.26, save Time: 23:24:54
  */
 
 #define DDR_MEM_NAME "LPDDR4 32bits 1200000kHz"

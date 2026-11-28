@@ -272,10 +272,57 @@ edit above is incorporated through the OP-TEE/FIP rebuild.
    ls -lh "$OUT/kernel/stm32mp257f-fota-mx.dtb"
    ```
 
-5. After successful compilation, copy this DTB into the board's `/boot` and
-   select it through the FOTA extlinux entry. Preserve the stock boot entry.
-   Refresh `SHA256SUMS` using the checksum step above when the `fip/` folder
-   is present.
+5. From the board's Linux shell, confirm that `/boot` is the mounted SD card
+   boot partition and inspect the FOTA entry.
+
+   ```bash
+   lsblk -o NAME,SIZE,PARTLABEL,MOUNTPOINTS
+   findmnt -T /boot
+   cat /boot/mmc0_extlinux/extlinux.conf /boot/mmc1_extlinux/extlinux.conf
+   ```
+
+   The commands below assume the SD boot partition is mounted directly at
+   `/boot`. If it is mounted elsewhere, substitute that mount point. Use the
+   filename from the FOTA entry's `FDT` line if it differs from the one below.
+   Keep the stock boot entry and its DTB available for recovery.
+
+6. From WSL, set `BOARD_IP` to the board's current IP address, then copy the
+   compiled DTB to a temporary filename on the SD boot partition. Compare the
+   two SHA-256 values before continuing.
+
+   ```bash
+   DTB=stm32mp257f-fota-mx.dtb
+   scp "$OUT/kernel/$DTB" "root@$BOARD_IP:/boot/$DTB.new"
+   sha256sum "$OUT/kernel/$DTB"
+   ssh "root@$BOARD_IP" "sha256sum '/boot/$DTB.new'"
+   ```
+
+7. From the board's Linux shell, back up the old FOTA DTB, if present, and
+   replace it with the verified copy.
+
+   ```bash
+   DTB=/boot/stm32mp257f-fota-mx.dtb
+   if [ -f "$DTB" ]; then
+       cp "$DTB" "$DTB.bak.$(date +%Y%m%d-%H%M%S)" && mv "$DTB.new" "$DTB"
+   else
+       mv "$DTB.new" "$DTB"
+   fi
+   sync
+   ```
+
+8. Confirm the FOTA entry points to the installed DTB. On the checked image,
+   this entry is in `/boot/mmc0_extlinux/extlinux.conf`. It already points to
+   the path below, so replacing the file is sufficient. If the entry uses
+   `FDTDIR`, replace that line in the FOTA entry with the explicit path below.
+   This path starts at the root of the SD boot partition.
+
+   ```text
+   FDT /stm32mp257f-fota-mx.dtb
+   ```
+
+   Reboot and select FOTA from the serial boot menu. Refresh `SHA256SUMS` in
+   the build output using the checksum step above when the `fip/` folder is
+   present.
 
 ## Verify CAN after installing the updated firmware
 

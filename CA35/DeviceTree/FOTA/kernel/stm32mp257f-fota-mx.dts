@@ -42,6 +42,7 @@
 		serial0 = &usart2;
 		serial1 = &usart6;
 		serial2 = &usart1;
+		serial3 = &lpuart1;
 		ethernet0 = &eth1;
 	};
 
@@ -655,6 +656,23 @@
 
 &pinctrl_z {
 
+	lpuart1_pins_z_mx: lpuart1_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('Z', 0, AF6)>, /* LPUART1_TX */
+					 <STM32_PINMUX('Z', 1, AF6)>; /* LPUART1_RX */
+			bias-disable;
+			drive-push-pull;
+			slew-rate = <0>;
+		};
+	};
+
+	lpuart1_sleep_pins_z_mx: lpuart1_sleep_mx-0 {
+		pins {
+			pinmux = <STM32_PINMUX('Z', 0, ANALOG)>, /* LPUART1_TX */
+					 <STM32_PINMUX('Z', 1, ANALOG)>; /* LPUART1_RX */
+		};
+	};
+
 	/* USER CODE BEGIN pinctrl_z */
 	/* USER CODE END pinctrl_z */
 };
@@ -937,6 +955,16 @@
 
 	/* USER CODE BEGIN ipcc1 */
 	/* USER CODE END ipcc1 */
+};
+
+&lpuart1 {
+	pinctrl-names = "default", "sleep";
+	pinctrl-0 = <&lpuart1_pins_z_mx>;
+	pinctrl-1 = <&lpuart1_sleep_pins_z_mx>;
+	status = "okay";
+
+	/* USER CODE BEGIN lpuart1 */
+	/* USER CODE END lpuart1 */
 };
 
 &ltdc {

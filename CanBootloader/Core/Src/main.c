@@ -29,6 +29,7 @@
 #include <stdio.h>
 #include "SEGGER_RTT.h"
 #include "mcp2515.h"
+#include "bootloader.h"
 
 /* USER CODE END Includes */
 
@@ -39,18 +40,6 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-/* 1 = CAN bus polarity test: PA12 is driven as plain GPIO, alternating
- * dominant (TX low) and recessive (TX high) every 5 s. FDCAN is not started.
- * Measure DC voltage DB9 pin 7 (+) to pin 2 (-):
- *   dominant: ~+1.5..2 V = OK, ~-1.5..2 V = CANH/CANL swapped, ~0 V = not connected
- *   recessive: ~0 V
- * Set back to 0 for normal operation. */
-#define CAN_POLARITY_TEST 0
-
-/* MCP2515 crystal frequency: must match the crystal on the board (often 8 or 16 MHz).
- * 1 Mbit/s needs a 16 MHz crystal; with 8 MHz the max is 500 kbit/s. */
-#define MCP2515_OSC_HZ   16000000UL
-#define CAN_BITRATE      500000UL
 
 /* USER CODE END PD */
 
@@ -62,6 +51,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+BootloaderState gBootloaderStates=0;
+BootloaderData gBootloaderData={};
 
 /* USER CODE END PV */
 
@@ -74,14 +65,6 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-/* The MCP2515 has no LEC register: it detects bit/stuff/form/CRC/ACK errors
- * but only reports "TX error" (TXERR) plus the TEC/REC counters. This infers
- * the most likely error type from how the counters behave (ISO 11898-1 rules):
- *  - ACK error: TEC +8 per attempt up to 128, then frozen at 128 while error
- *    passive (an error-passive transmitter does not count ACK errors further).
- *  - Bit/stuff/form errors on our own TX: TEC keeps climbing past 128 to bus-off.
- *  - REC rising: errors in frames received from other nodes (bit-rate mismatch,
- *    noise, bad termination). */
 
 /* USER CODE END 0 */
 
@@ -122,8 +105,6 @@ int main(void)
   SEGGER_RTT_Init();
   printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n");
 
-
-
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -133,20 +114,14 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    uint8_t msg[] = "Hello from CanBootloader\r\n";
-    HAL_UART_Transmit(&huart1, msg, sizeof(msg) - 1, HAL_MAX_DELAY);
 
-    uint8_t rx[8];
-    HAL_StatusTypeDef st = HAL_UART_Receive(&huart1, rx, 1, HAL_MAX_DELAY); // 1 s timeout
+    uint8_t rx[1];
+    HAL_UART_Receive_IT(&huart1, rx, 1);
 
-    if (st == HAL_OK)
-    {
-    	printf("RX (%u bytes): %s\r\n", 1, (char *)rx);
-    }
 
-    printf("-------------------------\r\n");
 
-    HAL_Delay(500);
+
+
   }
   /* USER CODE END 3 */
 }

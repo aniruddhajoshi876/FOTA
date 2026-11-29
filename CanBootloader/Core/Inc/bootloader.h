@@ -22,11 +22,23 @@
 #define MAX_BUFFER_SIZE           (60 * 1024) // 61,440 bytes
 #define START_PAGE				  (APP_START_ADDRESS - FLASH_BASE) / FLASH_PAGE_SIZE
 
-extern volatile uint32_t gImageSize;
-extern __attribute__((aligned(8))) uint8_t gImageBuffer[MAX_BUFFER_SIZE];
-extern volatile uint32_t gExpectedCRC;
-extern volatile uint8_t gWriteIdx;
-extern volatile bool gImageComplete;
+typedef enum
+{
+	ACK,
+	SIZE,
+	EXPECTED_CRC,
+	IMAGE,
+	CONFIRM_CRC
+} BootloaderState;
+
+typedef struct
+{
+	volatile uint32_t ImageSize;
+	__attribute__((aligned(8))) uint8_t ImageBuffer[MAX_BUFFER_SIZE];
+	volatile uint32_t ExpectedCRC;
+	volatile uint8_t WriteIdx;
+	volatile bool ImageComplete;
+} BootloaderData;
 
 void runBootloader();
 

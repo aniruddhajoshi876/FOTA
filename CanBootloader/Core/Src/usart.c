@@ -153,16 +153,12 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 
 extern BootloaderState gBootloaderStates;
 extern BootloaderData gBootloaderData;
+volatile bool RxReady = false;
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
 	if (huart == &huart1)
 	{
-		switch (gBootloaderStates)
-		{
-		case ACK:
-			printf("ACK Received\r\n");
-		default: return;
-		}
+		RxReady = true;
 	}
 }
 

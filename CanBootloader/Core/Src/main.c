@@ -104,7 +104,11 @@ int main(void)
   /* USER CODE BEGIN 2 */
   SEGGER_RTT_Init();
   printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n");
+  extern volatile bool RxReady;
 
+  uint8_t ack = 0x0;
+  uint8_t size[4] = {};
+  HAL_UART_Receive_IT(&huart1, &ack, sizeof(ack));
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -115,8 +119,23 @@ int main(void)
 
     /* USER CODE BEGIN 3 */
 
-    uint8_t rx[1];
-    HAL_UART_Receive_IT(&huart1, rx, 1);
+
+
+    if (RxReady)
+    {
+    	RxReady=false;
+    	switch (gBootloaderStates)
+    	{
+    		case ACK:
+    			if (ack == 0xFF)
+    			{
+    				printf("ACK Received\r\n");
+    				HAL_UART_Transmit(&huart1, &ack, 1, 100);
+    				gBootloaderStates = SIZE;
+    				HAL_UART_Receive_IT(&huart1, size, sizeof(size));
+    			}
+    	}
+    }
 
 
 

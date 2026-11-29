@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug OTA on STM32",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "/tmp/ota-stm32",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "/usr/bin/gdb-multiarch",
+      "miDebuggerServerAddress": "192.168.0.144:2345",
+      "stopAtConnect": true,
+      "sourceFileMap": {
+        "/root/FOTA": "${workspaceFolder}"
+      }
+    }
+  ]
+}

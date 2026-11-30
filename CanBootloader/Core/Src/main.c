@@ -135,7 +135,7 @@ int main(void)
     				break;
     			}
     		case SIZE:
-    			if (!memcmp((uint8_t*) &gBootloaderData.ImageSize, (const uint8_t[4]){0}, sizeof(gBootloaderData.ImageSize)))
+    			if (memcmp((uint8_t*) &gBootloaderData.ImageSize, (const uint8_t[4]){0}, sizeof(gBootloaderData.ImageSize)))
     			{
     				printf("Size Received\r\n");
     				HAL_UART_Transmit(&huart1, (const uint8_t *) gBootloaderData.ImageSize, sizeof(gBootloaderData.ImageSize),  100);

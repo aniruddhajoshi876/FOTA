@@ -5,7 +5,7 @@
       "name": "Debug OTA on STM32",
       "type": "cppdbg",
       "request": "launch",
-      "program": "/tmp/ota-stm32",
+      "program": "${env:HOME}/ota-stm32",
       "cwd": "${workspaceFolder}",
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb-multiarch",

@@ -77,7 +77,7 @@ int ConfigureUart(int iFd)
 	tty.c_iflag &= ~(IXON | IXOFF | IXANY); //allow certain to pass as is instead of controlling uart port
 
   tty.c_cc[VMIN] = 1; //wait for at least one byte
-  tty.c_cc[VTIME] = 0; //no read timeout
+  tty.c_cc[VTIME] = 10; //no read timeout
 
   //set i/o baud rate to 115200
   if (cfsetispeed(&tty, B115200) == -1 || cfsetospeed(&tty, B115200) == -1)
@@ -139,7 +139,7 @@ int main()
 
       while (1)
       {
-        write(fd, &size, sizeof(size));
+        write(fd, size, sizeof(size));
 
         if ( (sizeof(size) == read(fd, &size_ack, sizeof(size_ack))) && 
               !(memcmp(&size, &size_ack, sizeof(size))))

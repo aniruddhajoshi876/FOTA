@@ -33,9 +33,9 @@ typedef enum
 
 typedef struct
 {
-	volatile uint32_t ImageSize;
+	volatile uint8_t ImageSize[4];
 	__attribute__((aligned(8))) uint8_t ImageBuffer[MAX_BUFFER_SIZE];
-	volatile uint32_t ExpectedCRC;
+	volatile uint8_t ExpectedCRC[8];
 	volatile uint8_t WriteIdx;
 	volatile bool ImageComplete;
 } BootloaderData;

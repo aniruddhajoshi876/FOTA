@@ -107,7 +107,6 @@ int main(void)
   extern volatile bool RxReady;
 
   uint8_t ack = 0x0;
-  uint8_t size[4] = {};
   HAL_UART_Receive_IT(&huart1, &ack, sizeof(ack));
   /* USER CODE END 2 */
 
@@ -132,7 +131,19 @@ int main(void)
     				printf("ACK Received\r\n");
     				HAL_UART_Transmit(&huart1, &ack, 1, 100);
     				gBootloaderStates = SIZE;
-    				HAL_UART_Receive_IT(&huart1, size, sizeof(size));
+    				HAL_UART_Receive_IT(&huart1, (uint8_t *) gBootloaderData.ImageSize, sizeof(gBootloaderData.ImageSize));
+    				break;
+    			}
+    		case SIZE:
+    			if (!memcmp((uint8_t*) &gBootloaderData.ImageSize, (const uint8_t[4]){0}, sizeof(gBootloaderData.ImageSize)))
+    			{
+    				printf("Size Received\r\n");
+    				HAL_UART_Transmit(&huart1, (const uint8_t *) gBootloaderData.ImageSize, sizeof(gBootloaderData.ImageSize),  100);
+    				gBootloaderStates = EXPECTED_CRC;
+    				HAL_UART_Receive_IT(&huart1, (uint8_t *) gBootloaderData.ExpectedCRC, sizeof(gBootloaderData.ExpectedCRC));
+    				break;
+
+
     			}
     	}
     }

@@ -86,7 +86,7 @@ int ConfigureUart(int iFd)
     return -1;
   }
 
-  //applies settings to peripheral
+  //apply settings to peripheral
   if (tcsetattr(iFd, TCSANOW, &tty) == -1)
   {
     perror("tcsetattr");
@@ -108,11 +108,22 @@ int main()
 
     ConfigureUart(fd);
 
+      uint8_t tx = 0xFF;
+      uint8_t byte;
+
+      const uint32_t value = 100000;
+      const uint8_t size[4] = {
+                              (uint8_t)(value & 0xFF),
+                              (uint8_t)((value >> 8) & 0xFF),
+                              (uint8_t)((value >> 16) & 0xFF),
+                              (uint8_t)((value >> 24) & 0xFF)
+                          }; 
+      uint8_t size_ack[4]={0};
+
     while(1)
     {
 
-      uint8_t tx = 0xFF;
-      uint8_t byte;
+
 
       while (1)
       {
@@ -122,6 +133,18 @@ int main()
         if (byte == 0xFF)
         {
           puts("Received ACK");
+          break;
+        }
+      }
+
+      while (1)
+      {
+        write(fd, &size, sizeof(size));
+
+        if ( (sizeof(size) == read(fd, &size_ack, sizeof(size_ack))) && 
+              !(memcmp(&size, &size_ack, sizeof(size))))
+        {
+          puts("Received Size");
           break;
         }
       }

@@ -11,6 +11,8 @@
 #include <termios.h>
 #include <errno.h>
 #include <fcntl.h>
+#include <stdlib.h>
+#include <unistd.h>
 
 int fd;
 
@@ -96,9 +98,39 @@ int ConfigureUart(int iFd)
   return 0;
 }
 
+static uint8_t image_buffer[100000];
+static uint8_t buffer_crc[4];
+
+static void fill_buffer_and_crc(void)
+{
+    uint32_t crc = 0xFFFFFFFFU;
+
+    for (size_t i = 0; i < sizeof(image_buffer); i++)
+    {
+        image_buffer[i] = (uint8_t)(rand() & 0xFF);
+
+        crc ^= (uint32_t)image_buffer[i] << 24;
+
+        for (uint8_t bit = 0; bit < 8; bit++)
+        {
+            if (crc & 0x80000000U)
+                crc = (crc << 1) ^ 0x04C11DB7U;
+            else
+                crc <<= 1;
+        }
+    }
+
+    buffer_crc[0] = (uint8_t)(crc >> 24);
+    buffer_crc[1] = (uint8_t)(crc >> 16);
+    buffer_crc[2] = (uint8_t)(crc >> 8);
+    buffer_crc[3] = (uint8_t)crc;
+}
+
 int main()
 {
     int fd;
+
+    fill_buffer_and_crc();
 
     //opens uart for i/o and not the controlling terminal. just a serial port
     if ((fd = open("/dev/ttySTM3", O_RDWR | O_NOCTTY)) == -1) {
@@ -145,6 +177,19 @@ int main()
               !(memcmp(&size, &size_ack, sizeof(size))))
         {
           puts("Received Size");
+          break;
+        }
+      }
+
+      uint8_t crc_ack[4];
+      while (1)
+      {
+        write(fd, buffer_crc, sizeof(buffer_crc));
+        read(fd, crc_ack, sizeof(crc_ack));
+
+        if (!memcmp(crc_ack, buffer_crc, sizeof(buffer_crc)))
+        {
+          puts("Expected CRC received");
           break;
         }
       }

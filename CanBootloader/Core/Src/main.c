@@ -142,8 +142,15 @@ int main(void)
     				gBootloaderStates = EXPECTED_CRC;
     				HAL_UART_Receive_IT(&huart1, (uint8_t *) gBootloaderData.ExpectedCRC, sizeof(gBootloaderData.ExpectedCRC));
     				break;
-
-
+    			}
+    		case EXPECTED_CRC:
+    			if (memcmp((uint8_t*) gBootloaderData.ExpectedCRC, (const uint8_t[8]){0}, (uint32_t) sizeof(gBootloaderData.ExpectedCRC)))
+    			{
+    				printf("Expected CRC Received\r\n");
+    				HAL_UART_Transmit(&huart1, (uint8_t*) gBootloaderData.ExpectedCRC, sizeof(gBootloaderData.ExpectedCRC), 100);
+    				gBootloaderStates = IMAGE;
+    				HAL_UART_Receive_IT(&huart1, (uint8_t*) gBootloaderData.ImageBuffer, (size_t) gBootloaderData.ImageSize);
+    				break;
     			}
     	}
     }

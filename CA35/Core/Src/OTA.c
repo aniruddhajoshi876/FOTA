@@ -204,6 +204,6 @@ int main()
         writeIdx+=8;
         usleep(500);	
     	}
-
+    }
 }
 

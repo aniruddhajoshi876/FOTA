@@ -53,6 +53,7 @@
 /* USER CODE BEGIN PV */
 BootloaderState gBootloaderStates=0;
 BootloaderData gBootloaderData={};
+uint32_t ImageSize=0;
 
 /* USER CODE END PV */
 
@@ -64,6 +65,8 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+
+
 
 
 /* USER CODE END 0 */
@@ -144,14 +147,30 @@ int main(void)
     				break;
     			}
     		case EXPECTED_CRC:
+    			ImageSize = 	 (uint32_t)gBootloaderData.ImageSize[0]
+    			    			              | ((uint32_t)gBootloaderData.ImageSize[1] << 8)
+    			    			              | ((uint32_t)gBootloaderData.ImageSize[2] << 16)
+    			    			              | ((uint32_t)gBootloaderData.ImageSize[3] << 24);
     			if (memcmp((uint8_t*) gBootloaderData.ExpectedCRC, (const uint8_t[8]){0}, (uint32_t) sizeof(gBootloaderData.ExpectedCRC)))
     			{
     				printf("Expected CRC Received\r\n");
     				HAL_UART_Transmit(&huart1, (uint8_t*) gBootloaderData.ExpectedCRC, sizeof(gBootloaderData.ExpectedCRC), 100);
     				gBootloaderStates = IMAGE;
-    				HAL_UART_Receive_IT(&huart1, (uint8_t*) gBootloaderData.ImageBuffer, (size_t) gBootloaderData.ImageSize);
+    			}
+    		case IMAGE:
+    			if (gBootloaderData.ImageIdx == ImageSize)
+    			{
+    				printf("Image binary received\r\n");
+    				HAL_UART_Transmit(&huart1, (uint8_t*) "Image Complete\r\n", 16, 100);
+    				gBootloaderStates = CONFIRM_CRC;
     				break;
     			}
+
+    			HAL_UART_Receive_IT(&huart1, (uint8_t*) &gBootloaderData.ImageBuffer[gBootloaderData.ImageIdx],
+    					(ImageSize - gBootloaderData.ImageIdx < 8) ? ImageSize - gBootloaderData.ImageIdx: 8);
+
+
+
     	}
     }
 

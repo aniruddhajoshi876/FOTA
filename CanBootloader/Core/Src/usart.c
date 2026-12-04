@@ -153,12 +153,17 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 
 extern BootloaderState gBootloaderStates;
 extern BootloaderData gBootloaderData;
+extern uint32_t ImageSize;
 volatile bool RxReady = false;
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
 	if (huart == &huart1)
 	{
 		RxReady = true;
+		if (gBootloaderStates == IMAGE)
+		{
+			gBootloaderData.ImageIdx = (ImageSize - gBootloaderData.ImageIdx < 8) ? ImageSize : gBootloaderData.ImageIdx+8;
+		}
 	}
 }
 

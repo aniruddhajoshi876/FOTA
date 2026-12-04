@@ -195,13 +195,14 @@ int main()
       }
 
 
-	while (1)
-		{
-			for (int i=0; i < sizeof(image_buffer); i+=8)
-				{
-					
-				}
-					
+      uint32_t writeIdx=0;
+	    while (1)
+		  {
+        if (writeIdx >= sizeof(image_buffer)) {break;}
+				write(fd, &image_buffer[writeIdx], (sizeof(image_buffer) - writeIdx > 8) 
+        ? 8 : (sizeof(image_buffer) - writeIdx));
+        writeIdx+=8;
+        usleep(500);	
     	}
 
 }

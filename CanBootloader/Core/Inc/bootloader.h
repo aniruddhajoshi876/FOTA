@@ -36,7 +36,7 @@ typedef struct
 	volatile uint8_t ImageSize[4];
 	__attribute__((aligned(8))) uint8_t ImageBuffer[MAX_BUFFER_SIZE];
 	volatile uint8_t ExpectedCRC[4];
-	volatile uint32_t WriteIdx;
+	volatile uint32_t ImageIdx;
 	volatile bool ImageComplete;
 } BootloaderData;
 

@@ -168,9 +168,6 @@ int main(void)
 
     			HAL_UART_Receive_IT(&huart1, (uint8_t*) &gBootloaderData.ImageBuffer[gBootloaderData.ImageIdx],
     					(ImageSize - gBootloaderData.ImageIdx < 8) ? ImageSize - gBootloaderData.ImageIdx: 8);
-
-
-
     	}
     }
 

@@ -198,7 +198,11 @@ int main()
       uint32_t writeIdx=0;
 	    while (1)
 		  {
-        if (writeIdx >= sizeof(image_buffer)) {break;}
+        if (writeIdx >= sizeof(image_buffer)) 
+        {
+          puts("Binary transmitted")
+          break;
+        }
 				write(fd, &image_buffer[writeIdx], (sizeof(image_buffer) - writeIdx > 8) 
         ? 8 : (sizeof(image_buffer) - writeIdx));
         writeIdx+=8;

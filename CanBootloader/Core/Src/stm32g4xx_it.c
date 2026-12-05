@@ -22,6 +22,7 @@
 #include "stm32g4xx_it.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "boot_diag.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -46,6 +47,11 @@
 
 /* Private function prototypes -----------------------------------------------*/
 /* USER CODE BEGIN PFP */
+/* naked: no prologue, so nothing is pushed onto a possibly overflowed stack
+ * before BOOT_DIAG_FAULT_ENTRY moves SP onto the private fault stack. */
+void HardFault_Handler(void)  __attribute__((naked));
+void MemManage_Handler(void)  __attribute__((naked));
+void BusFault_Handler(void)   __attribute__((naked));
 
 /* USER CODE END PFP */
 
@@ -85,6 +91,7 @@ void NMI_Handler(void)
 void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
+  BOOT_DIAG_FAULT_ENTRY(1);   /* BOOT_FAULT_HARD, does not return */
 
   /* USER CODE END HardFault_IRQn 0 */
   while (1)
@@ -100,6 +107,7 @@ void HardFault_Handler(void)
 void MemManage_Handler(void)
 {
   /* USER CODE BEGIN MemoryManagement_IRQn 0 */
+  BOOT_DIAG_FAULT_ENTRY(2);   /* BOOT_FAULT_MEMMANAGE, does not return */
 
   /* USER CODE END MemoryManagement_IRQn 0 */
   while (1)
@@ -115,6 +123,7 @@ void MemManage_Handler(void)
 void BusFault_Handler(void)
 {
   /* USER CODE BEGIN BusFault_IRQn 0 */
+  BOOT_DIAG_FAULT_ENTRY(3);   /* BOOT_FAULT_BUS, does not return */
 
   /* USER CODE END BusFault_IRQn 0 */
   while (1)
@@ -219,10 +228,12 @@ void FDCAN1_IT0_IRQHandler(void)
 void USART1_IRQHandler(void)
 {
   /* USER CODE BEGIN USART1_IRQn 0 */
+  BOOT_DIAG_ISR_ENTER();
 
   /* USER CODE END USART1_IRQn 0 */
   HAL_UART_IRQHandler(&huart1);
   /* USER CODE BEGIN USART1_IRQn 1 */
+  BOOT_DIAG_ISR_EXIT();
 
   /* USER CODE END USART1_IRQn 1 */
 }

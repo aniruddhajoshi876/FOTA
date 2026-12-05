@@ -6,6 +6,7 @@
  */
 
 #include "bootloader.h"
+#include "boot_diag.h"
 
 volatile uint32_t gImageSize;
 __attribute__((aligned(8))) uint8_t gImageBuffer[MAX_BUFFER_SIZE];
@@ -27,6 +28,7 @@ static void jump_to_prev_application(void)
 
     // 5. Relocate the CPU Vector Table to match the application boundary
     // This points to the ARM Cortex-M Vector Table Offset Register (VTOR)
+    BootDiag_MpuDisable();  // the application must not inherit the stack guard
     *(volatile uint32_t*)(0xE000ED08) = APP_START_ADDRESS;
 
     // 6. Call the function pointer to leap into the application!
@@ -103,6 +105,7 @@ void runBootloader(void)
 
   WriteImage();
 
+  BootDiag_MpuDisable();  // the application must not inherit the stack guard
   jumpToApp(*(volatile uint32_t *)APP_START_ADDRESS, *(volatile uint32_t *)(APP_START_ADDRESS + 4U));
    
 

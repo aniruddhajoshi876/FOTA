@@ -61,6 +61,22 @@ Additional information:
 // Bigger SystemView buffer: variable-access tracing produces many events.
 #define SEGGER_SYSVIEW_RTT_BUFFER_SIZE  4096
 
+// USART1 runs at NVIC priority 0 and records SystemView events from its ISR.
+// The default lock (SEGGER_RTT_LOCK -> BASEPRI 0x20) cannot mask priority 0,
+// so a USART1 event could corrupt an event being written from main().
+// Lock SystemView with PRIMASK instead (nestable: previous state restored).
+#define SEGGER_SYSVIEW_LOCK()   { unsigned int _SYSVIEW_LockState;            \
+                                  __asm volatile ("mrs   %0, primask \n\t"    \
+                                                  "cpsid i           \n\t"    \
+                                                  : "=r" (_SYSVIEW_LockState) \
+                                                  :                           \
+                                                  : "memory");
+#define SEGGER_SYSVIEW_UNLOCK()   __asm volatile ("msr   primask, %0 \n\t"    \
+                                                  :                           \
+                                                  : "r" (_SYSVIEW_LockState)  \
+                                                  : "memory");                \
+                                }
+
 
 
 #endif  // SEGGER_SYSVIEW_CONF_H

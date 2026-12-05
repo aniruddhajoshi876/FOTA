@@ -23,6 +23,7 @@
 /* USER CODE BEGIN 0 */
 #include <stdbool.h>
 #include "bootloader.h"
+#include "boot_diag.h"
 
 /* USER CODE END 0 */
 
@@ -151,18 +152,42 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 
 /* USER CODE BEGIN 1 */
 
-extern BootloaderState gBootloaderStates;
-extern BootloaderData gBootloaderData;
-extern uint32_t ImageSize;
+/* gBootloaderStates, gBootloaderData, ImageSize: declared in bootloader.h */
 volatile bool RxReady = false;
+volatile uint16_t gRxArmedLen = 0;   /* set by main before each image chunk is armed */
+volatile bool gRxErrorAbort = false; /* HAL ended the receive after an error          */
+
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
 	if (huart == &huart1)
 	{
-		RxReady = true;
 		if (gBootloaderStates == IMAGE)
 		{
-			gBootloaderData.ImageIdx = (ImageSize - gBootloaderData.ImageIdx < 8) ? ImageSize : gBootloaderData.ImageIdx+8;
+			/* Advance by what was actually armed and has now arrived. */
+			const uint32_t idx = gBootloaderData.ImageIdx + gRxArmedLen;
+			gBootloaderData.ImageIdx = idx;
+			BOOT_DIAG_CHUNK_DONE(idx);
+			if (idx == ImageSize)
+			{
+				BootDiag_TransferDone(idx);   /* final chunk arrived: stop the timing marker */
+			}
+		}
+		RxReady = true;
+	}
+}
+
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+{
+	if (huart == &huart1)
+	{
+		/* For ORE/RTO, HAL has already ended the receive (RxState READY) and no
+		 * RxCplt will follow. FE/NE/PE alone leave the receive running. */
+		const bool rx_aborted = (huart->RxState == HAL_UART_STATE_READY);
+		BootDiag_UartError(huart->ErrorCode, (uint32_t)gBootloaderStates,
+		                   gBootloaderData.ImageIdx, rx_aborted);
+		if (rx_aborted)
+		{
+			gRxErrorAbort = true;
 		}
 	}
 }

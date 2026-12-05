@@ -16,7 +16,7 @@
 
 
 #define BOOTLOADER_ID		      (0x01)
-#define BOOTLOADER_SIZE       	  (32 * 1024)
+#define BOOTLOADER_SIZE       	  (100 * 1024)
 #define APP_START_ADDRESS     	  (0x08000000 + BOOTLOADER_SIZE)
 #define APP_RESET_VECTOR          (APP_START_ADDRESS + 4) // 0x08008004
 #define MAX_BUFFER_SIZE           (60 * 1024) // 61,440 bytes
@@ -39,6 +39,11 @@ typedef struct
 	volatile uint32_t ImageIdx;
 	volatile bool ImageComplete;
 } BootloaderData;
+
+/* Shared between main() and the USART1 callbacks (defined in main.c). */
+extern volatile BootloaderState gBootloaderStates;
+extern BootloaderData gBootloaderData;
+extern volatile uint32_t ImageSize;
 
 void runBootloader();
 

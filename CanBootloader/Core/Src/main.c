@@ -41,10 +41,6 @@
 
 /* Private define ------------------------------------------------------------*/
 /* USER CODE BEGIN PD */
-/* Receive capacity derived from the actual array, not from MAX_BUFFER_SIZE. */
-#define BOOT_IMAGE_CAPACITY   ((uint32_t)sizeof(((BootloaderData *)0)->ImageBuffer))
-#define BOOT_CHUNK_SIZE       (8u)
-#define BOOT_RECOVERY_RETRY_MS (100u)
 /* USER CODE END PD */
 
 /* Private macro -------------------------------------------------------------*/
@@ -59,15 +55,8 @@ volatile BootloaderState gBootloaderStates=0;
 BootloaderData gBootloaderData={};
 volatile uint32_t ImageSize=0;
 
-/* Shared with usart.c callbacks. */
-extern volatile bool     RxReady;
-extern volatile uint16_t gRxArmedLen;     /* length of the armed image chunk  */
-extern volatile bool     gRxErrorAbort;   /* HAL aborted the receive (ORE...) */
+extern volatile bool RxReady;   /* set by HAL_UART_RxCpltCallback (usart.c) */
 
-static uint8_t           sAck = 0x0;
-static bool              sRecoveryPending = false;
-static BootAbortReason   sRecoveryReason  = BOOT_ABORT_NONE;
-static uint32_t          sRecoveryTick    = 0;
 
 /* USER CODE END PV */
 
@@ -80,88 +69,6 @@ void SystemClock_Config(void);
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
 
-/* Every state transition goes through here so SystemView sees all of them. */
-static void Boot_SetState(BootloaderState next)
-{
-  const BootloaderState prev = gBootloaderStates;
-  gBootloaderStates = next;
-  BootDiag_StateChange((uint32_t)prev, (uint32_t)next, gBootloaderData.ImageIdx);
-}
-
-/* Arm a receive and check the result. On failure the receive never started,
- * so no callback will come: schedule a recovery instead of waiting. */
-static bool Boot_ArmRx(uint8_t *buf, uint16_t len)
-{
-  const HAL_StatusTypeDef st = HAL_UART_Receive_IT(&huart1, buf, len);
-  if (st != HAL_OK)
-  {
-    BootDiag_RxArmFailed((uint32_t)st, (uint32_t)gBootloaderStates, gBootloaderData.ImageIdx);
-    if (!sRecoveryPending)
-    {
-      sRecoveryPending = true;
-      sRecoveryReason  = BOOT_ABORT_RX_ARM_FAILED;
-      sRecoveryTick    = HAL_GetTick();
-    }
-    return false;
-  }
-  return true;
-}
-
-/* Fresh-handshake state: any receive is cancelled, all handshake fields and
- * the index are cleared, state is ACK and a 1-byte receive waits for 0xFF.
- * Bytes other than 0xFF are discarded in ACK, so the host can simply restart
- * the handshake. If re-arming fails, recovery is retried from the main loop. */
-static void Boot_ResetToHandshake(BootAbortReason reason)
-{
-  const uint32_t state = (uint32_t)gBootloaderStates;
-
-  BootDiag_TransferAbort(reason, state, gBootloaderData.ImageIdx); /* no-op unless a transfer was running */
-  BootDiag_HandshakeReset(reason, state);
-
-  (void)HAL_UART_AbortReceive(&huart1);   /* RxState -> READY, no callback */
-  RxReady       = false;
-  gRxErrorAbort = false;
-  gRxArmedLen   = 0u;
-
-  for (uint32_t i = 0; i < sizeof(gBootloaderData.ImageSize); i++)   { gBootloaderData.ImageSize[i] = 0u; }
-  for (uint32_t i = 0; i < sizeof(gBootloaderData.ExpectedCRC); i++) { gBootloaderData.ExpectedCRC[i] = 0u; }
-  ImageSize = 0u;
-  gBootloaderData.ImageIdx = 0u;
-  Boot_SetState(ACK);
-
-  sAck = 0x0;
-  sRecoveryPending = false;
-  (void)Boot_ArmRx(&sAck, sizeof(sAck));  /* sets sRecoveryPending again on failure */
-}
-
-/* Bounds-check, then arm the next image chunk. */
-static void Boot_ArmNextChunk(void)
-{
-  const uint32_t cap       = BOOT_IMAGE_CAPACITY;
-  const uint32_t idx       = gBootloaderData.ImageIdx;
-  const uint32_t size      = ImageSize;
-  const uint32_t remaining = (size > idx) ? (size - idx) : 0u;
-  const uint32_t len       = (remaining < BOOT_CHUNK_SIZE) ? remaining : BOOT_CHUNK_SIZE;
-
-  /* Checked before the destination pointer is formed. len == 0 would make
-   * HAL reject the call anyway, so treat it as the same violation. */
-  if ((idx > cap) || (len > cap - idx) || (len == 0u))
-  {
-    BootDiag_ChunkBounds(idx, len, cap);
-    Boot_ResetToHandshake(BOOT_ABORT_CHUNK_BOUNDS);
-    return;
-  }
-
-  gRxArmedLen = (uint16_t)len;
-  if (idx == 0u)
-  {
-    BootDiag_TransferStart(size);         /* immediately before the first arm */
-  }
-  if (Boot_ArmRx(&gBootloaderData.ImageBuffer[idx], (uint16_t)len))
-  {
-    BOOT_DIAG_CHUNK_ARMED(idx);
-  }
-}
 
 /* USER CODE END 0 */
 
@@ -204,7 +111,7 @@ int main(void)
   BootDiag_Init();        /* SystemView (bare-metal config), MPU stack guard */
   BootDiag_StateChange((uint32_t)gBootloaderStates, (uint32_t)gBootloaderStates, 0u); /* initial state */
 
-  (void)Boot_ArmRx(&sAck, sizeof(sAck));
+  (void)Boot_ArmRx(&gBootAck, sizeof(gBootAck));
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -217,19 +124,7 @@ int main(void)
 
     BootDiag_Poll();      /* stack low-water, rate-limited */
 
-    /* A blocking UART error (ORE/RTO) ended the receive inside HAL: no
-     * RxCplt will follow, so start over instead of waiting. */
-    if (gRxErrorAbort)
-    {
-      Boot_ResetToHandshake(BOOT_ABORT_UART_ERROR);
-    }
-
-    /* A receive failed to arm: retry the fresh handshake periodically. */
-    if (sRecoveryPending && ((HAL_GetTick() - sRecoveryTick) >= BOOT_RECOVERY_RETRY_MS))
-    {
-      sRecoveryTick = HAL_GetTick();
-      Boot_ResetToHandshake(sRecoveryReason);
-    }
+    Boot_PollRecovery();  /* UART error abort / failed arm: back to a fresh handshake */
 
     if (RxReady)
     {
@@ -237,17 +132,17 @@ int main(void)
     	switch (gBootloaderStates)
     	{
     		case ACK:
-    			if (sAck == 0xFF)
+    			if (gBootAck == 0xFF)
     			{
     				printf("ACK Received\r\n");
-    				HAL_UART_Transmit(&huart1, &sAck, 1, 100);
+    				HAL_UART_Transmit(&huart1, &gBootAck, 1, 100);
     				Boot_SetState(SIZE);
     				(void)Boot_ArmRx((uint8_t *) gBootloaderData.ImageSize, sizeof(gBootloaderData.ImageSize));
     			}
     			else
     			{
     				/* Not a handshake byte: discard and keep waiting for 0xFF. */
-    				(void)Boot_ArmRx(&sAck, sizeof(sAck));
+    				(void)Boot_ArmRx(&gBootAck, sizeof(gBootAck));
     			}
     			break;
 

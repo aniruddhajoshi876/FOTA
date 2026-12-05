@@ -1,0 +1,3 @@
+0 StackLow Left=%u Limit=%u
+1 MpuGuard Status=%u Base=%x Size=%u
+2 StackInfo Bottom=%x Size=%u

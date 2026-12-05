@@ -1,0 +1,3 @@
+0 SizeAdvertised Size=%u Cap=%u
+1 SizeRejected Size=%u Cap=%u
+2 XferStart Try=%u Size=%u

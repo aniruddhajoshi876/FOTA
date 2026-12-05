@@ -1,0 +1,3 @@
+0 XferDone Try=%u Bytes=%u
+1 XferAbort Try=%u Why=%u Idx=%u
+2 HandshakeReset Why=%u State=%u

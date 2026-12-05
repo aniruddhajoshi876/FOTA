@@ -167,6 +167,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 			const uint32_t idx = gBootloaderData.ImageIdx + gRxArmedLen;
 			gBootloaderData.ImageIdx = idx;
 			BOOT_DIAG_CHUNK_DONE(idx);
+			BootDiag_BytesLeft(ImageSize - idx);  /* bounds-checked before arming: idx <= ImageSize */
 			if (idx == ImageSize)
 			{
 				BootDiag_TransferDone(idx);   /* final chunk arrived: stop the timing marker */

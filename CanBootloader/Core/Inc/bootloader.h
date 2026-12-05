@@ -19,7 +19,7 @@
 #define BOOTLOADER_SIZE       	  (100 * 1024)
 #define APP_START_ADDRESS     	  (0x08000000 + BOOTLOADER_SIZE)
 #define APP_RESET_VECTOR          (APP_START_ADDRESS + 4) // 0x08008004
-#define MAX_BUFFER_SIZE           (60 * 1024) // 61,440 bytes
+#define MAX_BUFFER_SIZE           (100 * 1024) // 102,400 bytes
 #define START_PAGE				  (APP_START_ADDRESS - FLASH_BASE) / FLASH_PAGE_SIZE
 
 typedef enum

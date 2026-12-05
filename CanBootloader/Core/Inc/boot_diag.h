@@ -15,6 +15,7 @@
 
 #include <stdint.h>
 #include <stdbool.h>
+#include "bootloader.h"
 
 /*---------------------------------------------------------------------------
  * Build-time options (override with -D in the project settings)
@@ -27,7 +28,21 @@
 
 /* SystemView ISR enter/exit around USART1_IRQHandler. */
 #ifndef BOOT_DIAG_TRACE_USART_ISR
-#define BOOT_DIAG_TRACE_USART_ISR    0
+#define BOOT_DIAG_TRACE_USART_ISR    1
+#endif
+
+/* "BytesLeft" SystemView Data Plot: one sample per received chunk, stepping
+ * from the advertised size down to 0 (~10 bytes per sample). */
+#ifndef BOOT_DIAG_TRACE_BYTES_LEFT
+#define BOOT_DIAG_TRACE_BYTES_LEFT   1
+#endif
+
+/* Idle heartbeat: one SystemView System Time event every N ms so the
+ * timeline keeps advancing while the bootloader waits (bare-metal code
+ * records nothing when idle, which looks like a stopped recording).
+ * 0 disables it. ~10 bytes per event. */
+#ifndef BOOT_DIAG_HEARTBEAT_MS
+#define BOOT_DIAG_HEARTBEAT_MS       10000u
 #endif
 
 /* No-access MPU region directly below the stack. Power of two, >= 32,
@@ -142,6 +157,7 @@ typedef struct
   uint32_t uart_last_idx;
   uint32_t uart_last_rx_aborted;
   uint32_t last_progress_tick; /* HAL tick of last completed chunk           */
+  uint32_t bytes_remaining;    /* advertised size - bytes received so far    */
   uint32_t state_changes;
 
   /* Stack / MPU */
@@ -165,11 +181,13 @@ void BootDiag_StackFill(void);   /* first statement of main()               */
 void BootDiag_Init(void);        /* after clocks + RTT: SystemView, MPU     */
 void BootDiag_Poll(void);        /* main loop: stack low-water (100 ms)     */
 void BootDiag_MpuDisable(void);  /* before jumping to the application       */
+void BootDiag_SendSysDesc(void); /* from SystemView's system-desc callback   */
 
 void BootDiag_SizeAdvertised(uint32_t size, uint32_t capacity);
 void BootDiag_SizeRejected(uint32_t size, uint32_t capacity);
 void BootDiag_TransferStart(uint32_t size);
 void BootDiag_TransferDone(uint32_t bytes);                 /* ISR context */
+void BootDiag_BytesLeft(uint32_t remaining);                /* ISR context */
 void BootDiag_TransferAbort(BootAbortReason reason, uint32_t state, uint32_t idx);
 void BootDiag_HandshakeReset(BootAbortReason reason, uint32_t state);
 void BootDiag_ChunkBounds(uint32_t idx, uint32_t len, uint32_t capacity);
@@ -198,6 +216,21 @@ void BootDiag_ChunkArmedEvt(uint32_t idx);
   #define BOOT_DIAG_ISR_ENTER()       ((void)0)
   #define BOOT_DIAG_ISR_EXIT()        ((void)0)
 #endif
+
+/*---------------------------------------------------------------------------
+ * Bootloader receive helpers (boot_diag.c)
+ *-------------------------------------------------------------------------*/
+/* Receive capacity derived from the actual array, not from MAX_BUFFER_SIZE. */
+#define BOOT_IMAGE_CAPACITY   ((uint32_t)sizeof(((BootloaderData *)0)->ImageBuffer))
+#define BOOT_CHUNK_SIZE       (8u)
+
+extern uint8_t gBootAck;                 /* 1-byte handshake receive buffer */
+
+void Boot_SetState(BootloaderState next);
+bool Boot_ArmRx(uint8_t *buf, uint16_t len);
+void Boot_ResetToHandshake(BootAbortReason reason);
+void Boot_ArmNextChunk(void);
+void Boot_PollRecovery(void);
 
 /*---------------------------------------------------------------------------
  * Fault entry

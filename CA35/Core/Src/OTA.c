@@ -196,12 +196,22 @@ int main()
 
 
       uint32_t writeIdx=0;
+      const uint8_t writeAck[16] = {
+            0x49, 0x6D, 0x61, 0x67, 0x65, 0x20, 0x43, 0x6F,
+            0x6D, 0x70, 0x6C, 0x65, 0x74, 0x65, 0x0D, 0x0A
+        };
+      uint8_t rxAck[16]={0};
+
 	    while (1)
 		  {
-        if (writeIdx >= sizeof(image_buffer)) 
+        if (writeIdx >= sizeof(image_buffer) && read(fd, rxAck, sizeof(rxAck))) 
         {
-          puts("Binary transmitted")
-          break;
+          if (!memcmp(rxAck, writeAck, sizeof(writeAck)))
+          {
+            puts("Binary transmitted");
+            break;
+          }
+
         }
 				write(fd, &image_buffer[writeIdx], (sizeof(image_buffer) - writeIdx > 8) 
         ? 8 : (sizeof(image_buffer) - writeIdx));

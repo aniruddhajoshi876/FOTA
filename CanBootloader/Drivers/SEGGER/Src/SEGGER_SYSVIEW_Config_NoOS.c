@@ -49,6 +49,9 @@ Revision: $Rev: 9599 $
 */
 #include "SEGGER_SYSVIEW.h"
 #include "SEGGER_SYSVIEW_Conf.h"
+// From boot_diag.c. Declared here rather than including boot_diag.h, which
+// pulls in CMSIS and its uint32_t SystemCoreClock (clashes with the line below).
+void BootDiag_SendSysDesc(void);
 
 // SystemcoreClock can be used in most CMSIS compatible projects.
 // In non-CMSIS projects define SYSVIEW_CPU_FREQ.
@@ -108,6 +111,7 @@ static void _cbSendSystemDesc(void) {
   SEGGER_SYSVIEW_SendSysDesc("N="SYSVIEW_APP_NAME",D="SYSVIEW_DEVICE_NAME);
   SEGGER_SYSVIEW_SendSysDesc("I#15=SysTick");
   SEGGER_SYSVIEW_SendSysDesc("I#53=USART1");   // USART1_IRQn 37 + 16
+  BootDiag_SendSysDesc();                      // Data Plot channels (re-sent on every connect)
 }
 
 /*********************************************************************

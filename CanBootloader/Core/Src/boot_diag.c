@@ -74,6 +74,11 @@ static SEGGER_SYSVIEW_MODULE sModState = { DESC_STATE, 1, 0, NULL, NULL };
 /* SystemView Data Plot channel IDs */
 #define DATA_ID_BYTES_LEFT  0u
 
+/* printf mirror (BootDiag_ConsoleWrite): one line collected, then sent. */
+static volatile bool     sSysviewReady;
+static char              sConsoleLine[SEGGER_SYSVIEW_MAX_STRING_LEN];
+static uint32_t          sConsoleLen;
+
 static volatile uint32_t sXferStartCycles;
 static volatile uint32_t sXferStartTick;
 static uint32_t          sLastStackPoll;
@@ -245,6 +250,7 @@ void BootDiag_Init(void)
   SEGGER_SYSVIEW_RegisterModule(&sModChunk);
   SEGGER_SYSVIEW_RegisterModule(&sModState);
   SEGGER_SYSVIEW_Start();
+  sSysviewReady = true;                  /* printf may now be mirrored */
 
   uint32_t guard_base = 0u;
   const BootMpuStatus mpu = MpuGuardSetup(&guard_base);
@@ -266,6 +272,49 @@ void BootDiag_Init(void)
   SEGGER_SYSVIEW_NameMarker(BOOT_MARKER_IMAGE_RX_ABORT, "ImageRx ABORTED");
   sLastStackPoll = HAL_GetTick();
   StackCheck();
+}
+
+/*---------------------------------------------------------------------------
+ * printf mirror. Called from _write() with the same bytes that go to RTT
+ * channel 0. Complete lines (CR/LF stripped) become SystemView "Print"
+ * messages in the Events list and Terminal. Lines longer than the SystemView
+ * string limit are sent in pieces. Output before BootDiag_Init() is RTT only.
+ *-------------------------------------------------------------------------*/
+static void ConsoleFlush(void)
+{
+  if (sConsoleLen != 0u)
+  {
+    sConsoleLine[sConsoleLen] = '\0';
+    SEGGER_SYSVIEW_Print(sConsoleLine);
+    sConsoleLen = 0u;
+  }
+}
+
+void BootDiag_ConsoleWrite(const char *ptr, int len)
+{
+  if (!sSysviewReady || (ptr == NULL) || (len <= 0))
+  {
+    return;
+  }
+
+  const uint32_t pm = irq_save();         /* line buffer is shared state */
+  for (int i = 0; i < len; i++)
+  {
+    const char c = ptr[i];
+    if (c == '\n')
+    {
+      ConsoleFlush();
+    }
+    else if (c != '\r')
+    {
+      sConsoleLine[sConsoleLen++] = c;
+      if (sConsoleLen >= (sizeof(sConsoleLine) - 1u))
+      {
+        ConsoleFlush();
+      }
+    }
+  }
+  irq_restore(pm);
 }
 
 /*---------------------------------------------------------------------------

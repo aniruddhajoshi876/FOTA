@@ -107,8 +107,8 @@ int main(void)
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
   SEGGER_RTT_Init();
-  printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n");
   BootDiag_Init();        /* SystemView (bare-metal config), MPU stack guard */
+  printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n"); /* after Init: also reaches SystemView */
   BootDiag_StateChange((uint32_t)gBootloaderStates, (uint32_t)gBootloaderStates, 0u); /* initial state */
 
   (void)Boot_ArmRx(&gBootAck, sizeof(gBootAck));

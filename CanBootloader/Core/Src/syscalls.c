@@ -78,10 +78,14 @@ __attribute__((weak)) int _read(int file, char *ptr, int len)
   return len;
 }
 
-/* printf -> SEGGER RTT channel 0 (view with J-Link RTT Viewer) */
+/* printf -> SEGGER RTT channel 0 (J-Link RTT Viewer) and, line by line,
+ * SystemView's Events list / Terminal (BootDiag_ConsoleWrite). */
+extern void BootDiag_ConsoleWrite(const char *ptr, int len);
+
 __attribute__((weak)) int _write(int file, char *ptr, int len)
 {
   (void)file;
+  BootDiag_ConsoleWrite(ptr, len);
   return (int)SEGGER_RTT_Write(0, ptr, (unsigned)len);
 }
 

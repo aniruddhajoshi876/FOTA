@@ -182,6 +182,7 @@ void BootDiag_Init(void);        /* after clocks + RTT: SystemView, MPU     */
 void BootDiag_Poll(void);        /* main loop: stack low-water (100 ms)     */
 void BootDiag_MpuDisable(void);  /* before jumping to the application       */
 void BootDiag_SendSysDesc(void); /* from SystemView's system-desc callback   */
+void BootDiag_ConsoleWrite(const char *ptr, int len); /* _write(): printf -> SystemView */
 
 void BootDiag_SizeAdvertised(uint32_t size, uint32_t capacity);
 void BootDiag_SizeRejected(uint32_t size, uint32_t capacity);

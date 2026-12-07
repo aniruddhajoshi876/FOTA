@@ -13,10 +13,12 @@
 #include <stdbool.h>
 #include <string.h>
 #include "crc.h"
+#include "usart.h"
+#include <stdio.h>
 
 
 #define BOOTLOADER_ID		      (0x01)
-#define BOOTLOADER_SIZE       	  (100 * 1024)
+#define BOOTLOADER_SIZE       	  (50 * 1024)
 #define APP_START_ADDRESS     	  (0x08000000 + BOOTLOADER_SIZE)
 #define APP_RESET_VECTOR          (APP_START_ADDRESS + 4) // 0x08008004
 #define MAX_BUFFER_SIZE           (100 * 1024) // 102,400 bytes
@@ -47,6 +49,7 @@ extern BootloaderData gBootloaderData;
 extern volatile uint32_t ImageSize;
 
 void runBootloader();
+void AcquireNewImage(void);
 
 
 #endif /* INC_BOOTLOADER_H_ */

@@ -5528,7 +5528,7 @@ END GROUP
  *(.resource_table*)
                 0x81200000                        . = ALIGN (0x4)
 
-.text           0x80a00000     0x3be8
+.text           0x80a00000     0x3bd0
                 0x80a00000                        . = ALIGN (0x8)
  *(.text)
  .text          0x80a00000       0x40 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
@@ -5565,583 +5565,584 @@ END GROUP
  .text.MX_UCPD1_Init
                 0x80a00688        0xc ./Core/Src/main.o
  .text.MX_GPIO_Init
-                0x80a00694      0x13c ./Core/Src/main.o
+                0x80a00694      0x120 ./Core/Src/main.o
  .text.Error_Handler
-                0x80a007d0        0xc ./Core/Src/main.o
-                0x80a007d0                Error_Handler
+                0x80a007b4        0xc ./Core/Src/main.o
+                0x80a007b4                Error_Handler
  .text.HAL_MspInit
-                0x80a007dc       0x18 ./Core/Src/stm32mp2xx_hal_msp.o
-                0x80a007dc                HAL_MspInit
+                0x80a007c0       0x18 ./Core/Src/stm32mp2xx_hal_msp.o
+                0x80a007c0                HAL_MspInit
  .text.HAL_ADC_MspInit
-                0x80a007f4       0xa8 ./Core/Src/stm32mp2xx_hal_msp.o
-                0x80a007f4                HAL_ADC_MspInit
+                0x80a007d8       0xa8 ./Core/Src/stm32mp2xx_hal_msp.o
+                0x80a007d8                HAL_ADC_MspInit
  .text.HAL_I2C_MspInit
-                0x80a0089c       0xac ./Core/Src/stm32mp2xx_hal_msp.o
-                0x80a0089c                HAL_I2C_MspInit
+                0x80a00880       0xac ./Core/Src/stm32mp2xx_hal_msp.o
+                0x80a00880                HAL_I2C_MspInit
  .text.HAL_IPCC_MspInit
-                0x80a00948       0x30 ./Core/Src/stm32mp2xx_hal_msp.o
-                0x80a00948                HAL_IPCC_MspInit
+                0x80a0092c       0x30 ./Core/Src/stm32mp2xx_hal_msp.o
+                0x80a0092c                HAL_IPCC_MspInit
  .text.HAL_UART_MspInit
-                0x80a00978       0x98 ./Core/Src/stm32mp2xx_hal_msp.o
-                0x80a00978                HAL_UART_MspInit
+                0x80a0095c       0x98 ./Core/Src/stm32mp2xx_hal_msp.o
+                0x80a0095c                HAL_UART_MspInit
  .text.NMI_Handler
-                0x80a00a10        0x8 ./Core/Src/stm32mp2xx_it.o
-                0x80a00a10                NMI_Handler
+                0x80a009f4        0x8 ./Core/Src/stm32mp2xx_it.o
+                0x80a009f4                NMI_Handler
  .text.HardFault_Handler
-                0x80a00a18        0x8 ./Core/Src/stm32mp2xx_it.o
-                0x80a00a18                HardFault_Handler
+                0x80a009fc        0x8 ./Core/Src/stm32mp2xx_it.o
+                0x80a009fc                HardFault_Handler
  .text.MemManage_Handler
-                0x80a00a20        0x8 ./Core/Src/stm32mp2xx_it.o
-                0x80a00a20                MemManage_Handler
+                0x80a00a04        0x8 ./Core/Src/stm32mp2xx_it.o
+                0x80a00a04                MemManage_Handler
  .text.BusFault_Handler
-                0x80a00a28        0x8 ./Core/Src/stm32mp2xx_it.o
-                0x80a00a28                BusFault_Handler
+                0x80a00a0c        0x8 ./Core/Src/stm32mp2xx_it.o
+                0x80a00a0c                BusFault_Handler
  .text.UsageFault_Handler
-                0x80a00a30        0x8 ./Core/Src/stm32mp2xx_it.o
-                0x80a00a30                UsageFault_Handler
+                0x80a00a14        0x8 ./Core/Src/stm32mp2xx_it.o
+                0x80a00a14                UsageFault_Handler
  .text.SecureFault_Handler
-                0x80a00a38        0x8 ./Core/Src/stm32mp2xx_it.o
-                0x80a00a38                SecureFault_Handler
+                0x80a00a1c        0x8 ./Core/Src/stm32mp2xx_it.o
+                0x80a00a1c                SecureFault_Handler
  .text.SVC_Handler
-                0x80a00a40        0xe ./Core/Src/stm32mp2xx_it.o
-                0x80a00a40                SVC_Handler
+                0x80a00a24        0xe ./Core/Src/stm32mp2xx_it.o
+                0x80a00a24                SVC_Handler
  .text.DebugMon_Handler
-                0x80a00a4e        0xe ./Core/Src/stm32mp2xx_it.o
-                0x80a00a4e                DebugMon_Handler
+                0x80a00a32        0xe ./Core/Src/stm32mp2xx_it.o
+                0x80a00a32                DebugMon_Handler
  .text.PendSV_Handler
-                0x80a00a5c        0xe ./Core/Src/stm32mp2xx_it.o
-                0x80a00a5c                PendSV_Handler
+                0x80a00a40        0xe ./Core/Src/stm32mp2xx_it.o
+                0x80a00a40                PendSV_Handler
  .text.SysTick_Handler
-                0x80a00a6a        0xc ./Core/Src/stm32mp2xx_it.o
-                0x80a00a6a                SysTick_Handler
- *fill*         0x80a00a76        0x2 
+                0x80a00a4e        0xc ./Core/Src/stm32mp2xx_it.o
+                0x80a00a4e                SysTick_Handler
+ *fill*         0x80a00a5a        0x2 
  .text.IPCC1_RX_IRQHandler
-                0x80a00a78       0x14 ./Core/Src/stm32mp2xx_it.o
-                0x80a00a78                IPCC1_RX_IRQHandler
+                0x80a00a5c       0x14 ./Core/Src/stm32mp2xx_it.o
+                0x80a00a5c                IPCC1_RX_IRQHandler
  .text.RCC_WAKEUP_IRQHandler
-                0x80a00a8c        0xc ./Core/Src/stm32mp2xx_it.o
-                0x80a00a8c                RCC_WAKEUP_IRQHandler
+                0x80a00a70        0xc ./Core/Src/stm32mp2xx_it.o
+                0x80a00a70                RCC_WAKEUP_IRQHandler
  .text.Reset_Handler
-                0x80a00a98       0x50 ./Core/Startup/startup_stm32mp257fakx.o
-                0x80a00a98                Reset_Handler
+                0x80a00a7c       0x50 ./Core/Startup/startup_stm32mp257fakx.o
+                0x80a00a7c                Reset_Handler
  .text.Default_Handler
-                0x80a00ae8        0x2 ./Core/Startup/startup_stm32mp257fakx.o
-                0x80a00ae8                HPDMA1_Channel13_IRQHandler
-                0x80a00ae8                TIM8_TRG_COM_IRQHandler
-                0x80a00ae8                DDRPHYC_IRQHandler
-                0x80a00ae8                TIM8_CC_IRQHandler
-                0x80a00ae8                USB3DR_BC_IRQHandler
-                0x80a00ae8                HPDMA2_Channel15_IRQHandler
-                0x80a00ae8                UART8_IRQHandler
-                0x80a00ae8                EXTI2_8_IRQHandler
-                0x80a00ae8                SPI4_IRQHandler
-                0x80a00ae8                CPU2_WAKEUP_PIN_IRQHandler
-                0x80a00ae8                FDCAN3_IT0_IRQHandler
-                0x80a00ae8                HPDMA2_Channel2_IRQHandler
-                0x80a00ae8                ETHSW_MSGBUF_IRQHandler
-                0x80a00ae8                ETH2_PMT_IRQHandler
-                0x80a00ae8                TIM1_CC_IRQHandler
-                0x80a00ae8                HPDMA3_Channel9_IRQHandler
-                0x80a00ae8                TIM10_IRQHandler
-                0x80a00ae8                TAMP_IRQHandler
-                0x80a00ae8                COMBOPHY_WAKEUP_IRQHandler
-                0x80a00ae8                TIM6_IRQHandler
-                0x80a00ae8                CSI_IRQHandler
-                0x80a00ae8                PVD_IRQHandler
-                0x80a00ae8                I2C1_IRQHandler
-                0x80a00ae8                LPTIM4_IRQHandler
-                0x80a00ae8                EXTI2_7_IRQHandler
-                0x80a00ae8                EXTI2_4_IRQHandler
-                0x80a00ae8                LPTIM2_IRQHandler
-                0x80a00ae8                IPCC2_RX_S_IRQHandler
-                0x80a00ae8                EXTI1_12_IRQHandler
-                0x80a00ae8                EXTI1_15_IRQHandler
-                0x80a00ae8                VDEC_IRQHandler
-                0x80a00ae8                IPCC2_TX_S_IRQHandler
-                0x80a00ae8                BUSPERFM_IRQHandler
-                0x80a00ae8                DDRCTRL_IRQHandler
-                0x80a00ae8                SERF_IRQHandler
-                0x80a00ae8                MDF1_FLT2_IRQHandler
-                0x80a00ae8                LPDMA_Channel2_IRQHandler
-                0x80a00ae8                UCPD1_VSAFE5V_IRQHandler
-                0x80a00ae8                LPTIM3_IRQHandler
-                0x80a00ae8                DFI_ERR_IRQHandler
-                0x80a00ae8                EXTI2_6_IRQHandler
-                0x80a00ae8                EXTI1_1_IRQHandler
-                0x80a00ae8                IWDG5_RST_IRQHandler
-                0x80a00ae8                IWDG4_RST_IRQHandler
-                0x80a00ae8                HPDMA1_Channel9_IRQHandler
-                0x80a00ae8                I3C2_IRQHandler
-                0x80a00ae8                FPU_IRQHandler
-                0x80a00ae8                USBH_OHCI_IRQHandler
-                0x80a00ae8                USB3DR_IRQHandler
-                0x80a00ae8                MDF1_FLT4_IRQHandler
-                0x80a00ae8                FDCAN1_IT1_IRQHandler
-                0x80a00ae8                HPDMA2_Channel6_IRQHandler
-                0x80a00ae8                EXTI1_6_IRQHandler
-                0x80a00ae8                RAMCFG_IRQHandler
-                0x80a00ae8                HPDMA1_Channel3_IRQHandler
-                0x80a00ae8                HPDMA3_WKUP_IRQHandler
-                0x80a00ae8                LPDMA_Channel1_IRQHandler
-                0x80a00ae8                I3C3_IRQHandler
-                0x80a00ae8                I2C7_IRQHandler
-                0x80a00ae8                LTDC_ER_IRQHandler
-                0x80a00ae8                HPDMA2_Channel10_IRQHandler
-                0x80a00ae8                VDDGPU_VD_IRQHandler
-                0x80a00ae8                IPCC1_TX_IRQHandler
-                0x80a00ae8                ADF1_FLT_IRQHandler
-                0x80a00ae8                HPDMA2_Channel12_IRQHandler
-                0x80a00ae8                SPI1_IRQHandler
-                0x80a00ae8                OCTOSPI1_IRQHandler
-                0x80a00ae8                IWDG3_IRQHandler
-                0x80a00ae8                IWDG4_IRQHandler
-                0x80a00ae8                USBH_WAKEUP_IRQHandler
-                0x80a00ae8                HPDMA3_Channel4_IRQHandler
-                0x80a00ae8                EXTI2_13_IRQHandler
-                0x80a00ae8                ETH2_LPI_IRQHandler
-                0x80a00ae8                MDF1_FLT7_IRQHandler
-                0x80a00ae8                TIM8_UP_IRQHandler
-                0x80a00ae8                I3C4_IRQHandler
-                0x80a00ae8                USBH_EHCI_IRQHandler
-                0x80a00ae8                HPDMA2_Channel4_IRQHandler
-                0x80a00ae8                nCTIIRQ2_IRQHandler
-                0x80a00ae8                HPDMA3_Channel2_IRQHandler
-                0x80a00ae8                I2C5_IRQHandler
-                0x80a00ae8                I2C4_IRQHandler
-                0x80a00ae8                GPU_IRQHandler
-                0x80a00ae8                OCTOSPI2_IRQHandler
-                0x80a00ae8                SAI2_IRQHandler
-                0x80a00ae8                MDF1_FLT1_IRQHandler
-                0x80a00ae8                ETHSW_IRQHandler
-                0x80a00ae8                EXTI2_3_IRQHandler
-                0x80a00ae8                ADC1_IRQHandler
-                0x80a00ae8                IPCC1_RX_S_IRQHandler
-                0x80a00ae8                PKA_IRQHandler
-                0x80a00ae8                USART6_IRQHandler
-                0x80a00ae8                EXTI2_10_IRQHandler
-                0x80a00ae8                I2C2_IRQHandler
-                0x80a00ae8                HPDMA1_Channel2_IRQHandler
-                0x80a00ae8                MDF1_FLT5_IRQHandler
-                0x80a00ae8                HPDMA3_Channel7_IRQHandler
-                0x80a00ae8                TIM20_TRG_COM_IRQHandler
-                0x80a00ae8                TIM17_IRQHandler
-                0x80a00ae8                USART3_IRQHandler
-                0x80a00ae8                HPDMA1_Channel6_IRQHandler
-                0x80a00ae8                HPDMA3_Channel11_IRQHandler
-                0x80a00ae8                RTC_IRQHandler
-                0x80a00ae8                IAC_IRQHandler
-                0x80a00ae8                HPDMA1_Channel0_IRQHandler
-                0x80a00ae8                SPI8_IRQHandler
-                0x80a00ae8                LPTIM5_IRQHandler
-                0x80a00ae8                HPDMA3_Channel8_IRQHandler
-                0x80a00ae8                HPDMA1_Channel1_IRQHandler
-                0x80a00ae8                LTDC_SEC_IRQHandler
-                0x80a00ae8                UART5_IRQHandler
-                0x80a00ae8                HPDMA3_Channel14_IRQHandler
-                0x80a00ae8                ADC3_IRQHandler
-                0x80a00ae8                TIM4_IRQHandler
-                0x80a00ae8                HPDMA2_Channel5_IRQHandler
-                0x80a00ae8                HPDMA3_Channel1_IRQHandler
-                0x80a00ae8                CRYP2_IRQHandler
-                0x80a00ae8                DDRPERFM_IRQHandler
-                0x80a00ae8                HPDMA2_Channel13_IRQHandler
-                0x80a00ae8                EXTI2_1_IRQHandler
-                0x80a00ae8                HPDMA1_Channel7_IRQHandler
-                0x80a00ae8                EXTI2_14_IRQHandler
-                0x80a00ae8                EXTI1_0_IRQHandler
-                0x80a00ae8                TIM16_IRQHandler
-                0x80a00ae8                UART4_IRQHandler
-                0x80a00ae8                ETH2_SBD_IRQHandler
-                0x80a00ae8                ETH1_PMT_IRQHandler
-                0x80a00ae8                TIM3_IRQHandler
-                0x80a00ae8                RCC_IRQHandler
-                0x80a00ae8                UART9_IRQHandler
-                0x80a00ae8                I2C6_IRQHandler
-                0x80a00ae8                TIM20_UP_IRQHandler
-                0x80a00ae8                TIM1_TRG_COM_IRQHandler
-                0x80a00ae8                IWDG2_RST_IRQHandler
-                0x80a00ae8                nCTIIRQ1_IRQHandler
-                0x80a00ae8                HPDMA1_WKUP_IRQHandler
-                0x80a00ae8                Default_Handler
-                0x80a00ae8                SPI7_IRQHandler
-                0x80a00ae8                HPDMA1_Channel8_IRQHandler
-                0x80a00ae8                EXTI1_13_IRQHandler
-                0x80a00ae8                HPDMA2_Channel14_IRQHandler
-                0x80a00ae8                TIM14_IRQHandler
-                0x80a00ae8                TIM13_IRQHandler
-                0x80a00ae8                EXTI1_8_IRQHandler
-                0x80a00ae8                OTFDEC1_IRQHandler
-                0x80a00ae8                HPDMA3_Channel13_IRQHandler
-                0x80a00ae8                HPDMA2_Channel9_IRQHandler
-                0x80a00ae8                EXTI2_9_IRQHandler
-                0x80a00ae8                LPDMA_Channel3_IRQHandler
-                0x80a00ae8                IPCC1_TX_S_IRQHandler
-                0x80a00ae8                SPI5_IRQHandler
-                0x80a00ae8                HPDMA3_Channel10_IRQHandler
-                0x80a00ae8                EXTI2_11_IRQHandler
-                0x80a00ae8                TIM12_IRQHandler
-                0x80a00ae8                TIM7_IRQHandler
-                0x80a00ae8                FDCAN3_IT1_IRQHandler
-                0x80a00ae8                HPDMA1_Channel10_IRQHandler
-                0x80a00ae8                SAES_IRQHandler
-                0x80a00ae8                SDMMC1_IRQHandler
-                0x80a00ae8                EXTI1_7_IRQHandler
-                0x80a00ae8                TIM5_IRQHandler
-                0x80a00ae8                UCPD1_IRQHandler
-                0x80a00ae8                HPDMA1_Channel5_IRQHandler
-                0x80a00ae8                TIM15_IRQHandler
-                0x80a00ae8                HPDMA1_Channel4_IRQHandler
-                0x80a00ae8                SDMMC3_IRQHandler
-                0x80a00ae8                HPDMA2_WKUP_IRQHandler
-                0x80a00ae8                HPDMA1_Channel15_IRQHandler
-                0x80a00ae8                VDDCPU_VD_IRQHandler
-                0x80a00ae8                LTDC_IRQHandler
-                0x80a00ae8                SAI3_IRQHandler
-                0x80a00ae8                CPU1_SEV_IRQHandler
-                0x80a00ae8                I2C3_IRQHandler
-                0x80a00ae8                ADC2_IRQHandler
-                0x80a00ae8                SPI2_IRQHandler
-                0x80a00ae8                EXTI1_5_IRQHandler
-                0x80a00ae8                HPDMA3_Channel5_IRQHandler
-                0x80a00ae8                HPDMA3_Channel6_IRQHandler
-                0x80a00ae8                HPDMA1_Channel11_IRQHandler
-                0x80a00ae8                EXTI1_9_IRQHandler
-                0x80a00ae8                HPDMA3_Channel12_IRQHandler
-                0x80a00ae8                OTFDEC2_IRQHandler
-                0x80a00ae8                CRYP1_IRQHandler
-                0x80a00ae8                HPDMA2_Channel11_IRQHandler
-                0x80a00ae8                VENC_IRQHandler
-                0x80a00ae8                EXTI1_3_IRQHandler
-                0x80a00ae8                RCC_HSI_FMON_IRQHandler
-                0x80a00ae8                HPDMA3_Channel15_IRQHandler
-                0x80a00ae8                ETH1_LPI_IRQHandler
-                0x80a00ae8                RTC_S_IRQHandler
-                0x80a00ae8                RNG_IRQHandler
-                0x80a00ae8                DCACHE_IRQHandler
-                0x80a00ae8                FDCAN2_IT1_IRQHandler
-                0x80a00ae8                PVM_IRQHandler
-                0x80a00ae8                ETHSW_FSC_IRQHandler
-                0x80a00ae8                HSEM_S_IRQHandler
-                0x80a00ae8                IPCC2_RX_IRQHandler
-                0x80a00ae8                EXTI2_2_IRQHandler
-                0x80a00ae8                DSI_IRQHandler
-                0x80a00ae8                HSEM_IRQHandler
-                0x80a00ae8                IWDG1_RST_IRQHandler
-                0x80a00ae8                TIM1_UP_IRQHandler
-                0x80a00ae8                EXTI2_5_IRQHandler
-                0x80a00ae8                HPDMA2_Channel0_IRQHandler
-                0x80a00ae8                SPI6_IRQHandler
-                0x80a00ae8                LTDC_SEC_ER_IRQHandler
-                0x80a00ae8                EXTI2_0_IRQHandler
-                0x80a00ae8                FDCAN2_IT0_IRQHandler
-                0x80a00ae8                I3C1_IRQHandler
-                0x80a00ae8                UCPD1_VBUS_IRQHandler
-                0x80a00ae8                HPDMA1_Channel14_IRQHandler
-                0x80a00ae8                LPUART1_IRQHandler
-                0x80a00ae8                MDF1_FLT0_IRQHandler
-                0x80a00ae8                FDCAN1_IT0_IRQHandler
-                0x80a00ae8                TIM2_IRQHandler
-                0x80a00ae8                TAMP_S_IRQHandler
-                0x80a00ae8                HPDMA2_Channel1_IRQHandler
-                0x80a00ae8                TIM1_BRK_IRQHandler
-                0x80a00ae8                SDMMC2_IRQHandler
-                0x80a00ae8                WWDG2_RST_IRQHandler
-                0x80a00ae8                VDDCORE_VD_IRQHandler
-                0x80a00ae8                TIM11_IRQHandler
-                0x80a00ae8                DTS_IRQHandler
-                0x80a00ae8                UART7_IRQHandler
-                0x80a00ae8                MDF1_FLT3_IRQHandler
-                0x80a00ae8                HPDMA3_Channel3_IRQHandler
-                0x80a00ae8                USART2_IRQHandler
-                0x80a00ae8                HPDMA2_Channel8_IRQHandler
-                0x80a00ae8                SAI4_IRQHandler
-                0x80a00ae8                TIM20_BRK_IRQHandler
-                0x80a00ae8                SPDIFRX_IRQHandler
-                0x80a00ae8                TIM8_BRK_IRQHandler
-                0x80a00ae8                EXTI1_10_IRQHandler
-                0x80a00ae8                IPCC2_TX_IRQHandler
-                0x80a00ae8                HPDMA1_Channel12_IRQHandler
-                0x80a00ae8                EXTI2_12_IRQHandler
-                0x80a00ae8                EXTI1_2_IRQHandler
-                0x80a00ae8                WWDG1_IRQHandler
-                0x80a00ae8                TIM20_CC_IRQHandler
-                0x80a00ae8                HPDMA2_Channel3_IRQHandler
-                0x80a00ae8                USART1_IRQHandler
-                0x80a00ae8                SPI3_IRQHandler
-                0x80a00ae8                MDF1_FLT6_IRQHandler
-                0x80a00ae8                DCMIPP_IRQHandler
-                0x80a00ae8                FMC_IRQHandler
-                0x80a00ae8                LPDMA_WKUP_IRQHandler
-                0x80a00ae8                IS2M_IRQHandler
-                0x80a00ae8                FDCAN_CAL_IRQHandler
-                0x80a00ae8                ETH1_SBD_IRQHandler
-                0x80a00ae8                HPDMA2_Channel7_IRQHandler
-                0x80a00ae8                CPU3_SEV_IRQHandler
-                0x80a00ae8                I2C8_IRQHandler
-                0x80a00ae8                LPTIM1_IRQHandler
-                0x80a00ae8                EXTI2_15_IRQHandler
-                0x80a00ae8                DCMI_PSSI_IRQHandler
-                0x80a00ae8                EXTI1_11_IRQHandler
-                0x80a00ae8                EXTI1_14_IRQHandler
-                0x80a00ae8                HPDMA3_Channel0_IRQHandler
-                0x80a00ae8                EXTI1_4_IRQHandler
-                0x80a00ae8                ICACHE_IRQHandler
-                0x80a00ae8                LPDMA_Channel0_IRQHandler
-                0x80a00ae8                SAI1_IRQHandler
-                0x80a00ae8                HASH_IRQHandler
-                0x80a00ae8                USB3DR_WAKEUP_IRQHandler
+                0x80a00acc        0x2 ./Core/Startup/startup_stm32mp257fakx.o
+                0x80a00acc                HPDMA1_Channel13_IRQHandler
+                0x80a00acc                TIM8_TRG_COM_IRQHandler
+                0x80a00acc                DDRPHYC_IRQHandler
+                0x80a00acc                TIM8_CC_IRQHandler
+                0x80a00acc                USB3DR_BC_IRQHandler
+                0x80a00acc                HPDMA2_Channel15_IRQHandler
+                0x80a00acc                UART8_IRQHandler
+                0x80a00acc                EXTI2_8_IRQHandler
+                0x80a00acc                SPI4_IRQHandler
+                0x80a00acc                CPU2_WAKEUP_PIN_IRQHandler
+                0x80a00acc                FDCAN3_IT0_IRQHandler
+                0x80a00acc                HPDMA2_Channel2_IRQHandler
+                0x80a00acc                ETHSW_MSGBUF_IRQHandler
+                0x80a00acc                ETH2_PMT_IRQHandler
+                0x80a00acc                TIM1_CC_IRQHandler
+                0x80a00acc                HPDMA3_Channel9_IRQHandler
+                0x80a00acc                TIM10_IRQHandler
+                0x80a00acc                TAMP_IRQHandler
+                0x80a00acc                COMBOPHY_WAKEUP_IRQHandler
+                0x80a00acc                TIM6_IRQHandler
+                0x80a00acc                CSI_IRQHandler
+                0x80a00acc                PVD_IRQHandler
+                0x80a00acc                I2C1_IRQHandler
+                0x80a00acc                LPTIM4_IRQHandler
+                0x80a00acc                EXTI2_7_IRQHandler
+                0x80a00acc                EXTI2_4_IRQHandler
+                0x80a00acc                LPTIM2_IRQHandler
+                0x80a00acc                IPCC2_RX_S_IRQHandler
+                0x80a00acc                EXTI1_12_IRQHandler
+                0x80a00acc                EXTI1_15_IRQHandler
+                0x80a00acc                VDEC_IRQHandler
+                0x80a00acc                IPCC2_TX_S_IRQHandler
+                0x80a00acc                BUSPERFM_IRQHandler
+                0x80a00acc                DDRCTRL_IRQHandler
+                0x80a00acc                SERF_IRQHandler
+                0x80a00acc                MDF1_FLT2_IRQHandler
+                0x80a00acc                LPDMA_Channel2_IRQHandler
+                0x80a00acc                UCPD1_VSAFE5V_IRQHandler
+                0x80a00acc                LPTIM3_IRQHandler
+                0x80a00acc                DFI_ERR_IRQHandler
+                0x80a00acc                EXTI2_6_IRQHandler
+                0x80a00acc                EXTI1_1_IRQHandler
+                0x80a00acc                IWDG5_RST_IRQHandler
+                0x80a00acc                IWDG4_RST_IRQHandler
+                0x80a00acc                HPDMA1_Channel9_IRQHandler
+                0x80a00acc                I3C2_IRQHandler
+                0x80a00acc                FPU_IRQHandler
+                0x80a00acc                USBH_OHCI_IRQHandler
+                0x80a00acc                USB3DR_IRQHandler
+                0x80a00acc                MDF1_FLT4_IRQHandler
+                0x80a00acc                FDCAN1_IT1_IRQHandler
+                0x80a00acc                HPDMA2_Channel6_IRQHandler
+                0x80a00acc                EXTI1_6_IRQHandler
+                0x80a00acc                RAMCFG_IRQHandler
+                0x80a00acc                HPDMA1_Channel3_IRQHandler
+                0x80a00acc                HPDMA3_WKUP_IRQHandler
+                0x80a00acc                LPDMA_Channel1_IRQHandler
+                0x80a00acc                I3C3_IRQHandler
+                0x80a00acc                I2C7_IRQHandler
+                0x80a00acc                LTDC_ER_IRQHandler
+                0x80a00acc                HPDMA2_Channel10_IRQHandler
+                0x80a00acc                VDDGPU_VD_IRQHandler
+                0x80a00acc                IPCC1_TX_IRQHandler
+                0x80a00acc                ADF1_FLT_IRQHandler
+                0x80a00acc                HPDMA2_Channel12_IRQHandler
+                0x80a00acc                SPI1_IRQHandler
+                0x80a00acc                OCTOSPI1_IRQHandler
+                0x80a00acc                IWDG3_IRQHandler
+                0x80a00acc                IWDG4_IRQHandler
+                0x80a00acc                USBH_WAKEUP_IRQHandler
+                0x80a00acc                HPDMA3_Channel4_IRQHandler
+                0x80a00acc                EXTI2_13_IRQHandler
+                0x80a00acc                ETH2_LPI_IRQHandler
+                0x80a00acc                MDF1_FLT7_IRQHandler
+                0x80a00acc                TIM8_UP_IRQHandler
+                0x80a00acc                I3C4_IRQHandler
+                0x80a00acc                USBH_EHCI_IRQHandler
+                0x80a00acc                HPDMA2_Channel4_IRQHandler
+                0x80a00acc                nCTIIRQ2_IRQHandler
+                0x80a00acc                HPDMA3_Channel2_IRQHandler
+                0x80a00acc                I2C5_IRQHandler
+                0x80a00acc                I2C4_IRQHandler
+                0x80a00acc                GPU_IRQHandler
+                0x80a00acc                OCTOSPI2_IRQHandler
+                0x80a00acc                SAI2_IRQHandler
+                0x80a00acc                MDF1_FLT1_IRQHandler
+                0x80a00acc                ETHSW_IRQHandler
+                0x80a00acc                EXTI2_3_IRQHandler
+                0x80a00acc                ADC1_IRQHandler
+                0x80a00acc                IPCC1_RX_S_IRQHandler
+                0x80a00acc                PKA_IRQHandler
+                0x80a00acc                USART6_IRQHandler
+                0x80a00acc                EXTI2_10_IRQHandler
+                0x80a00acc                I2C2_IRQHandler
+                0x80a00acc                HPDMA1_Channel2_IRQHandler
+                0x80a00acc                MDF1_FLT5_IRQHandler
+                0x80a00acc                HPDMA3_Channel7_IRQHandler
+                0x80a00acc                TIM20_TRG_COM_IRQHandler
+                0x80a00acc                TIM17_IRQHandler
+                0x80a00acc                USART3_IRQHandler
+                0x80a00acc                HPDMA1_Channel6_IRQHandler
+                0x80a00acc                HPDMA3_Channel11_IRQHandler
+                0x80a00acc                RTC_IRQHandler
+                0x80a00acc                IAC_IRQHandler
+                0x80a00acc                HPDMA1_Channel0_IRQHandler
+                0x80a00acc                SPI8_IRQHandler
+                0x80a00acc                LPTIM5_IRQHandler
+                0x80a00acc                HPDMA3_Channel8_IRQHandler
+                0x80a00acc                HPDMA1_Channel1_IRQHandler
+                0x80a00acc                LTDC_SEC_IRQHandler
+                0x80a00acc                UART5_IRQHandler
+                0x80a00acc                HPDMA3_Channel14_IRQHandler
+                0x80a00acc                ADC3_IRQHandler
+                0x80a00acc                TIM4_IRQHandler
+                0x80a00acc                HPDMA2_Channel5_IRQHandler
+                0x80a00acc                HPDMA3_Channel1_IRQHandler
+                0x80a00acc                CRYP2_IRQHandler
+                0x80a00acc                DDRPERFM_IRQHandler
+                0x80a00acc                HPDMA2_Channel13_IRQHandler
+                0x80a00acc                EXTI2_1_IRQHandler
+                0x80a00acc                HPDMA1_Channel7_IRQHandler
+                0x80a00acc                EXTI2_14_IRQHandler
+                0x80a00acc                EXTI1_0_IRQHandler
+                0x80a00acc                TIM16_IRQHandler
+                0x80a00acc                UART4_IRQHandler
+                0x80a00acc                ETH2_SBD_IRQHandler
+                0x80a00acc                ETH1_PMT_IRQHandler
+                0x80a00acc                TIM3_IRQHandler
+                0x80a00acc                RCC_IRQHandler
+                0x80a00acc                UART9_IRQHandler
+                0x80a00acc                I2C6_IRQHandler
+                0x80a00acc                TIM20_UP_IRQHandler
+                0x80a00acc                TIM1_TRG_COM_IRQHandler
+                0x80a00acc                IWDG2_RST_IRQHandler
+                0x80a00acc                nCTIIRQ1_IRQHandler
+                0x80a00acc                HPDMA1_WKUP_IRQHandler
+                0x80a00acc                Default_Handler
+                0x80a00acc                SPI7_IRQHandler
+                0x80a00acc                HPDMA1_Channel8_IRQHandler
+                0x80a00acc                EXTI1_13_IRQHandler
+                0x80a00acc                HPDMA2_Channel14_IRQHandler
+                0x80a00acc                TIM14_IRQHandler
+                0x80a00acc                TIM13_IRQHandler
+                0x80a00acc                EXTI1_8_IRQHandler
+                0x80a00acc                OTFDEC1_IRQHandler
+                0x80a00acc                HPDMA3_Channel13_IRQHandler
+                0x80a00acc                HPDMA2_Channel9_IRQHandler
+                0x80a00acc                EXTI2_9_IRQHandler
+                0x80a00acc                LPDMA_Channel3_IRQHandler
+                0x80a00acc                IPCC1_TX_S_IRQHandler
+                0x80a00acc                SPI5_IRQHandler
+                0x80a00acc                HPDMA3_Channel10_IRQHandler
+                0x80a00acc                EXTI2_11_IRQHandler
+                0x80a00acc                TIM12_IRQHandler
+                0x80a00acc                TIM7_IRQHandler
+                0x80a00acc                FDCAN3_IT1_IRQHandler
+                0x80a00acc                HPDMA1_Channel10_IRQHandler
+                0x80a00acc                SAES_IRQHandler
+                0x80a00acc                SDMMC1_IRQHandler
+                0x80a00acc                EXTI1_7_IRQHandler
+                0x80a00acc                TIM5_IRQHandler
+                0x80a00acc                UCPD1_IRQHandler
+                0x80a00acc                HPDMA1_Channel5_IRQHandler
+                0x80a00acc                TIM15_IRQHandler
+                0x80a00acc                HPDMA1_Channel4_IRQHandler
+                0x80a00acc                SDMMC3_IRQHandler
+                0x80a00acc                HPDMA2_WKUP_IRQHandler
+                0x80a00acc                HPDMA1_Channel15_IRQHandler
+                0x80a00acc                VDDCPU_VD_IRQHandler
+                0x80a00acc                LTDC_IRQHandler
+                0x80a00acc                SAI3_IRQHandler
+                0x80a00acc                CPU1_SEV_IRQHandler
+                0x80a00acc                I2C3_IRQHandler
+                0x80a00acc                ADC2_IRQHandler
+                0x80a00acc                SPI2_IRQHandler
+                0x80a00acc                EXTI1_5_IRQHandler
+                0x80a00acc                HPDMA3_Channel5_IRQHandler
+                0x80a00acc                HPDMA3_Channel6_IRQHandler
+                0x80a00acc                HPDMA1_Channel11_IRQHandler
+                0x80a00acc                EXTI1_9_IRQHandler
+                0x80a00acc                HPDMA3_Channel12_IRQHandler
+                0x80a00acc                OTFDEC2_IRQHandler
+                0x80a00acc                CRYP1_IRQHandler
+                0x80a00acc                HPDMA2_Channel11_IRQHandler
+                0x80a00acc                VENC_IRQHandler
+                0x80a00acc                EXTI1_3_IRQHandler
+                0x80a00acc                RCC_HSI_FMON_IRQHandler
+                0x80a00acc                HPDMA3_Channel15_IRQHandler
+                0x80a00acc                ETH1_LPI_IRQHandler
+                0x80a00acc                RTC_S_IRQHandler
+                0x80a00acc                RNG_IRQHandler
+                0x80a00acc                DCACHE_IRQHandler
+                0x80a00acc                FDCAN2_IT1_IRQHandler
+                0x80a00acc                PVM_IRQHandler
+                0x80a00acc                ETHSW_FSC_IRQHandler
+                0x80a00acc                HSEM_S_IRQHandler
+                0x80a00acc                IPCC2_RX_IRQHandler
+                0x80a00acc                EXTI2_2_IRQHandler
+                0x80a00acc                DSI_IRQHandler
+                0x80a00acc                HSEM_IRQHandler
+                0x80a00acc                IWDG1_RST_IRQHandler
+                0x80a00acc                TIM1_UP_IRQHandler
+                0x80a00acc                EXTI2_5_IRQHandler
+                0x80a00acc                HPDMA2_Channel0_IRQHandler
+                0x80a00acc                SPI6_IRQHandler
+                0x80a00acc                LTDC_SEC_ER_IRQHandler
+                0x80a00acc                EXTI2_0_IRQHandler
+                0x80a00acc                FDCAN2_IT0_IRQHandler
+                0x80a00acc                I3C1_IRQHandler
+                0x80a00acc                UCPD1_VBUS_IRQHandler
+                0x80a00acc                HPDMA1_Channel14_IRQHandler
+                0x80a00acc                LPUART1_IRQHandler
+                0x80a00acc                MDF1_FLT0_IRQHandler
+                0x80a00acc                FDCAN1_IT0_IRQHandler
+                0x80a00acc                TIM2_IRQHandler
+                0x80a00acc                TAMP_S_IRQHandler
+                0x80a00acc                HPDMA2_Channel1_IRQHandler
+                0x80a00acc                TIM1_BRK_IRQHandler
+                0x80a00acc                SDMMC2_IRQHandler
+                0x80a00acc                WWDG2_RST_IRQHandler
+                0x80a00acc                VDDCORE_VD_IRQHandler
+                0x80a00acc                TIM11_IRQHandler
+                0x80a00acc                DTS_IRQHandler
+                0x80a00acc                UART7_IRQHandler
+                0x80a00acc                MDF1_FLT3_IRQHandler
+                0x80a00acc                HPDMA3_Channel3_IRQHandler
+                0x80a00acc                USART2_IRQHandler
+                0x80a00acc                HPDMA2_Channel8_IRQHandler
+                0x80a00acc                SAI4_IRQHandler
+                0x80a00acc                TIM20_BRK_IRQHandler
+                0x80a00acc                SPDIFRX_IRQHandler
+                0x80a00acc                TIM8_BRK_IRQHandler
+                0x80a00acc                EXTI1_10_IRQHandler
+                0x80a00acc                IPCC2_TX_IRQHandler
+                0x80a00acc                HPDMA1_Channel12_IRQHandler
+                0x80a00acc                EXTI2_12_IRQHandler
+                0x80a00acc                EXTI1_2_IRQHandler
+                0x80a00acc                WWDG1_IRQHandler
+                0x80a00acc                TIM20_CC_IRQHandler
+                0x80a00acc                HPDMA2_Channel3_IRQHandler
+                0x80a00acc                USART1_IRQHandler
+                0x80a00acc                SPI3_IRQHandler
+                0x80a00acc                MDF1_FLT6_IRQHandler
+                0x80a00acc                DCMIPP_IRQHandler
+                0x80a00acc                FMC_IRQHandler
+                0x80a00acc                LPDMA_WKUP_IRQHandler
+                0x80a00acc                IS2M_IRQHandler
+                0x80a00acc                FDCAN_CAL_IRQHandler
+                0x80a00acc                ETH1_SBD_IRQHandler
+                0x80a00acc                HPDMA2_Channel7_IRQHandler
+                0x80a00acc                CPU3_SEV_IRQHandler
+                0x80a00acc                I2C8_IRQHandler
+                0x80a00acc                LPTIM1_IRQHandler
+                0x80a00acc                EXTI2_15_IRQHandler
+                0x80a00acc                DCMI_PSSI_IRQHandler
+                0x80a00acc                EXTI1_11_IRQHandler
+                0x80a00acc                EXTI1_14_IRQHandler
+                0x80a00acc                HPDMA3_Channel0_IRQHandler
+                0x80a00acc                EXTI1_4_IRQHandler
+                0x80a00acc                ICACHE_IRQHandler
+                0x80a00acc                LPDMA_Channel0_IRQHandler
+                0x80a00acc                SAI1_IRQHandler
+                0x80a00acc                HASH_IRQHandler
+                0x80a00acc                USB3DR_WAKEUP_IRQHandler
  .text.HAL_Init
-                0x80a00aea       0x24 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
-                0x80a00aea                HAL_Init
- *fill*         0x80a00b0e        0x2 
+                0x80a00ace       0x24 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
+                0x80a00ace                HAL_Init
+ *fill*         0x80a00af2        0x2 
  .text.HAL_InitTick
-                0x80a00b10       0x48 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
-                0x80a00b10                HAL_InitTick
+                0x80a00af4       0x48 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
+                0x80a00af4                HAL_InitTick
  .text.HAL_IncTick
-                0x80a00b58       0x1c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
-                0x80a00b58                HAL_IncTick
+                0x80a00b3c       0x1c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
+                0x80a00b3c                HAL_IncTick
  .text.HAL_GetTick
-                0x80a00b74       0x18 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
-                0x80a00b74                HAL_GetTick
+                0x80a00b58       0x18 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
+                0x80a00b58                HAL_GetTick
  .text.LL_ADC_SetCommonClock
-                0x80a00b8c       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00b70       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetCommonPathInternalCh
-                0x80a00bb2       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00b96       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_GetCommonPathInternalCh
-                0x80a00bd8       0x1c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00bbc       0x1c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetPathInternalCh
-                0x80a00bf4       0x2a ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00bd8       0x2a ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_GetPathInternalCh
-                0x80a00c1e       0x1e ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00c02       0x1e ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetOffsetChannel
-                0x80a00c3c       0x3c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00c20       0x3c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_GetOffsetChannel
-                0x80a00c78       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00c5c       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetOffsetLevel
-                0x80a00ca4       0x36 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00c88       0x36 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetOffsetSign
-                0x80a00cda       0x36 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00cbe       0x36 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetOffsetSignedSaturation
-                0x80a00d10       0x36 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00cf4       0x36 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetOffsetUnsignedSaturation
-                0x80a00d46       0x36 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00d2a       0x36 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetGainCompensation
-                0x80a00d7c       0x46 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00d60       0x46 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_REG_SetSequencerRanks
-                0x80a00dc2       0x58 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00da6       0x58 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetChannelSamplingTime
-                0x80a00e1a       0x56 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00dfe       0x56 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_SetChannelSingleDiff
-                0x80a00e70       0x48 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00e54       0x48 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_DisableDeepPowerDown
-                0x80a00eb8       0x24 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00e9c       0x24 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_IsDeepPowerDownEnabled
-                0x80a00edc       0x28 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00ec0       0x28 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_IsEnabled
-                0x80a00f04       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00ee8       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_REG_IsConversionOngoing
-                0x80a00f2a       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00f0e       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
  .text.LL_ADC_INJ_IsConversionOngoing
-                0x80a00f50       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
- *fill*         0x80a00f76        0x2 
+                0x80a00f34       0x26 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+ *fill*         0x80a00f5a        0x2 
  .text.HAL_ADC_Init
-                0x80a00f78      0x2d0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
-                0x80a00f78                HAL_ADC_Init
+                0x80a00f5c      0x2d0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a00f5c                HAL_ADC_Init
  .text.HAL_ADC_ConfigChannel
-                0x80a01248      0x6ac ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
-                0x80a01248                HAL_ADC_ConfigChannel
+                0x80a0122c      0x6ac ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+                0x80a0122c                HAL_ADC_ConfigChannel
  .text.__NVIC_SetPriorityGrouping
-                0x80a018f4       0x48 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a018d8       0x48 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
  .text.__NVIC_GetPriorityGrouping
-                0x80a0193c       0x1c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a01920       0x1c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
  .text.__NVIC_EnableIRQ
-                0x80a01958       0x3c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a0193c       0x3c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
  .text.__NVIC_SetPriority
-                0x80a01994       0x54 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a01978       0x54 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
  .text.NVIC_EncodePriority
-                0x80a019e8       0x66 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a019cc       0x66 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
  .text.HAL_NVIC_SetPriorityGrouping
-                0x80a01a4e       0x16 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
-                0x80a01a4e                HAL_NVIC_SetPriorityGrouping
+                0x80a01a32       0x16 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a01a32                HAL_NVIC_SetPriorityGrouping
  .text.HAL_NVIC_SetPriority
-                0x80a01a64       0x34 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
-                0x80a01a64                HAL_NVIC_SetPriority
+                0x80a01a48       0x34 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a01a48                HAL_NVIC_SetPriority
  .text.HAL_NVIC_EnableIRQ
-                0x80a01a98       0x1c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
-                0x80a01a98                HAL_NVIC_EnableIRQ
+                0x80a01a7c       0x1c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a01a7c                HAL_NVIC_EnableIRQ
  .text.HAL_SYSTICK_Config
-                0x80a01ab4       0x44 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
-                0x80a01ab4                HAL_SYSTICK_Config
+                0x80a01a98       0x44 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a01a98                HAL_SYSTICK_Config
  .text.HAL_SYSTICK_CLKSourceConfig
-                0x80a01af8       0x38 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
-                0x80a01af8                HAL_SYSTICK_CLKSourceConfig
+                0x80a01adc       0x38 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+                0x80a01adc                HAL_SYSTICK_CLKSourceConfig
  .text.HAL_GPIO_Init
-                0x80a01b30      0x38c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_gpio.o
-                0x80a01b30                HAL_GPIO_Init
+                0x80a01b14      0x38c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_gpio.o
+                0x80a01b14                HAL_GPIO_Init
  .text.HAL_I2C_Init
-                0x80a01ebc      0x136 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c.o
-                0x80a01ebc                HAL_I2C_Init
+                0x80a01ea0      0x136 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c.o
+                0x80a01ea0                HAL_I2C_Init
  .text.HAL_I2CEx_ConfigAnalogFilter
-                0x80a01ff2       0x96 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c_ex.o
-                0x80a01ff2                HAL_I2CEx_ConfigAnalogFilter
+                0x80a01fd6       0x96 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c_ex.o
+                0x80a01fd6                HAL_I2CEx_ConfigAnalogFilter
  .text.HAL_I2CEx_ConfigDigitalFilter
-                0x80a02088       0x98 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c_ex.o
-                0x80a02088                HAL_I2CEx_ConfigDigitalFilter
+                0x80a0206c       0x98 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c_ex.o
+                0x80a0206c                HAL_I2CEx_ConfigDigitalFilter
  .text.HAL_IPCC_Init
-                0x80a02120       0x74 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
-                0x80a02120                HAL_IPCC_Init
+                0x80a02104       0x74 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
+                0x80a02104                HAL_IPCC_Init
  .text.HAL_IPCC_RX_IRQHandler
-                0x80a02194       0xa4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
-                0x80a02194                HAL_IPCC_RX_IRQHandler
+                0x80a02178       0xa4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
+                0x80a02178                HAL_IPCC_RX_IRQHandler
  .text.HAL_IPCC_RxCallback
-                0x80a02238       0x1a ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
-                0x80a02238                HAL_IPCC_RxCallback
+                0x80a0221c       0x1a ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
+                0x80a0221c                HAL_IPCC_RxCallback
  .text.HAL_IPCC_TxCallback
-                0x80a02252       0x1a ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
-                0x80a02252                HAL_IPCC_TxCallback
+                0x80a02236       0x1a ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
+                0x80a02236                HAL_IPCC_TxCallback
  .text.IPCC_SetDefaultCallbacks
-                0x80a0226c       0x4c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
-                0x80a0226c                IPCC_SetDefaultCallbacks
+                0x80a02250       0x4c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
+                0x80a02250                IPCC_SetDefaultCallbacks
  .text.IPCC_Reset_Register
-                0x80a022b8       0x54 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
-                0x80a022b8                IPCC_Reset_Register
+                0x80a0229c       0x54 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
+                0x80a0229c                IPCC_Reset_Register
  .text.IPCC_GetCurrentInstance
-                0x80a0230c       0x44 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
-                0x80a0230c                IPCC_GetCurrentInstance
+                0x80a022f0       0x44 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
+                0x80a022f0                IPCC_GetCurrentInstance
  .text.IPCC_GetOtherInstance
-                0x80a02350       0x30 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
-                0x80a02350                IPCC_GetOtherInstance
+                0x80a02334       0x30 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
+                0x80a02334                IPCC_GetOtherInstance
  .text.LL_RCC_GetCrossbarSource
-                0x80a02380       0x28 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
+                0x80a02364       0x28 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
  .text.HAL_RCC_GetFreq
-                0x80a023a8      0x344 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
-                0x80a023a8                HAL_RCC_GetFreq
+                0x80a0238c      0x344 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
+                0x80a0238c                HAL_RCC_GetFreq
  .text.HAL_RCC_WAKEUP_IRQHandler
-                0x80a026ec       0x18 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
-                0x80a026ec                HAL_RCC_WAKEUP_IRQHandler
+                0x80a026d0       0x18 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
+                0x80a026d0                HAL_RCC_WAKEUP_IRQHandler
  .text.HAL_RCC_WAKEUP_Callback
-                0x80a02704       0x14 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
-                0x80a02704                HAL_RCC_WAKEUP_Callback
+                0x80a026e8       0x14 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
+                0x80a026e8                HAL_RCC_WAKEUP_Callback
  .text.LL_RCC_SetCrossbarSource
-                0x80a02718       0x30 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a026fc       0x30 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
  .text.LL_RCC_PLL4_CSG_IsEnabled
-                0x80a02748       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a0272c       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
  .text.LL_RCC_PLL5_CSG_IsEnabled
-                0x80a02774       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02758       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
  .text.LL_RCC_PLL6_CSG_IsEnabled
-                0x80a027a0       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02784       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
  .text.LL_RCC_PLL7_CSG_IsEnabled
-                0x80a027cc       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a027b0       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
  .text.LL_RCC_PLL8_CSG_IsEnabled
-                0x80a027f8       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a027dc       0x2c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
  .text.HAL_RCCEx_PeriphCLKConfig
-                0x80a02824      0x1a0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02824                HAL_RCCEx_PeriphCLKConfig
+                0x80a02808      0x1a0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02808                HAL_RCCEx_PeriphCLKConfig
  .text.HAL_RCCEx_GetPLL4Config
-                0x80a029c4       0xf0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a029c4                HAL_RCCEx_GetPLL4Config
+                0x80a029a8       0xf0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a029a8                HAL_RCCEx_GetPLL4Config
  .text.HAL_RCCEx_GetPLL5Config
-                0x80a02ab4       0xf4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02ab4                HAL_RCCEx_GetPLL5Config
+                0x80a02a98       0xf4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02a98                HAL_RCCEx_GetPLL5Config
  .text.HAL_RCCEx_GetPLL6Config
-                0x80a02ba8       0xf4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02ba8                HAL_RCCEx_GetPLL6Config
+                0x80a02b8c       0xf4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02b8c                HAL_RCCEx_GetPLL6Config
  .text.HAL_RCCEx_GetPLL7Config
-                0x80a02c9c       0xf4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02c9c                HAL_RCCEx_GetPLL7Config
+                0x80a02c80       0xf4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02c80                HAL_RCCEx_GetPLL7Config
  .text.HAL_RCCEx_GetPLL8Config
-                0x80a02d90       0xf4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02d90                HAL_RCCEx_GetPLL8Config
+                0x80a02d74       0xf4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02d74                HAL_RCCEx_GetPLL8Config
  .text.HAL_RCCEx_GetPLL4ClockFreq
-                0x80a02e84       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02e84                HAL_RCCEx_GetPLL4ClockFreq
+                0x80a02e68       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02e68                HAL_RCCEx_GetPLL4ClockFreq
  .text.HAL_RCCEx_GetPLL5ClockFreq
-                0x80a02ea4       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02ea4                HAL_RCCEx_GetPLL5ClockFreq
+                0x80a02e88       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02e88                HAL_RCCEx_GetPLL5ClockFreq
  .text.HAL_RCCEx_GetPLL6ClockFreq
-                0x80a02ec4       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02ec4                HAL_RCCEx_GetPLL6ClockFreq
+                0x80a02ea8       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02ea8                HAL_RCCEx_GetPLL6ClockFreq
  .text.HAL_RCCEx_GetPLL7ClockFreq
-                0x80a02ee4       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02ee4                HAL_RCCEx_GetPLL7ClockFreq
+                0x80a02ec8       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02ec8                HAL_RCCEx_GetPLL7ClockFreq
  .text.HAL_RCCEx_GetPLL8ClockFreq
-                0x80a02f04       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02f04                HAL_RCCEx_GetPLL8ClockFreq
+                0x80a02ee8       0x20 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02ee8                HAL_RCCEx_GetPLL8ClockFreq
  .text.HAL_RCCEx_GetPeriphCLKFreq
-                0x80a02f24      0x12c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
-                0x80a02f24                HAL_RCCEx_GetPeriphCLKFreq
+                0x80a02f08      0x12c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a02f08                HAL_RCCEx_GetPeriphCLKFreq
  .text.RCCEx_ComputePLLClockFreq
-                0x80a03050      0x1d8 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+                0x80a03034      0x1d8 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
  .text.HAL_UART_Init
-                0x80a03228       0xa0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
-                0x80a03228                HAL_UART_Init
+                0x80a0320c       0xa0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
+                0x80a0320c                HAL_UART_Init
  .text.UART_SetConfig
-                0x80a032c8      0x33c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
-                0x80a032c8                UART_SetConfig
+                0x80a032ac      0x33c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
+                0x80a032ac                UART_SetConfig
  .text.UART_AdvFeatureConfig
-                0x80a03604      0x144 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
-                0x80a03604                UART_AdvFeatureConfig
+                0x80a035e8      0x144 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
+                0x80a035e8                UART_AdvFeatureConfig
  .text.UART_CheckIdleState
-                0x80a03748       0xec ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
-                0x80a03748                UART_CheckIdleState
+                0x80a0372c       0xec ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
+                0x80a0372c                UART_CheckIdleState
  .text.UART_WaitOnFlagUntilTimeout
-                0x80a03834       0xda ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
-                0x80a03834                UART_WaitOnFlagUntilTimeout
+                0x80a03818       0xda ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
+                0x80a03818                UART_WaitOnFlagUntilTimeout
  .text.UART_EndRxTransfer
-                0x80a0390e       0x64 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
+                0x80a038f2       0x64 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
  .text.HAL_UARTEx_DisableFifoMode
-                0x80a03972       0x72 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
-                0x80a03972                HAL_UARTEx_DisableFifoMode
+                0x80a03956       0x72 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
+                0x80a03956                HAL_UARTEx_DisableFifoMode
  .text.HAL_UARTEx_SetTxFifoThreshold
-                0x80a039e4       0x7c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
-                0x80a039e4                HAL_UARTEx_SetTxFifoThreshold
+                0x80a039c8       0x7c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
+                0x80a039c8                HAL_UARTEx_SetTxFifoThreshold
  .text.HAL_UARTEx_SetRxFifoThreshold
-                0x80a03a60       0x7c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
-                0x80a03a60                HAL_UARTEx_SetRxFifoThreshold
+                0x80a03a44       0x7c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
+                0x80a03a44                HAL_UARTEx_SetRxFifoThreshold
  .text.UARTEx_SetNbDataToProcess
-                0x80a03adc       0x9c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
- .text.memset   0x80a03b78       0x10 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libc_nano.a(libc_a-memset.o)
-                0x80a03b78                memset
+                0x80a03ac0       0x9c ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
+ .text.memset   0x80a03b5c       0x10 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libc_nano.a(libc_a-memset.o)
+                0x80a03b5c                memset
  .text.__libc_init_array
-                0x80a03b88       0x48 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libc_nano.a(libc_a-init.o)
-                0x80a03b88                __libc_init_array
+                0x80a03b6c       0x48 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/../../../../arm-none-eabi/lib/thumb/v8-m.main+fp/hard\libc_nano.a(libc_a-init.o)
+                0x80a03b6c                __libc_init_array
  *(.glue_7)
- .glue_7        0x80a03bd0        0x0 linker stubs
+ .glue_7        0x80a03bb4        0x0 linker stubs
  *(.glue_7t)
- .glue_7t       0x80a03bd0        0x0 linker stubs
+ .glue_7t       0x80a03bb4        0x0 linker stubs
  *(.eh_frame)
- .eh_frame      0x80a03bd0        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .eh_frame      0x80a03bb4        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
  *(.init)
- .init          0x80a03bd0        0x4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crti.o
-                0x80a03bd0                _init
- .init          0x80a03bd4        0x8 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtn.o
+ .init          0x80a03bb4        0x4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crti.o
+                0x80a03bb4                _init
+ .init          0x80a03bb8        0x8 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtn.o
  *(.fini)
- .fini          0x80a03bdc        0x4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crti.o
-                0x80a03bdc                _fini
- .fini          0x80a03be0        0x8 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtn.o
-                0x80a03be8                        . = ALIGN (0x8)
+ .fini          0x80a03bc0        0x4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crti.o
+                0x80a03bc0                _fini
+ .fini          0x80a03bc4        0x8 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtn.o
+                0x80a03bd0                        . = ALIGN (0x8)
+ *fill*         0x80a03bcc        0x4 
 
-.vfp11_veneer   0x80a03be8        0x0
- .vfp11_veneer  0x80a03be8        0x0 linker stubs
+.vfp11_veneer   0x80a03bd0        0x0
+ .vfp11_veneer  0x80a03bd0        0x0 linker stubs
 
-.v4_bx          0x80a03be8        0x0
- .v4_bx         0x80a03be8        0x0 linker stubs
+.v4_bx          0x80a03bd0        0x0
+ .v4_bx         0x80a03bd0        0x0 linker stubs
 
-.iplt           0x80a03be8        0x0
- .iplt          0x80a03be8        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
+.iplt           0x80a03bd0        0x0
+ .iplt          0x80a03bd0        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
 
-.rodata         0x80a03be8       0x28
-                0x80a03be8                        . = ALIGN (0x8)
+.rodata         0x80a03bd0       0x28
+                0x80a03bd0                        . = ALIGN (0x8)
  *(.rodata)
  *(.rodata*)
  .rodata.UARTPrescTable
-                0x80a03be8       0x18 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
-                0x80a03be8                UARTPrescTable
+                0x80a03bd0       0x18 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
+                0x80a03bd0                UARTPrescTable
  .rodata.numerator.1
-                0x80a03c00        0x8 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
+                0x80a03be8        0x8 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
  .rodata.denominator.0
-                0x80a03c08        0x8 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
-                0x80a03c10                        . = ALIGN (0x8)
+                0x80a03bf0        0x8 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
+                0x80a03bf8                        . = ALIGN (0x8)
 
 .ARM.extab      0x80100600        0x0
                 0x80100600                        . = ALIGN (0x8)
@@ -6159,81 +6160,81 @@ END GROUP
 .rel.dyn        0x80100608        0x0
  .rel.iplt      0x80100608        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
 
-.preinit_array  0x80a03c10        0x0
-                0x80a03c10                        . = ALIGN (0x8)
-                0x80a03c10                        PROVIDE (__preinit_array_start = .)
+.preinit_array  0x80a03bf8        0x0
+                0x80a03bf8                        . = ALIGN (0x8)
+                0x80a03bf8                        PROVIDE (__preinit_array_start = .)
  *(.preinit_array*)
-                0x80a03c10                        PROVIDE (__preinit_array_end = .)
-                0x80a03c10                        . = ALIGN (0x8)
+                0x80a03bf8                        PROVIDE (__preinit_array_end = .)
+                0x80a03bf8                        . = ALIGN (0x8)
 
-.init_array     0x80a03c10        0x8
-                0x80a03c10                        . = ALIGN (0x8)
-                0x80a03c10                        PROVIDE (__init_array_start = .)
+.init_array     0x80a03bf8        0x8
+                0x80a03bf8                        . = ALIGN (0x8)
+                0x80a03bf8                        PROVIDE (__init_array_start = .)
  *(SORT_BY_NAME(.init_array.*))
  *(.init_array*)
- .init_array    0x80a03c10        0x4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
-                0x80a03c14                        PROVIDE (__init_array_end = .)
-                0x80a03c18                        . = ALIGN (0x8)
- *fill*         0x80a03c14        0x4 
+ .init_array    0x80a03bf8        0x4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
+                0x80a03bfc                        PROVIDE (__init_array_end = .)
+                0x80a03c00                        . = ALIGN (0x8)
+ *fill*         0x80a03bfc        0x4 
 
-.fini_array     0x80a03c18        0x8
-                0x80a03c18                        . = ALIGN (0x8)
+.fini_array     0x80a03c00        0x8
+                0x80a03c00                        . = ALIGN (0x8)
                 [!provide]                        PROVIDE (__fini_array_start = .)
  *(SORT_BY_NAME(.fini_array.*))
  *(.fini_array*)
- .fini_array    0x80a03c18        0x4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .fini_array    0x80a03c00        0x4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
                 [!provide]                        PROVIDE (__fini_array_end = .)
-                0x80a03c20                        . = ALIGN (0x8)
- *fill*         0x80a03c1c        0x4 
-                0x80a03c20                        _sidata = LOADADDR (.data)
+                0x80a03c08                        . = ALIGN (0x8)
+ *fill*         0x80a03c04        0x4 
+                0x80a03c08                        _sidata = LOADADDR (.data)
 
-.data           0x80a03c20        0x8
-                0x80a03c20                        . = ALIGN (0x8)
-                0x80a03c20                        _sdata = .
+.data           0x80a03c08        0x8
+                0x80a03c08                        . = ALIGN (0x8)
+                0x80a03c08                        _sdata = .
  *(.data)
  *(.data*)
  .data.SystemCoreClock
-                0x80a03c20        0x4 ./Common/System/system_stm32mp2xx_m33.o
-                0x80a03c20                SystemCoreClock
-                0x80a03c28                        . = ALIGN (0x8)
- *fill*         0x80a03c24        0x4 
-                0x80a03c28                        _edata = .
+                0x80a03c08        0x4 ./Common/System/system_stm32mp2xx_m33.o
+                0x80a03c08                SystemCoreClock
+                0x80a03c10                        . = ALIGN (0x8)
+ *fill*         0x80a03c0c        0x4 
+                0x80a03c10                        _edata = .
 
-.igot.plt       0x80a03c28        0x0
- .igot.plt      0x80a03c28        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
-                0x80a03c28                        . = ALIGN (0x8)
+.igot.plt       0x80a03c10        0x0
+ .igot.plt      0x80a03c10        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
+                0x80a03c10                        . = ALIGN (0x8)
 
-.bss            0x80a03c28      0x200
-                0x80a03c28                        _sbss = .
-                0x80a03c28                        __bss_start__ = _sbss
+.bss            0x80a03c10      0x200
+                0x80a03c10                        _sbss = .
+                0x80a03c10                        __bss_start__ = _sbss
  *(.bss)
- .bss           0x80a03c28       0x1c C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
+ .bss           0x80a03c10       0x1c C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v8-m.main+fp/hard/crtbegin.o
  *(.bss*)
- .bss.hadc3     0x80a03c44       0x64 ./Core/Src/main.o
-                0x80a03c44                hadc3
- .bss.hi2c1     0x80a03ca8       0x54 ./Core/Src/main.o
-                0x80a03ca8                hi2c1
- .bss.hipcc1    0x80a03cfc       0x90 ./Core/Src/main.o
-                0x80a03cfc                hipcc1
- .bss.huart5    0x80a03d8c       0x94 ./Core/Src/main.o
-                0x80a03d8c                huart5
- .bss.uwTick    0x80a03e20        0x4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
+ .bss.hadc3     0x80a03c2c       0x64 ./Core/Src/main.o
+                0x80a03c2c                hadc3
+ .bss.hi2c1     0x80a03c90       0x54 ./Core/Src/main.o
+                0x80a03c90                hi2c1
+ .bss.hipcc1    0x80a03ce4       0x90 ./Core/Src/main.o
+                0x80a03ce4                hipcc1
+ .bss.huart5    0x80a03d74       0x94 ./Core/Src/main.o
+                0x80a03d74                huart5
+ .bss.uwTick    0x80a03e08        0x4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
  *(COMMON)
-                0x80a03e28                        . = ALIGN (0x8)
- *fill*         0x80a03e24        0x4 
-                0x80a03e28                        _ebss = .
-                0x80a03e28                        __bss_end__ = _ebss
+                0x80a03e10                        . = ALIGN (0x8)
+ *fill*         0x80a03e0c        0x4 
+                0x80a03e10                        _ebss = .
+                0x80a03e10                        __bss_end__ = _ebss
 
 ._user_heap_stack
-                0x80a03e28      0x600
-                0x80a03e28                        . = ALIGN (0x8)
+                0x80a03e10      0x600
+                0x80a03e10                        . = ALIGN (0x8)
                 [!provide]                        PROVIDE (end = .)
-                0x80a03e28                        PROVIDE (_end = .)
-                0x80a04028                        . = (. + _Min_Heap_Size)
- *fill*         0x80a03e28      0x200 
-                0x80a04428                        . = (. + _Min_Stack_Size)
- *fill*         0x80a04028      0x400 
-                0x80a04428                        . = ALIGN (0x8)
+                0x80a03e10                        PROVIDE (_end = .)
+                0x80a04010                        . = (. + _Min_Heap_Size)
+ *fill*         0x80a03e10      0x200 
+                0x80a04410                        . = (. + _Min_Stack_Size)
+ *fill*         0x80a04010      0x400 
+                0x80a04410                        . = ALIGN (0x8)
 
 /DISCARD/
  libc.a(*)
@@ -6468,23 +6469,23 @@ LOAD linker stubs
  .debug_macro   0x00065437      0x229 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
  .debug_macro   0x00065660      0x20a ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
 
-.debug_line     0x00000000    0x13ea0
+.debug_line     0x00000000    0x13e93
  .debug_line    0x00000000      0xa58 ./Common/System/system_stm32mp2xx_m33.o
- .debug_line    0x00000a58      0xa8d ./Core/Src/main.o
- .debug_line    0x000014e5      0x9d4 ./Core/Src/stm32mp2xx_hal_msp.o
- .debug_line    0x00001eb9      0x93a ./Core/Src/stm32mp2xx_it.o
- .debug_line    0x000027f3       0x7d ./Core/Startup/startup_stm32mp257fakx.o
- .debug_line    0x00002870      0xb50 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
- .debug_line    0x000033c0     0x1fd4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
- .debug_line    0x00005394      0xdf0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
- .debug_line    0x00006184      0xf8b ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_gpio.o
- .debug_line    0x0000710f     0x3aaa ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c.o
- .debug_line    0x0000abb9      0xa0d ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c_ex.o
- .debug_line    0x0000b5c6      0xe7d ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
- .debug_line    0x0000c443     0x22fe ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
- .debug_line    0x0000e741     0x27cc ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
- .debug_line    0x00010f0d     0x2239 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
- .debug_line    0x00013146      0xd5a ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
+ .debug_line    0x00000a58      0xa80 ./Core/Src/main.o
+ .debug_line    0x000014d8      0x9d4 ./Core/Src/stm32mp2xx_hal_msp.o
+ .debug_line    0x00001eac      0x93a ./Core/Src/stm32mp2xx_it.o
+ .debug_line    0x000027e6       0x7d ./Core/Startup/startup_stm32mp257fakx.o
+ .debug_line    0x00002863      0xb50 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal.o
+ .debug_line    0x000033b3     0x1fd4 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_adc.o
+ .debug_line    0x00005387      0xdf0 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_cortex.o
+ .debug_line    0x00006177      0xf8b ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_gpio.o
+ .debug_line    0x00007102     0x3aaa ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c.o
+ .debug_line    0x0000abac      0xa0d ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_i2c_ex.o
+ .debug_line    0x0000b5b9      0xe7d ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_ipcc.o
+ .debug_line    0x0000c436     0x22fe ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc.o
+ .debug_line    0x0000e734     0x27cc ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_rcc_ex.o
+ .debug_line    0x00010f00     0x2239 ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart.o
+ .debug_line    0x00013139      0xd5a ./Drivers/STM32MP2xx_HAL_Driver/stm32mp2xx_hal_uart_ex.o
 
 .debug_str      0x00000000   0x2827ea
  .debug_str     0x00000000   0x2827ea ./Common/System/system_stm32mp2xx_m33.o

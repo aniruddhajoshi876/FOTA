@@ -8,13 +8,8 @@
 #include "bootloader.h"
 #include "boot_diag.h"
 
-volatile uint32_t gImageSize;
-__attribute__((aligned(8))) uint8_t gImageBuffer[MAX_BUFFER_SIZE];
-volatile uint32_t gExpectedCRC;
-volatile uint8_t gWriteIdx = 0;
-volatile bool gImageComplete = false;
-
 typedef void (*pFunction)(void);
+extern volatile uint32_t ImageSize;
 
 static void jump_to_prev_application(void)
 {
@@ -43,7 +38,7 @@ static void WriteImage(void)
   {
     // Unlocking failed! 
     __enable_irq();
-    jump_to_prev_application();
+//    jump_to_prev_application();
     return;
   }
 
@@ -57,12 +52,12 @@ static void WriteImage(void)
   uint32_t wPageError;
 
   //the first page where you begin erasing flash
-  uint32_t start_page = (APP_START_ADDRESS - FLASH_BASE) / FLASH_PAGE_SIZE;
+  uint32_t start_page = START_PAGE;
 
   wEraseHandle.TypeErase = FLASH_TYPEERASE_PAGES;
   wEraseHandle.Banks = FLASH_BANK_1;
   wEraseHandle.Page = start_page;
-  wEraseHandle.NbPages = (gImageSize + FLASH_PAGE_SIZE - 1U) / FLASH_PAGE_SIZE;
+  wEraseHandle.NbPages = (ImageSize + FLASH_PAGE_SIZE - 1U) / FLASH_PAGE_SIZE;
 
   HAL_FLASHEx_Erase(&wEraseHandle, &wPageError);
 
@@ -71,12 +66,12 @@ static void WriteImage(void)
   uint32_t wRemaining;
   uint32_t wCount;
   HAL_StatusTypeDef wStatus;
-  for (int Offset; Offset < gImageSize; Offset+=8)
+  for (int Offset=0; Offset < ImageSize; Offset+=8)
   {
-	  wRemaining = gImageSize - Offset;
+	  wRemaining = ImageSize - Offset;
 	  wCount = wRemaining < 8U ? wRemaining : 8U;
-	  memcpy(&wData, &gImageBuffer[Offset], sizeof(wCount));
-	  wStatus = HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD, APP_START_ADDRESS, wData);
+	  memcpy(&wData, &gBootloaderData.ImageBuffer[Offset], wCount);
+	  wStatus = HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD, APP_START_ADDRESS + Offset, wData);
 
 	  if (wStatus != HAL_OK) {return;}
   }
@@ -86,6 +81,8 @@ static void WriteImage(void)
 
 __attribute__((naked, noreturn)) static void jumpToApp(uint32_t iMsp, uint32_t iResetHandler)
 {
+	__enable_irq();
+	SCB->VTOR = APP_START_ADDRESS;
     __asm volatile(
         "msr msp, r0 \n"
         "bx r1      \n"
@@ -93,23 +90,107 @@ __attribute__((naked, noreturn)) static void jumpToApp(uint32_t iMsp, uint32_t i
 }
 void runBootloader(void)
 {
-  static uint32_t wStartTime = 0;
-  while (!gImageComplete || HAL_GetTick() - wStartTime >= 10000)
-  {
-  }
-
-  if (!gImageComplete || gExpectedCRC != HAL_CRC_Calculate(&hcrc, (uint32_t*)gImageBuffer, gImageSize))
-  {
-    return;
-  }
-
   WriteImage();
 
   BootDiag_MpuDisable();  // the application must not inherit the stack guard
   jumpToApp(*(volatile uint32_t *)APP_START_ADDRESS, *(volatile uint32_t *)(APP_START_ADDRESS + 4U));
-   
 
+}
 
+void AcquireNewImage(void)
+{
+	switch (gBootloaderStates)
+	{
+		case ACK:
+			if (gBootAck == 0xFF)
+			{
+				printf("ACK Received\r\n");
+				HAL_UART_Transmit(&huart1, &gBootAck, 1, 100);
+				Boot_SetState(SIZE);
+				(void)Boot_ArmRx((uint8_t *) gBootloaderData.ImageSize, sizeof(gBootloaderData.ImageSize));
+			}
+			else
+			{
+				/* Not a handshake byte: discard and keep waiting for 0xFF. */
+				(void)Boot_ArmRx(&gBootAck, sizeof(gBootAck));
+			}
+			break;
+
+		case SIZE:
+			/* Decode first: an image that does not fit is rejected before the
+			 * size is echoed (acknowledged) and before any payload is armed. */
+			ImageSize = 	 (uint32_t)gBootloaderData.ImageSize[0]
+			    			              | ((uint32_t)gBootloaderData.ImageSize[1] << 8)
+			    			              | ((uint32_t)gBootloaderData.ImageSize[2] << 16)
+			    			              | ((uint32_t)gBootloaderData.ImageSize[3] << 24);
+			BootDiag_SizeAdvertised(ImageSize, BOOT_IMAGE_CAPACITY);
+			if ((ImageSize == 0u) || (ImageSize > BOOT_IMAGE_CAPACITY))
+			{
+				printf("Size %lu rejected (capacity %lu)\r\n", (unsigned long)ImageSize, (unsigned long)BOOT_IMAGE_CAPACITY);
+				BootDiag_SizeRejected(ImageSize, BOOT_IMAGE_CAPACITY);
+				Boot_ResetToHandshake(BOOT_ABORT_SIZE_INVALID);
+				break;
+			}
+			printf("Size Received\r\n");
+			HAL_UART_Transmit(&huart1, (const uint8_t *) gBootloaderData.ImageSize, sizeof(gBootloaderData.ImageSize),  100);
+			Boot_SetState(EXPECTED_CRC);
+			(void)Boot_ArmRx((uint8_t *) gBootloaderData.ExpectedCRC, sizeof(gBootloaderData.ExpectedCRC));
+			break;
+
+		case EXPECTED_CRC:
+			if (memcmp((uint8_t*) gBootloaderData.ExpectedCRC, (const uint8_t[4]){0}, (uint32_t) sizeof(gBootloaderData.ExpectedCRC)))
+			{
+				printf("Expected CRC Received\r\n");
+				HAL_UART_Transmit(&huart1, (uint8_t*) gBootloaderData.ExpectedCRC, sizeof(gBootloaderData.ExpectedCRC), 100);
+				gBootloaderData.ImageIdx = 0u;
+				Boot_SetState(IMAGE);
+				Boot_ArmNextChunk();    /* first payload chunk; starts the timing marker */
+			}
+			else
+			{
+				Boot_ResetToHandshake(BOOT_ABORT_CRC_INVALID);
+			}
+			break;
+
+		case IMAGE:
+			if (gBootloaderData.ImageIdx == ImageSize)
+			{
+				printf("Image binary received\r\n");
+				HAL_UART_Transmit(&huart1, (uint8_t*) "Image Complete\r\n", 16, 100);
+				Boot_SetState(CONFIRM_CRC);
+			}
+			else
+			{
+				Boot_ArmNextChunk();
+				break;
+			}
+
+		case CONFIRM_CRC:
+			uint32_t wExpectedCRC = (gBootloaderData.ExpectedCRC[0] | gBootloaderData.ExpectedCRC[1] << 8
+					| gBootloaderData.ExpectedCRC[2] << 16 | (uint32_t) gBootloaderData.ExpectedCRC[3] << 24);
+			__HAL_RCC_CRC_CLK_ENABLE();
+			uint32_t wCalculatedCRC = HAL_CRC_Calculate(&hcrc, (const uint32_t*) gBootloaderData.ImageBuffer, (size_t) ImageSize);
+			if (wExpectedCRC != wCalculatedCRC)
+			{
+				printf("Incorrect CRC\r\n");
+				HAL_UART_Transmit(&huart1, (uint8_t*) "Incorrect CRC\r\n", 15, 100);
+				Boot_ResetToHandshake(BOOT_ABORT_CRC_INVALID);
+			}
+
+			else
+			{
+				printf("Correct CRC\r\n");
+				HAL_UART_Transmit(&huart1, (uint8_t*) "Correct CRC\r\n", 13, 100);
+				Boot_SetState(BOOTLOADER);
+				break;
+			}
+
+		case BOOTLOADER:
+			runBootloader();
+
+		default:
+			break;
+	}
 }
 
 

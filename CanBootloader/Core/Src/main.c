@@ -31,6 +31,7 @@
 #include "mcp2515.h"
 #include "bootloader.h"
 #include "boot_diag.h"
+#include "Led_image.h"
 
 /* USER CODE END Includes */
 
@@ -51,9 +52,10 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-volatile BootloaderState gBootloaderStates=0;
+volatile BootloaderState gBootloaderStates=BOOTLOADER;
 BootloaderData gBootloaderData={};
 volatile uint32_t ImageSize=0;
+
 
 extern volatile bool RxReady;   /* set by HAL_UART_RxCpltCallback (usart.c) */
 
@@ -110,6 +112,8 @@ int main(void)
   BootDiag_Init();        /* SystemView (bare-metal config), MPU stack guard */
   printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n"); /* after Init: also reaches SystemView */
   BootDiag_StateChange((uint32_t)gBootloaderStates, (uint32_t)gBootloaderStates, 0u); /* initial state */
+  memcpy(gBootloaderData.ImageBuffer, led_image, sizeof(led_image));
+  ImageSize = LED_IMAGE_SIZE;
 
   (void)Boot_ArmRx(&gBootAck, sizeof(gBootAck));
   /* USER CODE END 2 */
@@ -129,95 +133,7 @@ int main(void)
     if (RxReady)
     {
     	RxReady=false;
-    	switch (gBootloaderStates)
-    	{
-    		case ACK:
-    			if (gBootAck == 0xFF)
-    			{
-    				printf("ACK Received\r\n");
-    				HAL_UART_Transmit(&huart1, &gBootAck, 1, 100);
-    				Boot_SetState(SIZE);
-    				(void)Boot_ArmRx((uint8_t *) gBootloaderData.ImageSize, sizeof(gBootloaderData.ImageSize));
-    			}
-    			else
-    			{
-    				/* Not a handshake byte: discard and keep waiting for 0xFF. */
-    				(void)Boot_ArmRx(&gBootAck, sizeof(gBootAck));
-    			}
-    			break;
-
-    		case SIZE:
-    			/* Decode first: an image that does not fit is rejected before the
-    			 * size is echoed (acknowledged) and before any payload is armed. */
-    			ImageSize = 	 (uint32_t)gBootloaderData.ImageSize[0]
-    			    			              | ((uint32_t)gBootloaderData.ImageSize[1] << 8)
-    			    			              | ((uint32_t)gBootloaderData.ImageSize[2] << 16)
-    			    			              | ((uint32_t)gBootloaderData.ImageSize[3] << 24);
-    			BootDiag_SizeAdvertised(ImageSize, BOOT_IMAGE_CAPACITY);
-    			if ((ImageSize == 0u) || (ImageSize > BOOT_IMAGE_CAPACITY))
-    			{
-    				printf("Size %lu rejected (capacity %lu)\r\n", (unsigned long)ImageSize, (unsigned long)BOOT_IMAGE_CAPACITY);
-    				BootDiag_SizeRejected(ImageSize, BOOT_IMAGE_CAPACITY);
-    				Boot_ResetToHandshake(BOOT_ABORT_SIZE_INVALID);
-    				break;
-    			}
-    			printf("Size Received\r\n");
-    			HAL_UART_Transmit(&huart1, (const uint8_t *) gBootloaderData.ImageSize, sizeof(gBootloaderData.ImageSize),  100);
-    			Boot_SetState(EXPECTED_CRC);
-    			(void)Boot_ArmRx((uint8_t *) gBootloaderData.ExpectedCRC, sizeof(gBootloaderData.ExpectedCRC));
-    			break;
-
-    		case EXPECTED_CRC:
-    			if (memcmp((uint8_t*) gBootloaderData.ExpectedCRC, (const uint8_t[4]){0}, (uint32_t) sizeof(gBootloaderData.ExpectedCRC)))
-    			{
-    				printf("Expected CRC Received\r\n");
-    				HAL_UART_Transmit(&huart1, (uint8_t*) gBootloaderData.ExpectedCRC, sizeof(gBootloaderData.ExpectedCRC), 100);
-    				gBootloaderData.ImageIdx = 0u;
-    				Boot_SetState(IMAGE);
-    				Boot_ArmNextChunk();    /* first payload chunk; starts the timing marker */
-    			}
-    			else
-    			{
-    				Boot_ResetToHandshake(BOOT_ABORT_CRC_INVALID);
-    			}
-    			break;
-
-    		case IMAGE:
-    			if (gBootloaderData.ImageIdx == ImageSize)
-    			{
-    				printf("Image binary received\r\n");
-    				HAL_UART_Transmit(&huart1, (uint8_t*) "Image Complete\r\n", 16, 100);
-    				Boot_SetState(CONFIRM_CRC);
-    			}
-    			else
-    			{
-    				Boot_ArmNextChunk();
-    				break;
-    			}
-
-    		case CONFIRM_CRC:
-    			uint32_t wExpectedCRC = (gBootloaderData.ExpectedCRC[0] | gBootloaderData.ExpectedCRC[1] << 8
-    					| gBootloaderData.ExpectedCRC[2] << 16 | (uint32_t) gBootloaderData.ExpectedCRC[3] << 24);
-    			__HAL_RCC_CRC_CLK_ENABLE();
-    			uint32_t wCalculatedCRC = HAL_CRC_Calculate(&hcrc, (const uint32_t*) gBootloaderData.ImageBuffer, (size_t) ImageSize);
-    			if (wExpectedCRC != wCalculatedCRC)
-    			{
-    				printf("Incorrect CRC\r\n");
-    				HAL_UART_Transmit(&huart1, (uint8_t*) "Incorrect CRC\r\n", 15, 100);
-    				Boot_ResetToHandshake(BOOT_ABORT_CRC_INVALID);
-    			}
-
-    			else
-    			{
-    				printf("Correct CRC\r\n");
-    				HAL_UART_Transmit(&huart1, (uint8_t*) "Correct CRC\r\n", 13, 100);
-    				Boot_SetState(BOOTLOADER);
-    				break;
-    			}
-
-    		default:
-    			break;
-    	}
+    	AcquireNewImage();
     }
 
 

@@ -120,10 +120,10 @@ static void fill_buffer_and_crc(void)
         }
     }
 
-    buffer_crc[0] = (uint8_t)(crc >> 24);
-    buffer_crc[1] = (uint8_t)(crc >> 16);
-    buffer_crc[2] = (uint8_t)(crc >> 8);
-    buffer_crc[3] = (uint8_t)crc;
+    buffer_crc[3] = (uint8_t)(crc >> 24);
+    buffer_crc[2] = (uint8_t)(crc >> 16);
+    buffer_crc[1] = (uint8_t)(crc >> 8);
+    buffer_crc[0] = (uint8_t)crc;
 }
 
 int main()
@@ -218,6 +218,35 @@ int main()
         writeIdx+=8;
         usleep(500);	
     	}
+
+      // "Correct CRC\r\n" — 13 bytes
+      const uint8_t correctCrc[13] = {
+          0x43, 0x6F, 0x72, 0x72, 0x65, 0x63, 0x74, 0x20,
+          0x43, 0x52, 0x43, 0x0D, 0x0A
+      };
+
+      // "Incorrect CRC\r\n" — 15 bytes
+      const uint8_t incorrectCrc[15] = {
+          0x49, 0x6E, 0x63, 0x6F, 0x72, 0x72, 0x65, 0x63,
+          0x74, 0x20, 0x43, 0x52, 0x43, 0x0D, 0x0A
+      };
+      
+      uint8_t ConfirmCrcAck[15]={0};
+      while (1)
+		  {
+        read(fd, ConfirmCrcAck, sizeof(ConfirmCrcAck));
+        if (!memcmp(ConfirmCrcAck, correctCrc, sizeof(correctCrc)))
+        {
+          puts("Correct Crc");
+          break;
+        }
+
+        if (!memcmp(ConfirmCrcAck, incorrectCrc, sizeof(incorrectCrc)))
+        {
+          puts("Incorrect Crc");
+        }
+    	}
+
     }
 }
 

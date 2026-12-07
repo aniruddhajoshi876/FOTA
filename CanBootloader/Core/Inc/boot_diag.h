@@ -23,7 +23,7 @@
 
 /* Per-chunk ChunkDone / ChunkArmed events (two events per 8-byte chunk). */
 #ifndef BOOT_DIAG_TRACE_CHUNK_GAPS
-#define BOOT_DIAG_TRACE_CHUNK_GAPS   0
+#define BOOT_DIAG_TRACE_CHUNK_GAPS   1
 #endif
 
 /* SystemView ISR enter/exit around USART1_IRQHandler. */

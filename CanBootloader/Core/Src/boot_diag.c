@@ -47,14 +47,12 @@ uint8_t gBootDiagFaultStack[BOOT_DIAG_FAULT_STACK_BYTES];
  * re-requesting the module and the recording becomes very slow. After changing
  * a string, update tools/sysview_desc/SYSVIEW_<M>.txt and copy it there.
  *-------------------------------------------------------------------------*/
-#define DESC_XFER  "M=BootXfer, 0 SizeAdvertised Size=%u Cap=%u, 1 SizeRejected Size=%u Cap=%u, 2 XferStart Try=%u Size=%u"
 #define DESC_END   "M=BootEnd, 0 XferDone Try=%u Bytes=%u, 1 XferAbort Try=%u Why=%u Idx=%u, 2 HandshakeReset Why=%u State=%u"
 #define DESC_ERR   "M=BootErr, 0 ChunkBounds Idx=%u Len=%u Cap=%u, 1 RxArmFail HalSt=%u State=%u Idx=%u, 2 UartError Err=%x State=%u Idx=%u"
 #define DESC_MEM   "M=BootMem, 0 StackLow Left=%u Limit=%u, 1 MpuGuard Status=%u Base=%x Size=%u, 2 StackInfo Bottom=%x Size=%u"
 #define DESC_CHUNK "M=BootChunk, 0 ChunkDone Idx=%u, 1 ChunkArmed Idx=%u"
 #define DESC_STATE "M=BootState, 0 StateChange From=%u To=%u Idx=%u"
 
-_Static_assert(sizeof(DESC_XFER)  <= SEGGER_SYSVIEW_MAX_STRING_LEN, "DESC_XFER too long");
 _Static_assert(sizeof(DESC_END)   <= SEGGER_SYSVIEW_MAX_STRING_LEN, "DESC_END too long");
 _Static_assert(sizeof(DESC_ERR)   <= SEGGER_SYSVIEW_MAX_STRING_LEN, "DESC_ERR too long");
 _Static_assert(sizeof(DESC_MEM)   <= SEGGER_SYSVIEW_MAX_STRING_LEN, "DESC_MEM too long");
@@ -62,7 +60,6 @@ _Static_assert(sizeof(DESC_CHUNK) <= SEGGER_SYSVIEW_MAX_STRING_LEN, "DESC_CHUNK 
 _Static_assert(sizeof(DESC_STATE) <= SEGGER_SYSVIEW_MAX_STRING_LEN, "DESC_STATE too long");
 _Static_assert(BOOT_DIAG_MPU_GUARD_SIZE == 256u, "update MPU_REGION_SIZE_xxx below");
 
-static SEGGER_SYSVIEW_MODULE sModXfer  = { DESC_XFER,  3, 0, NULL, NULL };
 static SEGGER_SYSVIEW_MODULE sModEnd   = { DESC_END,   3, 0, NULL, NULL };
 static SEGGER_SYSVIEW_MODULE sModErr   = { DESC_ERR,   3, 0, NULL, NULL };
 static SEGGER_SYSVIEW_MODULE sModMem   = { DESC_MEM,   3, 0, NULL, NULL };
@@ -73,6 +70,7 @@ static SEGGER_SYSVIEW_MODULE sModState = { DESC_STATE, 1, 0, NULL, NULL };
 
 /* SystemView Data Plot channel IDs */
 #define DATA_ID_BYTES_LEFT  0u
+#define DATA_ID_BOOT_STATE  1u
 
 /* printf mirror (BootDiag_ConsoleWrite): one line collected, then sent. */
 static volatile bool     sSysviewReady;
@@ -243,7 +241,6 @@ void BootDiag_Init(void)
   CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
 
   SEGGER_SYSVIEW_Conf();                 /* SEGGER_SYSVIEW_Config_NoOS.c */
-  SEGGER_SYSVIEW_RegisterModule(&sModXfer);
   SEGGER_SYSVIEW_RegisterModule(&sModEnd);
   SEGGER_SYSVIEW_RegisterModule(&sModErr);
   SEGGER_SYSVIEW_RegisterModule(&sModMem);
@@ -323,20 +320,46 @@ void BootDiag_ConsoleWrite(const char *ptr, int len)
 void BootDiag_SizeAdvertised(uint32_t size, uint32_t capacity)
 {
   gBootDiag.advertised_size = size;
-  SEGGER_SYSVIEW_RecordU32x2(EVT(sModXfer, 0), size, capacity);
+  SEGGER_SYSVIEW_PrintfHost("SizeAdvertised Size=%u Cap=%u", size, capacity);
 }
 
 void BootDiag_SizeRejected(uint32_t size, uint32_t capacity)
 {
   gBootDiag.size_rejects++;
-  SEGGER_SYSVIEW_RecordU32x2(EVT(sModXfer, 1), size, capacity);
   SEGGER_SYSVIEW_ErrorfHost("Image size %u rejected (buffer %u)", size, capacity);
+}
+
+static void ReportBootState(uint32_t state)
+{
+  static const char *const labels[] = {
+    [ACK] = "State: ACK",
+    [SIZE] = "State: SIZE",
+    [EXPECTED_CRC] = "State: EXPECTED_CRC",
+    [IMAGE] = "State: IMAGE",
+    [CONFIRM_CRC] = "State: CONFIRM_CRC",
+    [BOOTLOADER] = "State: BOOTLOADER"
+  };
+  float value = (float)state;
+  SEGGER_SYSVIEW_DATA_SAMPLE sample = { .ID = DATA_ID_BOOT_STATE, .pValue.pFloat = &value };
+  SEGGER_SYSVIEW_SampleData(&sample);
+  SEGGER_SYSVIEW_Print(state < sizeof(labels) / sizeof(labels[0]) ? labels[state] : "State: UNKNOWN");
 }
 
 /* Called from _cbSendSystemDesc(), so the plot is re-registered on every
  * host connect. */
 void BootDiag_SendSysDesc(void)
 {
+  SEGGER_SYSVIEW_DATA_REGISTER state = {
+    .ID = DATA_ID_BOOT_STATE,
+    .DataType = SEGGER_SYSVIEW_TYPE_FLOAT,
+    .RangeMin = ACK,
+    .RangeMax = BOOTLOADER,
+    .ScalingFactor = 1.0f,
+    .sName = "BootState",
+    .sUnit = ""
+  };
+  SEGGER_SYSVIEW_RegisterData(&state);
+  ReportBootState(gBootloaderStates);
 #if BOOT_DIAG_TRACE_BYTES_LEFT
   SEGGER_SYSVIEW_DATA_REGISTER r = {0};
   r.ID            = DATA_ID_BYTES_LEFT;
@@ -369,7 +392,7 @@ void BootDiag_TransferStart(uint32_t size)
   const uint32_t marker  = BOOT_MARKER_IMAGE_RX_BASE + attempt;
 
   gBootDiag.xfer_attempt = attempt;
-  SEGGER_SYSVIEW_RecordU32x2(EVT(sModXfer, 2), attempt, size);
+  SEGGER_SYSVIEW_PrintfHost("XferStart Try=%u Size=%u", attempt, size);
   SEGGER_SYSVIEW_NameMarker(marker, "ImageRx");
   BootDiag_BytesLeft(size);               /* plot starts at the full size */
 
@@ -468,6 +491,7 @@ void BootDiag_UartError(uint32_t error_flags, uint32_t state, uint32_t idx, bool
 void BootDiag_StateChange(uint32_t from, uint32_t to, uint32_t idx)
 {
   gBootDiag.state_changes++;
+  ReportBootState(to);
   SEGGER_SYSVIEW_RecordU32x3(EVT(sModState, 0), from, to, idx);
 }
 

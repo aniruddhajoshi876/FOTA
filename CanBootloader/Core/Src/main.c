@@ -188,10 +188,32 @@ int main(void)
     				printf("Image binary received\r\n");
     				HAL_UART_Transmit(&huart1, (uint8_t*) "Image Complete\r\n", 16, 100);
     				Boot_SetState(CONFIRM_CRC);
+    			}
+    			else
+    			{
+    				Boot_ArmNextChunk();
     				break;
     			}
-    			Boot_ArmNextChunk();
-    			break;
+
+    		case CONFIRM_CRC:
+    			uint32_t wExpectedCRC = (gBootloaderData.ExpectedCRC[0] | gBootloaderData.ExpectedCRC[1] << 8
+    					| gBootloaderData.ExpectedCRC[2] << 16 | (uint32_t) gBootloaderData.ExpectedCRC[3] << 24);
+    			__HAL_RCC_CRC_CLK_ENABLE();
+    			uint32_t wCalculatedCRC = HAL_CRC_Calculate(&hcrc, (const uint32_t*) gBootloaderData.ImageBuffer, (size_t) ImageSize);
+    			if (wExpectedCRC != wCalculatedCRC)
+    			{
+    				printf("Incorrect CRC\r\n");
+    				HAL_UART_Transmit(&huart1, (uint8_t*) "Incorrect CRC\r\n", 15, 100);
+    				Boot_ResetToHandshake(BOOT_ABORT_CRC_INVALID);
+    			}
+
+    			else
+    			{
+    				printf("Correct CRC\r\n");
+    				HAL_UART_Transmit(&huart1, (uint8_t*) "Correct CRC\r\n", 13, 100);
+    				Boot_SetState(BOOTLOADER);
+    				break;
+    			}
 
     		default:
     			break;

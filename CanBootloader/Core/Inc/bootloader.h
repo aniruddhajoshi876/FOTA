@@ -28,7 +28,8 @@ typedef enum
 	SIZE,
 	EXPECTED_CRC,
 	IMAGE,
-	CONFIRM_CRC
+	CONFIRM_CRC,
+	BOOTLOADER
 } BootloaderState;
 
 typedef struct

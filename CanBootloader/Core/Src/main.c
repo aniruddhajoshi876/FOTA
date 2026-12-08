@@ -52,7 +52,7 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-volatile BootloaderState gBootloaderStates=BOOTLOADER;
+volatile BootloaderState gBootloaderStates={};
 BootloaderData gBootloaderData={};
 volatile uint32_t ImageSize=0;
 
@@ -112,8 +112,7 @@ int main(void)
   BootDiag_Init();        /* SystemView (bare-metal config), MPU stack guard */
   printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n"); /* after Init: also reaches SystemView */
   BootDiag_StateChange((uint32_t)gBootloaderStates, (uint32_t)gBootloaderStates, 0u); /* initial state */
-  memcpy(gBootloaderData.ImageBuffer, led_image, sizeof(led_image));
-  ImageSize = LED_IMAGE_SIZE;
+
 
   (void)Boot_ArmRx(&gBootAck, sizeof(gBootAck));
   /* USER CODE END 2 */
@@ -130,7 +129,7 @@ int main(void)
 
     Boot_PollRecovery();  /* UART error abort / failed arm: back to a fresh handshake */
 
-    if (RxReady)
+    if (RxReady || gBootloaderStates == BOOTLOADER)
     {
     	RxReady=false;
     	AcquireNewImage();

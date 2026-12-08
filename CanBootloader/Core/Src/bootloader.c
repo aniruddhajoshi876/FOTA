@@ -182,7 +182,6 @@ void AcquireNewImage(void)
 				printf("Correct CRC\r\n");
 				HAL_UART_Transmit(&huart1, (uint8_t*) "Correct CRC\r\n", 13, 100);
 				Boot_SetState(BOOTLOADER);
-				break;
 			}
 
 		case BOOTLOADER:

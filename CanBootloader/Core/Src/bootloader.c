@@ -24,9 +24,9 @@ static void jump_to_prev_application(void)
     // 5. Relocate the CPU Vector Table to match the application boundary
     // This points to the ARM Cortex-M Vector Table Offset Register (VTOR)
     BootDiag_MpuDisable();  // the application must not inherit the stack guard
-    *(volatile uint32_t*)(0xE000ED08) = APP_START_ADDRESS;
+    SCB->VTOR = APP_START_ADDRESS;
 
-    // 6. Call the function pointer to leap into the application!
+    // 6. Call the function pointer to leap into the application
     app_reset_handler();
 }
 
@@ -83,9 +83,10 @@ __attribute__((naked, noreturn)) static void jumpToApp(uint32_t iMsp, uint32_t i
 {
 	__enable_irq();
 	SCB->VTOR = APP_START_ADDRESS;
+
     __asm volatile(
-        "msr msp, r0 \n"
-        "bx r1      \n"
+        "msr msp, r0 \n" //	Copies r0 into the main stack pointer. r0 is expected to hold iMsp, the first word of the app’s vector table.
+        "bx r1      \n"	//	Branches to the address in r1. That is expected to be iResetHandler, the second word of the app’s vector table. This is where application code starts executing.
     );
 }
 void runBootloader(void)

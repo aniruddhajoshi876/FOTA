@@ -141,6 +141,9 @@ typedef struct
 
   /* Q3: where did it stall / fail? */
   uint32_t abort_count;
+  uint32_t first_abort_reason;
+  uint32_t first_abort_state;
+  uint32_t first_abort_idx;
   uint32_t last_abort_reason;  /* BootAbortReason                            */
   uint32_t last_abort_state;
   uint32_t last_abort_idx;

@@ -153,7 +153,7 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 /* USER CODE BEGIN 1 */
 
 /* gBootloaderStates, gBootloaderData, ImageSize: declared in bootloader.h */
-volatile bool RxReady = true;
+volatile bool RxReady = false;
 volatile uint16_t gRxArmedLen = 0;   /* set by main before each image chunk is armed */
 volatile bool gRxErrorAbort = false; /* HAL ended the receive after an error          */
 

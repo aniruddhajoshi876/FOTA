@@ -146,6 +146,22 @@ static void StackCheck(void)
   }
 }
 
+/* Replay reset evidence after a trace overflow or host reconnect. */
+static void ReportHandshakeResets(void)
+{
+  const uint32_t count = gBootDiag.abort_count;
+  if (count == 0u)
+  {
+    return;
+  }
+  SEGGER_SYSVIEW_PrintfHost("FirstReset Why=%u State=%u Idx=%u",
+                            gBootDiag.first_abort_reason, gBootDiag.first_abort_state,
+                            gBootDiag.first_abort_idx);
+  SEGGER_SYSVIEW_PrintfHost("LastReset Count=%u Why=%u State=%u Idx=%u", count,
+                            gBootDiag.last_abort_reason, gBootDiag.last_abort_state,
+                            gBootDiag.last_abort_idx);
+}
+
 void BootDiag_Poll(void)
 {
   /* SystemView only reads host commands (start, module descriptions...)
@@ -160,6 +176,7 @@ void BootDiag_Poll(void)
   {
     sLastHeartbeat = now;
     SEGGER_SYSVIEW_RecordSystime();
+    ReportHandshakeResets();
   }
 #endif
 
@@ -360,6 +377,7 @@ void BootDiag_SendSysDesc(void)
   };
   SEGGER_SYSVIEW_RegisterData(&state);
   ReportBootState(gBootloaderStates);
+  ReportHandshakeResets();
 #if BOOT_DIAG_TRACE_BYTES_LEFT
   SEGGER_SYSVIEW_DATA_REGISTER r = {0};
   r.ID            = DATA_ID_BYTES_LEFT;
@@ -450,10 +468,19 @@ void BootDiag_TransferAbort(BootAbortReason reason, uint32_t state, uint32_t idx
 
 void BootDiag_HandshakeReset(BootAbortReason reason, uint32_t state)
 {
-  gBootDiag.abort_count++;
+  const uint32_t idx = gBootloaderData.ImageIdx;
+  if (gBootDiag.abort_count == 0u)
+  {
+    gBootDiag.first_abort_reason = (uint32_t)reason;
+    gBootDiag.first_abort_state  = state;
+    gBootDiag.first_abort_idx    = idx;
+  }
   gBootDiag.last_abort_reason = (uint32_t)reason;
   gBootDiag.last_abort_state  = state;
-  gBootDiag.last_abort_idx    = gBootloaderData.ImageIdx;
+  gBootDiag.last_abort_idx    = idx;
+  gBootDiag.abort_count++;
+  SEGGER_SYSVIEW_PrintfHost("Reset Count=%u Why=%u State=%u Idx=%u", gBootDiag.abort_count,
+                            (uint32_t)reason, state, idx);
   SEGGER_SYSVIEW_RecordU32x2(EVT(sModEnd, 2), (uint32_t)reason, state);
 }
 
@@ -570,6 +597,7 @@ void Boot_ResetToHandshake(BootAbortReason reason)
   ImageSize = 0u;
   gBootloaderData.ImageIdx = 0u;
   Boot_SetState(ACK);
+  printf("Reset to ACK state\r\n");
 
   gBootAck = 0x0;
   sRecoveryPending = false;
@@ -609,15 +637,16 @@ void Boot_ArmNextChunk(void)
  * or retry a fresh handshake periodically after a failed arm. */
 void Boot_PollRecovery(void)
 {
-  if (gRxErrorAbort)
-  {
-    Boot_ResetToHandshake(BOOT_ABORT_UART_ERROR);
-  }
+//  if (gRxErrorAbort)
+//  {
+//    Boot_ResetToHandshake(BOOT_ABORT_UART_ERROR);
+//  }
 
   if (sRecoveryPending && ((HAL_GetTick() - sRecoveryTick) >= BOOT_RECOVERY_RETRY_MS))
   {
     sRecoveryTick = HAL_GetTick();
     Boot_ResetToHandshake(sRecoveryReason);
+	printf("Recovery Reason: %u", sRecoveryReason);
   }
 }
 

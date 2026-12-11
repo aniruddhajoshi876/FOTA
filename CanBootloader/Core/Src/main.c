@@ -20,7 +20,7 @@
 #include "main.h"
 #include "crc.h"
 #include "fdcan.h"
-#include "spi.h"
+#include "tim.h"
 #include "usart.h"
 #include "gpio.h"
 
@@ -28,7 +28,6 @@
 /* USER CODE BEGIN Includes */
 #include <stdio.h>
 #include "SEGGER_RTT.h"
-#include "mcp2515.h"
 #include "bootloader.h"
 #include "boot_diag.h"
 #include "Led_image.h"
@@ -106,12 +105,26 @@ int main(void)
   MX_FDCAN1_Init();
   MX_USART1_UART_Init();
   MX_CRC_Init();
-  MX_SPI1_Init();
+  MX_TIM1_Init();
   /* USER CODE BEGIN 2 */
+  HAL_TIM_Base_Start_IT(&htim1);
+
   SEGGER_RTT_Init();
   BootDiag_Init();        /* SystemView (bare-metal config), MPU stack guard */
   printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n"); /* after Init: also reaches SystemView */
   BootDiag_StateChange((uint32_t)gBootloaderStates, (uint32_t)gBootloaderStates, 0u); /* initial state */
+
+  if (TAMP->BKP0R == 0)
+  {
+	  printf("Enter Previous App\r\n");
+
+	  jump_to_prev_application();
+  }
+  __HAL_RCC_PWR_CLK_ENABLE();
+  __HAL_RCC_RTCAPB_CLK_ENABLE();
+  HAL_PWR_EnableBkUpAccess();
+
+  TAMP->BKP0R = 0;
 
 
   (void)Boot_ArmRx(&gBootAck, sizeof(gBootAck));

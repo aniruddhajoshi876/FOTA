@@ -58,6 +58,8 @@ Additional information:
 **********************************************************************
 */
 
+
+
 // Bigger SystemView buffer: variable-access tracing produces many events.
 #define SEGGER_SYSVIEW_RTT_BUFFER_SIZE  4096
 

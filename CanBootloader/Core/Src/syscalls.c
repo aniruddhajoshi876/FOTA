@@ -30,6 +30,7 @@
 #include <sys/time.h>
 #include <sys/times.h>
 #include "SEGGER_RTT.h"
+#include "usart.h"
 
 
 /* Variables */
@@ -86,7 +87,7 @@ __attribute__((weak)) int _write(int file, char *ptr, int len)
 {
   (void)file;
   BootDiag_ConsoleWrite(ptr, len);
-  return (int)SEGGER_RTT_Write(0, ptr, (unsigned)len);
+  return SEGGER_RTT_Write(0, ptr, (unsigned)len);
 }
 
 int _close(int file)

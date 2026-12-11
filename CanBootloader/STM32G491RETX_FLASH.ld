@@ -44,7 +44,8 @@ _Min_Stack_Size = 0x800; /* required amount of stack */
 /* Memories definition */
 MEMORY
 {
-  RAM    (xrw)    : ORIGIN = 0x20000000,   LENGTH = 112K
+  RTT (rw)  : ORIGIN = 0x20000000, LENGTH = 2K
+  RAM (xrw) : ORIGIN = 0x20000800, LENGTH = 110K
   FLASH (rx) : ORIGIN = 0x08000000, LENGTH = 50K
 }
 
@@ -175,6 +176,15 @@ SECTIONS
     . = . + _Min_Stack_Size;
     . = ALIGN(8);
   } >RAM
+  
+  /* Create a section called .rtt at the start of the RTT memory region. Put the control block first, align the address, then put the buffers next */
+  
+  .rtt ORIGIN(RTT) (NOLOAD): /* .rtt: name of ouput section in elf. ORIGIN(RTT) get start location of RTT defiend above in memory. NOLOAD doesnt allow firmware to write to this location of RAM*/
+  {
+  	KEEP(*(.rtt_cb))
+  	. = ALIGN(4);
+  	KEEP(*(.rtt_buf))
+  } > RTT
 
   /* Remove information from the compiler libraries */
   /DISCARD/ :

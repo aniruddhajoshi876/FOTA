@@ -7,12 +7,18 @@
 
 #include "bootloader.h"
 #include "boot_diag.h"
-
+#include "tim.h"
 typedef void (*pFunction)(void);
 extern volatile uint32_t ImageSize;
 
-static void jump_to_prev_application(void)
+void jump_to_prev_application(void)
 {
+
+	__disable_irq();                               // Mask interrupts during handoff
+	HAL_TIM_Base_Stop_IT(&htim1);                 // Stop the timer and its update IRQ
+	__HAL_TIM_CLEAR_FLAG(&htim1, TIM_FLAG_UPDATE);
+	HAL_NVIC_DisableIRQ(TIM1_UP_TIM16_IRQn);
+	HAL_NVIC_ClearPendingIRQ(TIM1_UP_TIM16_IRQn);
 
   // 3. Read the 32-bit execution address stored inside 0x08008004
   // We cast the number to a pointer to a volatile 32-bit unsigned integer, then dereference it.

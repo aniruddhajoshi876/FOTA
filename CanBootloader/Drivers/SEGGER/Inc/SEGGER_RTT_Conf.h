@@ -28,5 +28,8 @@ Purpose : User configuration file for RTT.
 **********************************************************************
 */
 
+#define SEGGER_RTT_SECTION				".rtt_cb"
+#define SEGGER_RTT_BUFFER_SECTION 		".rtt_buf"
+
 #endif
 /*************************** End of file ****************************/

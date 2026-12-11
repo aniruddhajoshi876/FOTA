@@ -203,6 +203,10 @@ void BootDiag_UartError(uint32_t error_flags, uint32_t state, uint32_t idx,
 void BootDiag_StateChange(uint32_t from, uint32_t to, uint32_t idx);
 void BootDiag_ChunkDoneEvt(uint32_t idx);
 void BootDiag_ChunkArmedEvt(uint32_t idx);
+void BootDiag_EraseStart(const FLASH_EraseInitTypeDef *erase);
+void BootDiag_EraseStop(HAL_StatusTypeDef status, uint32_t pageError);
+void BootDiag_WriteStart(uint32_t address, uint32_t bytes);
+void BootDiag_WriteStop(HAL_StatusTypeDef status, uint32_t nextAddress);
 
 #if BOOT_DIAG_TRACE_CHUNK_GAPS
   #define BOOT_DIAG_CHUNK_DONE(idx)   BootDiag_ChunkDoneEvt(idx)

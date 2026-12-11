@@ -533,6 +533,48 @@ void BootDiag_ChunkArmedEvt(uint32_t idx)
   SEGGER_SYSVIEW_RecordU32(EVT(sModChunk, 1), idx);
 }
 
+enum {
+  BOOT_MARKER_FLASH_ERASE = 0x0FFDu,
+  BOOT_MARKER_FLASH_WRITE = 0x0FFEu
+};
+
+void BootDiag_EraseStart(const FLASH_EraseInitTypeDef *erase)
+{
+  /* Name both markers here so a recording started after boot can show them. */
+  SEGGER_SYSVIEW_NameMarker(BOOT_MARKER_FLASH_ERASE, "Flash erase");
+  SEGGER_SYSVIEW_NameMarker(BOOT_MARKER_FLASH_WRITE, "Flash write");
+  SEGGER_SYSVIEW_PrintfHost("Erase addr=0x%x bank=1 page=%u pages=%u",
+                            (unsigned)APP_START_ADDRESS, erase->Page, erase->NbPages);
+  SEGGER_SYSVIEW_MarkStart(BOOT_MARKER_FLASH_ERASE);
+}
+
+void BootDiag_EraseStop(HAL_StatusTypeDef status, uint32_t pageError)
+{
+  SEGGER_SYSVIEW_MarkStop(BOOT_MARKER_FLASH_ERASE);
+  if (status != HAL_OK || pageError != UINT32_MAX)
+  {
+    SEGGER_SYSVIEW_ErrorfHost("Erase failed status=%u page=0x%x",
+                              (unsigned)status, pageError);
+  }
+}
+
+void BootDiag_WriteStart(uint32_t address, uint32_t bytes)
+{
+  SEGGER_SYSVIEW_PrintfHost("Write addr=0x%x bytes=%u", address, bytes);
+  SEGGER_SYSVIEW_MarkStart(BOOT_MARKER_FLASH_WRITE);
+}
+
+void BootDiag_WriteStop(HAL_StatusTypeDef status, uint32_t nextAddress)
+{
+  /* Stop timing before printing the error. */
+  SEGGER_SYSVIEW_MarkStop(BOOT_MARKER_FLASH_WRITE);
+  if (status != HAL_OK)
+  {
+    SEGGER_SYSVIEW_ErrorfHost("Write failed addr=0x%x status=%u",
+                              nextAddress, (unsigned)status);
+  }
+}
+
 /*---------------------------------------------------------------------------
  * Bootloader receive helpers (moved from main.c)
  *-------------------------------------------------------------------------*/

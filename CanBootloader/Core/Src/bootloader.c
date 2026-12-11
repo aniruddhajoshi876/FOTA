@@ -55,7 +55,7 @@ static void WriteImage(void)
 
   /* 1. Erase destination pages */
   FLASH_EraseInitTypeDef wEraseHandle = {0};
-  uint32_t wPageError;
+  uint32_t wPageError = UINT32_MAX;
 
   //the first page where you begin erasing flash
   uint32_t start_page = START_PAGE;
@@ -65,22 +65,30 @@ static void WriteImage(void)
   wEraseHandle.Page = start_page;
   wEraseHandle.NbPages = (ImageSize + FLASH_PAGE_SIZE - 1U) / FLASH_PAGE_SIZE;
 
-  HAL_FLASHEx_Erase(&wEraseHandle, &wPageError);
+  /* One erase interval covers all the pages in this request. */
+  BootDiag_EraseStart(&wEraseHandle);
+  HAL_StatusTypeDef wStatus = HAL_FLASHEx_Erase(&wEraseHandle, &wPageError);
+  BootDiag_EraseStop(wStatus, wPageError);
 
-  if (wPageError != 0xFFFFFFFFU) {return;}
+  if (wStatus != HAL_OK || wPageError != UINT32_MAX) {return;}
+
   uint64_t wData = UINT64_MAX;
-  uint32_t wRemaining;
-  uint32_t wCount;
-  HAL_StatusTypeDef wStatus;
-  for (int Offset=0; Offset < ImageSize; Offset+=8)
-  {
-	  wRemaining = ImageSize - Offset;
-	  wCount = wRemaining < 8U ? wRemaining : 8U;
-	  memcpy(&wData, &gBootloaderData.ImageBuffer[Offset], wCount);
-	  wStatus = HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD, APP_START_ADDRESS + Offset, wData);
+  const uint32_t imageBytes = ImageSize;
+  uint32_t offset;
 
-	  if (wStatus != HAL_OK) {return;}
+  /* Time the whole image write. */
+  BootDiag_WriteStart(APP_START_ADDRESS, imageBytes);
+  for (offset = 0; offset < imageBytes; offset += 8U)
+  {
+    const uint32_t remaining = imageBytes - offset;
+    const uint32_t count = remaining < 8U ? remaining : 8U;
+    memcpy(&wData, &gBootloaderData.ImageBuffer[offset], count);
+    wStatus = HAL_FLASH_Program(FLASH_TYPEPROGRAM_DOUBLEWORD,
+                                APP_START_ADDRESS + offset, wData);
+    if (wStatus != HAL_OK) {break;}
   }
+  BootDiag_WriteStop(wStatus, APP_START_ADDRESS + offset);
+  if (wStatus != HAL_OK) {return;}
 
   HAL_FLASH_Lock();
 }

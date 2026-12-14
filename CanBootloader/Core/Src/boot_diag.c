@@ -603,7 +603,7 @@ void Boot_SetState(BootloaderState next)
  * so no callback will come: schedule a recovery instead of waiting. */
 bool Boot_ArmRx(uint8_t *buf, uint16_t len)
 {
-  const HAL_StatusTypeDef st = HAL_UART_Receive_IT(&huart1, buf, len);
+  const HAL_StatusTypeDef st = HAL_UART_Receive_DMA(&huart1, buf, len);
   if (st != HAL_OK)
   {
     BootDiag_RxArmFailed((uint32_t)st, (uint32_t)gBootloaderStates, gBootloaderData.ImageIdx);
@@ -679,10 +679,10 @@ void Boot_ArmNextChunk(void)
  * or retry a fresh handshake periodically after a failed arm. */
 void Boot_PollRecovery(void)
 {
-//  if (gRxErrorAbort)
-//  {
-//    Boot_ResetToHandshake(BOOT_ABORT_UART_ERROR);
-//  }
+	if (huart1.ErrorCode & HAL_UART_ERROR_ORE) //hardware buffer has overrun
+	{
+	    gRxErrorAbort = true;
+	}
 
   if (sRecoveryPending && ((HAL_GetTick() - sRecoveryTick) >= BOOT_RECOVERY_RETRY_MS))
   {

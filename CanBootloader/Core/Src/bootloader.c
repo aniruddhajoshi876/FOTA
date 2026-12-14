@@ -95,8 +95,6 @@ static void WriteImage(void)
 
 __attribute__((naked, noreturn)) static void jumpToApp(uint32_t iMsp, uint32_t iResetHandler)
 {
-	__enable_irq();
-	SCB->VTOR = APP_START_ADDRESS;
 
     __asm volatile(
         "msr msp, r0 \n" //	Copies r0 into the main stack pointer. r0 is expected to hold iMsp, the first word of the app’s vector table.
@@ -108,6 +106,15 @@ void runBootloader(void)
   WriteImage();
 
   BootDiag_MpuDisable();  // the application must not inherit the stack guard
+
+  HAL_TIM_Base_Stop_IT(&htim1);
+  __HAL_TIM_CLEAR_FLAG(&htim1, TIM_FLAG_UPDATE);
+
+  HAL_NVIC_DisableIRQ(TIM1_UP_TIM16_IRQn);
+  HAL_NVIC_ClearPendingIRQ(TIM1_UP_TIM16_IRQn);
+
+  SCB->VTOR = APP_START_ADDRESS;
+
   jumpToApp(*(volatile uint32_t *)APP_START_ADDRESS, *(volatile uint32_t *)(APP_START_ADDRESS + 4U));
 
 }

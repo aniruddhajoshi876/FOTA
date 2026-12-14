@@ -165,7 +165,7 @@ int fill_buffer_and_crc()
 
 int main()
 {
-    int fd;
+    int fd, st;
 
     (void)fill_buffer_and_crc();
 
@@ -208,7 +208,7 @@ int main()
 
       while (1)
       {
-        write(fd, size, sizeof(size));
+        st = write(fd, size, sizeof(size));
 
         if ( (sizeof(size) == read(fd, &size_ack, sizeof(size_ack))) && 
               !(memcmp(&size, &size_ack, sizeof(size))))
@@ -250,10 +250,16 @@ int main()
           }
 
         }
-				write(fd, &ImageBuffer[writeIdx], (ImageSize - writeIdx > 8) 
+				st = write(fd, &ImageBuffer[writeIdx], (ImageSize - writeIdx > 8) 
         ? 8 : (ImageSize - writeIdx));
-        writeIdx+= ImageSize - writeIdx < 8 ? (ImageSize - writeIdx) : 8;
-        usleep(500);	
+
+        if (st > 0)
+        {
+          writeIdx+= ImageSize - writeIdx < 8 ? (ImageSize - writeIdx) : 8;
+          tcdrain(fd);
+          usleep(2000);	
+        }
+        
     	}
 
       // "Correct CRC\r\n" — 13 bytes

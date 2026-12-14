@@ -10,10 +10,7 @@
       "MIMode": "gdb",
       "miDebuggerPath": "/usr/bin/gdb-multiarch",
       "miDebuggerServerAddress": "10.0.0.189:2345",
-      "stopAtConnect": true,
-      "sourceFileMap": {
-        "/root/FOTA": "${workspaceFolder}"
-      }
+      "stopAtConnect": true
     }
   ]
 }

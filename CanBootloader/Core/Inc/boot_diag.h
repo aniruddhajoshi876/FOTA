@@ -31,6 +31,14 @@
 #define BOOT_DIAG_TRACE_USART_ISR    1
 #endif
 
+#ifndef BOOT_DIAG_TRACE_DMA_ISR
+#define BOOT_DIAG_TRACE_DMA_ISR      1
+#endif
+
+#ifndef BOOT_DIAG_TRACE_RX_CALLBACK
+#define BOOT_DIAG_TRACE_RX_CALLBACK  1
+#endif
+
 /* "BytesLeft" SystemView Data Plot: one sample per received chunk, stepping
  * from the advertised size down to 0 (~10 bytes per sample). */
 #ifndef BOOT_DIAG_TRACE_BYTES_LEFT
@@ -59,6 +67,7 @@
 /* SystemView marker IDs. Each transfer attempt n uses ID
  * BOOT_MARKER_IMAGE_RX_BASE + n for both MarkStart and MarkStop, so an
  * aborted attempt (start without stop) can never pair with a later stop. */
+#define BOOT_MARKER_UART_RX_CPLT     0x0FFCu
 #define BOOT_MARKER_IMAGE_RX_ABORT   0x0FFFu
 #define BOOT_MARKER_IMAGE_RX_BASE    0x1000u
 
@@ -71,8 +80,8 @@ typedef enum
   BOOT_ABORT_SIZE_INVALID  = 1,  /* advertised size 0 or > buffer capacity */
   BOOT_ABORT_CRC_INVALID   = 2,  /* expected CRC field all zero            */
   BOOT_ABORT_CHUNK_BOUNDS  = 3,  /* idx/len outside ImageBuffer            */
-  BOOT_ABORT_RX_ARM_FAILED = 4,  /* HAL_UART_Receive_IT() != HAL_OK        */
-  BOOT_ABORT_UART_ERROR    = 5   /* HAL aborted the receive (ORE/RTO)      */
+  BOOT_ABORT_RX_ARM_FAILED = 4,  /* HAL_UART_Receive_DMA() != HAL_OK       */
+  BOOT_ABORT_UART_ERROR    = 5   /* HAL aborted the receive after an error */
 } BootAbortReason;
 
 typedef enum
@@ -159,6 +168,10 @@ typedef struct
   uint32_t uart_last_state;
   uint32_t uart_last_idx;
   uint32_t uart_last_rx_aborted;
+  uint32_t dma_error_count;
+  uint32_t dma_last_error;     /* HAL_DMA_ERROR_xxx flags                   */
+  uint32_t dma_last_state;
+  uint32_t dma_last_idx;
   uint32_t last_progress_tick; /* HAL tick of last completed chunk           */
   uint32_t bytes_remaining;    /* advertised size - bytes received so far    */
   uint32_t state_changes;
@@ -198,6 +211,7 @@ void BootDiag_ChunkBounds(uint32_t idx, uint32_t len, uint32_t capacity);
 void BootDiag_RxArmFailed(uint32_t hal_status, uint32_t state, uint32_t idx);
 void BootDiag_UartError(uint32_t error_flags, uint32_t state, uint32_t idx,
                         bool rx_aborted);                   /* ISR context */
+void BootDiag_DmaError(uint32_t error_flags, uint32_t state, uint32_t idx);
 /* Every gBootloaderStates transition (BootloaderState values:
  * 0 ACK, 1 SIZE, 2 EXPECTED_CRC, 3 IMAGE, 4 CONFIRM_CRC). */
 void BootDiag_StateChange(uint32_t from, uint32_t to, uint32_t idx);
@@ -216,8 +230,27 @@ void BootDiag_WriteStop(HAL_StatusTypeDef status, uint32_t nextAddress);
   #define BOOT_DIAG_CHUNK_ARMED(idx)  ((void)(idx))
 #endif
 
-#if BOOT_DIAG_TRACE_USART_ISR
+#if BOOT_DIAG_TRACE_USART_ISR || BOOT_DIAG_TRACE_DMA_ISR || BOOT_DIAG_TRACE_RX_CALLBACK
   #include "SEGGER_SYSVIEW.h"
+#endif
+
+#if BOOT_DIAG_TRACE_DMA_ISR
+  #define BOOT_DIAG_DMA_ISR_ENTER()   SEGGER_SYSVIEW_RecordEnterISR()
+  #define BOOT_DIAG_DMA_ISR_EXIT()    SEGGER_SYSVIEW_RecordExitISR()
+#else
+  #define BOOT_DIAG_DMA_ISR_ENTER()   ((void)0)
+  #define BOOT_DIAG_DMA_ISR_EXIT()    ((void)0)
+#endif
+
+#if BOOT_DIAG_TRACE_RX_CALLBACK
+  #define BOOT_DIAG_RX_CB_START()     SEGGER_SYSVIEW_MarkStart(BOOT_MARKER_UART_RX_CPLT)
+  #define BOOT_DIAG_RX_CB_STOP()      SEGGER_SYSVIEW_MarkStop(BOOT_MARKER_UART_RX_CPLT)
+#else
+  #define BOOT_DIAG_RX_CB_START()     ((void)0)
+  #define BOOT_DIAG_RX_CB_STOP()      ((void)0)
+#endif
+
+#if BOOT_DIAG_TRACE_USART_ISR
   #define BOOT_DIAG_ISR_ENTER()       SEGGER_SYSVIEW_RecordEnterISR()
   #define BOOT_DIAG_ISR_EXIT()        SEGGER_SYSVIEW_RecordExitISR()
 #else

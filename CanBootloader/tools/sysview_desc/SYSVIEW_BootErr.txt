@@ -1,3 +1,4 @@
 0 ChunkBounds Idx=%u Len=%u Cap=%u
 1 RxArmFail HalSt=%u State=%u Idx=%u
 2 UartError Err=%x State=%u Idx=%u
+3 DmaError Err=%x State=%u Idx=%u

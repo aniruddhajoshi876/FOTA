@@ -48,7 +48,7 @@ uint8_t gBootDiagFaultStack[BOOT_DIAG_FAULT_STACK_BYTES];
  * a string, update tools/sysview_desc/SYSVIEW_<M>.txt and copy it there.
  *-------------------------------------------------------------------------*/
 #define DESC_END   "M=BootEnd, 0 XferDone Try=%u Bytes=%u, 1 XferAbort Try=%u Why=%u Idx=%u, 2 HandshakeReset Why=%u State=%u"
-#define DESC_ERR   "M=BootErr, 0 ChunkBounds Idx=%u Len=%u Cap=%u, 1 RxArmFail HalSt=%u State=%u Idx=%u, 2 UartError Err=%x State=%u Idx=%u"
+#define DESC_ERR   "M=BootErr, 0 ChunkBounds I=%u L=%u C=%u, 1 RxArmFail H=%u S=%u I=%u, 2 UartError E=%x S=%u I=%u, 3 DmaError E=%x S=%u I=%u"
 #define DESC_MEM   "M=BootMem, 0 StackLow Left=%u Limit=%u, 1 MpuGuard Status=%u Base=%x Size=%u, 2 StackInfo Bottom=%x Size=%u"
 #define DESC_CHUNK "M=BootChunk, 0 ChunkDone Idx=%u, 1 ChunkArmed Idx=%u"
 #define DESC_STATE "M=BootState, 0 StateChange From=%u To=%u Idx=%u"
@@ -61,7 +61,7 @@ _Static_assert(sizeof(DESC_STATE) <= SEGGER_SYSVIEW_MAX_STRING_LEN, "DESC_STATE 
 _Static_assert(BOOT_DIAG_MPU_GUARD_SIZE == 256u, "update MPU_REGION_SIZE_xxx below");
 
 static SEGGER_SYSVIEW_MODULE sModEnd   = { DESC_END,   3, 0, NULL, NULL };
-static SEGGER_SYSVIEW_MODULE sModErr   = { DESC_ERR,   3, 0, NULL, NULL };
+static SEGGER_SYSVIEW_MODULE sModErr   = { DESC_ERR,   4, 0, NULL, NULL };
 static SEGGER_SYSVIEW_MODULE sModMem   = { DESC_MEM,   3, 0, NULL, NULL };
 static SEGGER_SYSVIEW_MODULE sModChunk = { DESC_CHUNK, 2, 0, NULL, NULL };
 static SEGGER_SYSVIEW_MODULE sModState = { DESC_STATE, 1, 0, NULL, NULL };
@@ -366,6 +366,10 @@ static void ReportBootState(uint32_t state)
  * host connect. */
 void BootDiag_SendSysDesc(void)
 {
+#if BOOT_DIAG_TRACE_RX_CALLBACK
+  SEGGER_SYSVIEW_NameMarker(BOOT_MARKER_UART_RX_CPLT, "HAL_UART_RxCpltCallback");
+#endif
+
   SEGGER_SYSVIEW_DATA_REGISTER state = {
     .ID = DATA_ID_BOOT_STATE,
     .DataType = SEGGER_SYSVIEW_TYPE_FLOAT,
@@ -500,7 +504,7 @@ void BootDiag_RxArmFailed(uint32_t hal_status, uint32_t state, uint32_t idx)
   gBootDiag.rx_arm_last_state  = state;
   gBootDiag.rx_arm_last_idx    = idx;
   SEGGER_SYSVIEW_RecordU32x3(EVT(sModErr, 1), hal_status, state, idx);
-  SEGGER_SYSVIEW_ErrorfHost("HAL_UART_Receive_IT failed: status %u state %u idx %u",
+  SEGGER_SYSVIEW_ErrorfHost("HAL_UART_Receive_DMA failed: status %u state %u idx %u",
                             hal_status, state, idx);
 }
 
@@ -513,6 +517,19 @@ void BootDiag_UartError(uint32_t error_flags, uint32_t state, uint32_t idx, bool
   gBootDiag.uart_last_idx        = idx;
   gBootDiag.uart_last_rx_aborted = rx_aborted ? 1u : 0u;
   SEGGER_SYSVIEW_RecordU32x3(EVT(sModErr, 2), error_flags, state, idx);
+  if ((error_flags & HAL_UART_ERROR_ORE) != 0u)
+  {
+    SEGGER_SYSVIEW_Error("!!! USART1 RX OVERRUN (ORE) !!!");
+  }
+}
+
+void BootDiag_DmaError(uint32_t error_flags, uint32_t state, uint32_t idx)
+{
+  gBootDiag.dma_error_count++;
+  gBootDiag.dma_last_error = error_flags;
+  gBootDiag.dma_last_state = state;
+  gBootDiag.dma_last_idx   = idx;
+  SEGGER_SYSVIEW_RecordU32x3(EVT(sModErr, 3), error_flags, state, idx);
 }
 
 void BootDiag_StateChange(uint32_t from, uint32_t to, uint32_t idx)
@@ -682,6 +699,7 @@ void Boot_PollRecovery(void)
 	if (huart1.ErrorCode & HAL_UART_ERROR_ORE) //hardware buffer has overrun
 	{
 	    gRxErrorAbort = true;
+	    printf("Uart Overrun Error\r\n");
 	}
 
   if (sRecoveryPending && ((HAL_GetTick() - sRecoveryTick) >= BOOT_RECOVERY_RETRY_MS))

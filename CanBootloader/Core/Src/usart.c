@@ -181,6 +181,7 @@ volatile bool gRxErrorAbort = false; /* HAL ended the receive after an error    
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {
+	BOOT_DIAG_RX_CB_START();
 	if (huart == &huart1)
 	{
 		if (gBootloaderStates == IMAGE)
@@ -197,17 +198,23 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 		}
 		RxReady = true;
 	}
+	BOOT_DIAG_RX_CB_STOP();
 }
 
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
 {
 	if (huart == &huart1)
 	{
-		/* For ORE/RTO, HAL has already ended the receive (RxState READY) and no
-		 * RxCplt will follow. FE/NE/PE alone leave the receive running. */
+		/* In DMA mode any UART error can end RX. Check the HAL state. */
 		const bool rx_aborted = (huart->RxState == HAL_UART_STATE_READY);
 		BootDiag_UartError(huart->ErrorCode, (uint32_t)gBootloaderStates,
 		                   gBootloaderData.ImageIdx, rx_aborted);
+		if (((huart->ErrorCode & HAL_UART_ERROR_DMA) != 0u) &&
+		    (huart->hdmarx != NULL))
+		{
+			BootDiag_DmaError(huart->hdmarx->ErrorCode, (uint32_t)gBootloaderStates,
+			                  gBootloaderData.ImageIdx);
+		}
 		if (rx_aborted)
 		{
 			gRxErrorAbort = true;

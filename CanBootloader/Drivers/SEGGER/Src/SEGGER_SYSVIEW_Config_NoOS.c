@@ -110,6 +110,7 @@ extern unsigned int SystemCoreClock;
 static void _cbSendSystemDesc(void) {
   SEGGER_SYSVIEW_SendSysDesc("N="SYSVIEW_APP_NAME",D="SYSVIEW_DEVICE_NAME);
   SEGGER_SYSVIEW_SendSysDesc("I#15=SysTick");
+  SEGGER_SYSVIEW_SendSysDesc("I#27=DMA1_Channel1_USART1_RX"); // DMA1_Channel1_IRQn 11 + 16
   SEGGER_SYSVIEW_SendSysDesc("I#53=USART1");   // USART1_IRQn 37 + 16
   BootDiag_SendSysDesc();                      // Data Plot channels (re-sent on every connect)
 }

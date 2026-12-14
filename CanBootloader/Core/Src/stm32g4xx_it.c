@@ -216,11 +216,11 @@ void SysTick_Handler(void)
 void DMA1_Channel1_IRQHandler(void)
 {
   /* USER CODE BEGIN DMA1_Channel1_IRQn 0 */
-
+  BOOT_DIAG_DMA_ISR_ENTER();
   /* USER CODE END DMA1_Channel1_IRQn 0 */
   HAL_DMA_IRQHandler(&hdma_usart1_rx);
   /* USER CODE BEGIN DMA1_Channel1_IRQn 1 */
-
+  BOOT_DIAG_DMA_ISR_EXIT();
   /* USER CODE END DMA1_Channel1_IRQn 1 */
 }
 

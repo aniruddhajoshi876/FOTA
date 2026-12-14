@@ -665,7 +665,7 @@
 		};
 		pins2 {
 			pinmux = <STM32_PINMUX('Z', 1, AF6)>; /* LPUART1_RX */
-			bias-pull-down;
+			bias-pull-up;
 			drive-push-pull;
 			slew-rate = <0>;
 		};

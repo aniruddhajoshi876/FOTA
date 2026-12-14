@@ -1,7 +1,3 @@
 567bd3f6676f2fc0b8d86930706b6b8049aaa05f2a6169dced2dfc7316fea379  fip/fip-stm32mp257f-dk-ca35tdcid-ostl-ddr-optee-sdcard.bin
 162b926919061040c6a32fa9e8739554513e035b6c405be267bfac7b307bb819  fip/fip-stm32mp257f-dk-ca35tdcid-ostl-optee-sdcard.bin
-65154ae793ae398d093d250406d2952578665286dd45f2190a286b5cb2ae8256  kernel/stm32mp257f-fota-mx.dtb
-bcf9b7be637e846167a77a3736273bf17a51147a1708d841e05f7d04a9eb0646  op-tee/source/stm32mp257f-dk-ca35tdcid-ostl-rif.dtsi
-860d7df23ddd35ab84721747a7fbfb2fa9a40d27a7208aa521fcd5a32f86cb4b  op-tee/tee-header_v2-stm32mp257f-dk-ca35tdcid-ostl-optee.bin
-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  op-tee/tee-pageable_v2-stm32mp257f-dk-ca35tdcid-ostl-optee.bin
-b898152bd8d9e5a67dbaafd242c79c4cf5dc1f2d66dd039e7e2bd6892f0df78c  op-tee/tee-pager_v2-stm32mp257f-dk-ca35tdcid-ostl-optee.bin
+ce32101bb99879481831940641b686a782f0c359315437a6ea228a1169d4977a  kernel/stm32mp257f-fota-mx.dtb

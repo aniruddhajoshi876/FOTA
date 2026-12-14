@@ -310,19 +310,56 @@ edit above is incorporated through the OP-TEE/FIP rebuild.
    sync
    ```
 
-8. Confirm the FOTA entry points to the installed DTB. On the checked image,
-   this entry is in `/boot/mmc0_extlinux/extlinux.conf`. It already points to
-   the path below, so replacing the file is sufficient. If the entry uses
-   `FDTDIR`, replace that line in the FOTA entry with the explicit path below.
-   This path starts at the root of the SD boot partition.
+8. From the board's Linux shell, inspect the bootloader configuration.
 
-   ```text
-   FDT /stm32mp257f-fota-mx.dtb
+   ```bash
+   cat /boot/mmc0_extlinux/extlinux.conf
    ```
 
-   Reboot and select FOTA from the serial boot menu. Refresh `SHA256SUMS` in
-   the build output using the checksum step above when the `fip/` folder is
-   present.
+   Confirm that the default boot entry is FOTA:
+
+   ```text
+   DEFAULT FOTA
+   ```
+
+   Confirm that the FOTA entry points to the installed DTB:
+
+   ```text
+   LABEL FOTA
+           KERNEL /Image.gz
+           FDT /stm32mp257f-fota-mx.dtb
+           INITRD /st-image-resize-initrd
+   ```
+
+   If the FOTA entry already contains the correct FDT path, no changes
+   are required. Otherwise, edit the configuration:
+
+   ```bash
+   vi /boot/mmc0_extlinux/extlinux.conf
+   ```
+
+   Replace the FDTDIR line in the FOTA entry with the explicit FDT path
+   shown above. This path starts at the root of the SD boot partition.
+   Keep the original OpenSTLinux entry available for recovery.
+
+9. Reboot the MPU.
+
+   ```bash
+   sync
+   reboot
+   ```
+
+10. After reconnecting over SSH, verify that the FOTA boot entry was loaded.
+
+    ```bash
+    cat /proc/cmdline
+    ```
+
+    Confirm that `clk_ignore_unused` appears in the output. On the current
+    configuration, this parameter is unique to the FOTA boot entry.
+
+11. Refresh `SHA256SUMS` in the build output using the checksum step above
+    when the `fip/` folder is present.
 
 ## Verify CAN after installing the updated firmware
 

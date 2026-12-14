@@ -657,10 +657,15 @@
 &pinctrl_z {
 
 	lpuart1_pins_z_mx: lpuart1_mx-0 {
-		pins {
-			pinmux = <STM32_PINMUX('Z', 0, AF6)>, /* LPUART1_TX */
-					 <STM32_PINMUX('Z', 1, AF6)>; /* LPUART1_RX */
+		pins1 {
+			pinmux = <STM32_PINMUX('Z', 0, AF6)>; /* LPUART1_TX */
 			bias-disable;
+			drive-push-pull;
+			slew-rate = <0>;
+		};
+		pins2 {
+			pinmux = <STM32_PINMUX('Z', 1, AF6)>; /* LPUART1_RX */
+			bias-pull-down;
 			drive-push-pull;
 			slew-rate = <0>;
 		};

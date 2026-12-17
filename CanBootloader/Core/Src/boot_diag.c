@@ -620,7 +620,18 @@ void Boot_SetState(BootloaderState next)
  * so no callback will come: schedule a recovery instead of waiting. */
 bool Boot_ArmRx(uint8_t *buf, uint16_t len)
 {
-  const HAL_StatusTypeDef st = HAL_UART_Receive_DMA(&huart1, buf, len);
+  HAL_StatusTypeDef st=0;
+  if (gBootloaderStates != IMAGE)
+  {
+	st = HAL_UART_Receive_IT(&huart1, buf, len);
+  }
+  else
+  {
+	st = HAL_UARTEx_ReceiveToIdle_DMA(&huart1, buf, len);
+	__HAL_DMA_DISABLE_IT(huart1.hdmarx, DMA_IT_HT);
+  }
+
+
   if (st != HAL_OK)
   {
     BootDiag_RxArmFailed((uint32_t)st, (uint32_t)gBootloaderStates, gBootloaderData.ImageIdx);
@@ -664,6 +675,7 @@ void Boot_ResetToHandshake(BootAbortReason reason)
 }
 
 /* Bounds-check, then arm the next image chunk. */
+
 void Boot_ArmNextChunk(void)
 {
   const uint32_t cap       = BOOT_IMAGE_CAPACITY;
@@ -686,6 +698,16 @@ void Boot_ArmNextChunk(void)
   {
     BootDiag_TransferStart(size);         /* immediately before the first arm */
   }
+
+  if (gBootloaderStates == IMAGE)
+  {
+    if (Boot_ArmRx(gBootloaderData.DmaBuffer, (uint16_t)sizeof(gBootloaderData.DmaBuffer)))
+    {
+      BOOT_DIAG_CHUNK_ARMED(idx);
+    }
+    return;
+  }
+
   if (Boot_ArmRx(&gBootloaderData.ImageBuffer[idx], (uint16_t)len))
   {
     BOOT_DIAG_CHUNK_ARMED(idx);
@@ -696,10 +718,10 @@ void Boot_ArmNextChunk(void)
  * or retry a fresh handshake periodically after a failed arm. */
 void Boot_PollRecovery(void)
 {
-	if (huart1.ErrorCode & HAL_UART_ERROR_ORE) //hardware buffer has overrun
+	if ((huart1.ErrorCode & HAL_UART_ERROR_ORE)) //hardware buffer has overrun
 	{
 	    gRxErrorAbort = true;
-	    printf("Uart Overrun Error\r\n");
+	    printf("UART Overrun Error\r\n");
 	}
 
   if (sRecoveryPending && ((HAL_GetTick() - sRecoveryTick) >= BOOT_RECOVERY_RETRY_MS))

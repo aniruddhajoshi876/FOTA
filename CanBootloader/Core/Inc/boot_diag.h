@@ -81,7 +81,8 @@ typedef enum
   BOOT_ABORT_CRC_INVALID   = 2,  /* expected CRC field all zero            */
   BOOT_ABORT_CHUNK_BOUNDS  = 3,  /* idx/len outside ImageBuffer            */
   BOOT_ABORT_RX_ARM_FAILED = 4,  /* HAL_UART_Receive_DMA() != HAL_OK       */
-  BOOT_ABORT_UART_ERROR    = 5   /* HAL aborted the receive after an error */
+  BOOT_ABORT_UART_ERROR    = 5,  /* HAL aborted the receive after an error */
+  BOOT_ABORT_DMA_OVERFLOW  = 6	 /* DMA Overflow Error */
 } BootAbortReason;
 
 typedef enum
@@ -262,8 +263,8 @@ void BootDiag_WriteStop(HAL_StatusTypeDef status, uint32_t nextAddress);
  * Bootloader receive helpers (boot_diag.c)
  *-------------------------------------------------------------------------*/
 /* Receive capacity derived from the actual array, not from MAX_BUFFER_SIZE. */
-#define BOOT_IMAGE_CAPACITY   ((uint32_t)sizeof(((BootloaderData *)0)->ImageBuffer))
-#define BOOT_CHUNK_SIZE       (8u)
+#define BOOT_IMAGE_CAPACITY sizeof(gBootloaderData.ImageBuffer)
+#define BOOT_CHUNK_SIZE       BOOT_IMAGE_CAPACITY
 
 extern uint8_t gBootAck;                 /* 1-byte handshake receive buffer */
 

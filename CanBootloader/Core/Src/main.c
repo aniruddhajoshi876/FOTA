@@ -144,7 +144,7 @@ int main(void)
 
     Boot_PollRecovery();  /* UART error abort / failed arm: back to a fresh handshake */
 
-    if (RxReady || gBootloaderStates == BOOTLOADER)
+    if (RxReady || gBootloaderStates >= 4 || (gBootloaderStates == IMAGE && (ImageSize - gBootloaderData.ImageIdx < 256)))
     {
     	RxReady=false;
     	AcquireNewImage();

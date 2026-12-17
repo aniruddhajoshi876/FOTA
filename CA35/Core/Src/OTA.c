@@ -256,6 +256,7 @@ int main()
         if (st > 0)
         {
           writeIdx+= ImageSize - writeIdx < 8 ? (ImageSize - writeIdx) : 8;
+          tcdrain(fd);
           usleep(2000);	
         }
         

@@ -126,7 +126,7 @@ void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
     hdma_usart1_rx.Init.MemInc = DMA_MINC_ENABLE;
     hdma_usart1_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
     hdma_usart1_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
-    hdma_usart1_rx.Init.Mode = DMA_NORMAL;
+    hdma_usart1_rx.Init.Mode = DMA_CIRCULAR;
     hdma_usart1_rx.Init.Priority = DMA_PRIORITY_LOW;
     if (HAL_DMA_Init(&hdma_usart1_rx) != HAL_OK)
     {
@@ -184,21 +184,32 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	BOOT_DIAG_RX_CB_START();
 	if (huart == &huart1)
 	{
-		if (gBootloaderStates == IMAGE)
-		{
-			/* Advance by what was actually armed and has now arrived. */
-			const uint32_t idx = gBootloaderData.ImageIdx + gRxArmedLen;
-			gBootloaderData.ImageIdx = idx;
-			BOOT_DIAG_CHUNK_DONE(idx);
-			BootDiag_BytesLeft(ImageSize - idx);  /* bounds-checked before arming: idx <= ImageSize */
-			if (idx == ImageSize)
-			{
-				BootDiag_TransferDone(idx);   /* final chunk arrived: stop the timing marker */
-			}
-		}
 		RxReady = true;
 	}
 	BOOT_DIAG_RX_CB_STOP();
+}
+
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
+{
+	uint32_t event = HAL_UARTEx_GetRxEventType(huart);
+	if (event == HAL_UART_RXEVENT_TC)
+	{
+		gBootloaderData.wrapCount++;
+	}
+
+	if (event == HAL_UART_RXEVENT_IDLE)
+	{
+
+	}
+	const uint32_t idx = gBootloaderData.ImageIdx + size;
+	gBootloaderData.ImageIdx = idx;
+	BOOT_DIAG_CHUNK_DONE(idx);
+	BootDiag_BytesLeft(ImageSize - idx);  /* bounds-checked before arming: idx <= ImageSize */
+	if (idx == ImageSize)
+	{
+		BootDiag_TransferDone(idx);   /* final chunk arrived: stop the timing marker */
+	}
+
 }
 
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)

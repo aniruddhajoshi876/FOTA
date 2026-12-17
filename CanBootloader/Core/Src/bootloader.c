@@ -166,7 +166,7 @@ void AcquireNewImage(void)
 				HAL_UART_Transmit(&huart1, (uint8_t*) gBootloaderData.ExpectedCRC, sizeof(gBootloaderData.ExpectedCRC), 100);
 				gBootloaderData.ImageIdx = 0u;
 				Boot_SetState(IMAGE);
-				Boot_ArmNextChunk();    /* first payload chunk; starts the timing marker */
+				Boot_ArmNextChunk();
 			}
 			else
 			{
@@ -175,17 +175,29 @@ void AcquireNewImage(void)
 			break;
 
 		case IMAGE:
+
+			uint16_t writeIdx = (256 - __HAL_DMA_GET_COUNTER(huart1.hdmarx)) % 256;
+			uint16_t availableBytes = ((writeIdx + 256 - gBootloaderData.readIdx) % 256 >=8) ? 8 : ((writeIdx + 256 - gBootloaderData.readIdx) % 256);
+			uint16_t BytesRx = gBootloaderData.wrapCount * 256 + writeIdx;
+
+			if (BytesRx - gBootloaderData.ImageIdx > sizeof(gBootloaderData.DmaBuffer))
+			{
+				Boot_ResetToHandshake(BOOT_ABORT_DMA_OVERFLOW);
+				printf("DMA overflow\r\n");
+				break;
+			}
+			memcpy(&gBootloaderData.ImageBuffer[gBootloaderData.ImageIdx], &gBootloaderData.DmaBuffer[gBootloaderData.readIdx], availableBytes);
+
 			if (gBootloaderData.ImageIdx == ImageSize)
 			{
 				printf("Image binary received\r\n");
 				HAL_UART_Transmit(&huart1, (uint8_t*) "Image Complete\r\n", 16, 100);
 				Boot_SetState(CONFIRM_CRC);
-			}
-			else
-			{
-				Boot_ArmNextChunk();
+				HAL_UART_AbortReceive(&huart1);
 				break;
 			}
+
+			break;
 
 		case CONFIRM_CRC:
 			uint32_t wExpectedCRC = (gBootloaderData.ExpectedCRC[0] | gBootloaderData.ExpectedCRC[1] << 8
@@ -197,6 +209,7 @@ void AcquireNewImage(void)
 				printf("Incorrect CRC\r\n");
 				HAL_UART_Transmit(&huart1, (uint8_t*) "Incorrect CRC\r\n", 15, 100);
 				Boot_ResetToHandshake(BOOT_ABORT_CRC_INVALID);
+				break;
 			}
 
 			else
@@ -204,10 +217,12 @@ void AcquireNewImage(void)
 				printf("Correct CRC\r\n");
 				HAL_UART_Transmit(&huart1, (uint8_t*) "Correct CRC\r\n", 13, 100);
 				Boot_SetState(BOOTLOADER);
+				break;
 			}
 
 		case BOOTLOADER:
 			runBootloader();
+			break;
 
 		default:
 			break;

@@ -178,6 +178,30 @@ void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
 volatile bool RxReady = false;
 volatile uint16_t gRxArmedLen = 0;   /* set by main before each image chunk is armed */
 volatile bool gRxErrorAbort = false; /* HAL ended the receive after an error          */
+void IncrementIndex(uint16_t iSize)
+{
+	/* Advance by what was actually armed and has now arrived. */
+	const uint32_t idx = gBootloaderData.ImageIdx + size;
+	gBootloaderData.ImageIdx = idx;
+	BOOT_DIAG_CHUNK_DONE(idx);
+	BootDiag_BytesLeft(ImageSize - idx);  /* bounds-checked before arming: idx <= ImageSize */
+	if (idx == ImageSize)
+	{
+		BootDiag_TransferDone(idx);   /* final chunk arrived: stop the timing marker */
+	}
+}
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t iSize)
+{
+	BOOT_DIAG_RX_CB_START();
+	uint32_t event = HAL_UARTEx_GetRxEventType(huart);
+    if (huart->Instance == &huart1)
+	{
+		memcpy(&gBootloaderData.ImageBuffer[gBootloaderData.ImageIdx], gBootloaderData.DmaBuffer, iSize);
+		IncrementIndex(iSize);
+		RxReady=true;
+    }
+	BOOT_DIAG_RX_CB_STOP();
+}
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 {

@@ -250,13 +250,12 @@ int main()
           }
 
         }
-				st = write(fd, &ImageBuffer[writeIdx], (ImageSize - writeIdx > 8) 
-        ? 8 : (ImageSize - writeIdx));
+				st = write(fd, &ImageBuffer[writeIdx], (ImageSize - writeIdx > 256) 
+        ? 256 : (ImageSize - writeIdx));
 
         if (st > 0)
         {
-          writeIdx+= ImageSize - writeIdx < 8 ? (ImageSize - writeIdx) : 8;
-          tcdrain(fd);
+          writeIdx+= ImageSize - writeIdx < 256 ? (ImageSize - writeIdx) : 256;
           usleep(2000);	
         }
         

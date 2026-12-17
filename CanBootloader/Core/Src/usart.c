@@ -192,15 +192,15 @@ void IncrementIndex(uint16_t iSize)
 }
 void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t iSize)
 {
+	BOOT_DIAG_RX_CB_START();
 	uint32_t event = HAL_UARTEx_GetRxEventType(huart);
     if (huart->Instance == &huart1)
 	{
-		
 		memcpy(&gBootloaderData.ImageBuffer[gBootloaderData.ImageIdx], gBootloaderData.DmaBuffer, iSize);
 		IncrementIndex(iSize);
 		RxReady=true;
-			
     }
+	BOOT_DIAG_RX_CB_STOP();
 }
 
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
@@ -208,10 +208,6 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	BOOT_DIAG_RX_CB_START();
 	if (huart == &huart1)
 	{
-		if (gBootloaderStates == IMAGE)
-		{
-			
-		}
 		RxReady = true;
 	}
 	BOOT_DIAG_RX_CB_STOP();

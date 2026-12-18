@@ -176,25 +176,12 @@ void AcquireNewImage(void)
 
 		case IMAGE:
 
-			uint16_t writeIdx = (256 - __HAL_DMA_GET_COUNTER(huart1.hdmarx)) % 256;
-			uint16_t availableBytes = ((writeIdx + 256 - gBootloaderData.readIdx) % 256 >=8) ? 8 : ((writeIdx + 256 - gBootloaderData.readIdx) % 256);
-			uint16_t BytesRx = gBootloaderData.wrapCount * 256 + writeIdx;
-
-			if (BytesRx - gBootloaderData.ImageIdx > sizeof(gBootloaderData.DmaBuffer))
-			{
-				Boot_ResetToHandshake(BOOT_ABORT_DMA_OVERFLOW);
-				printf("DMA overflow\r\n");
-				break;
-			}
-			memcpy(&gBootloaderData.ImageBuffer[gBootloaderData.ImageIdx], &gBootloaderData.DmaBuffer[gBootloaderData.readIdx], availableBytes);
-
 			if (gBootloaderData.ImageIdx == ImageSize)
 			{
 				printf("Image binary received\r\n");
 				HAL_UART_Transmit(&huart1, (uint8_t*) "Image Complete\r\n", 16, 100);
 				Boot_SetState(CONFIRM_CRC);
 				HAL_UART_AbortReceive(&huart1);
-				break;
 			}
 
 			break;

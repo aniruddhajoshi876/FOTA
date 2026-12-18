@@ -181,7 +181,7 @@ volatile bool gRxErrorAbort = false; /* HAL ended the receive after an error    
 void IncrementIndex(uint16_t iSize)
 {
 	/* Advance by what was actually armed and has now arrived. */
-	const uint32_t idx = gBootloaderData.ImageIdx + size;
+	const uint32_t idx = gBootloaderData.ImageIdx + iSize;
 	gBootloaderData.ImageIdx = idx;
 	BOOT_DIAG_CHUNK_DONE(idx);
 	BootDiag_BytesLeft(ImageSize - idx);  /* bounds-checked before arming: idx <= ImageSize */
@@ -194,7 +194,7 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t iSize)
 {
 	BOOT_DIAG_RX_CB_START();
 	uint32_t event = HAL_UARTEx_GetRxEventType(huart);
-    if (huart->Instance == &huart1)
+    if (huart == &huart1)
 	{
 		memcpy(&gBootloaderData.ImageBuffer[gBootloaderData.ImageIdx], gBootloaderData.DmaBuffer, iSize);
 		IncrementIndex(iSize);
@@ -213,28 +213,6 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	BOOT_DIAG_RX_CB_STOP();
 }
 
-void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
-{
-	uint32_t event = HAL_UARTEx_GetRxEventType(huart);
-	if (event == HAL_UART_RXEVENT_TC)
-	{
-		gBootloaderData.wrapCount++;
-	}
-
-	if (event == HAL_UART_RXEVENT_IDLE)
-	{
-
-	}
-	const uint32_t idx = gBootloaderData.ImageIdx + size;
-	gBootloaderData.ImageIdx = idx;
-	BOOT_DIAG_CHUNK_DONE(idx);
-	BootDiag_BytesLeft(ImageSize - idx);  /* bounds-checked before arming: idx <= ImageSize */
-	if (idx == ImageSize)
-	{
-		BootDiag_TransferDone(idx);   /* final chunk arrived: stop the timing marker */
-	}
-
-}
 
 void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
 {

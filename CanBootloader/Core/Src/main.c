@@ -116,11 +116,17 @@ int main(void)
   printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n"); /* after Init: also reaches SystemView */
   BootDiag_StateChange((uint32_t)gBootloaderStates, (uint32_t)gBootloaderStates, 0u); /* initial state */
 
-  if (TAMP->BKP0R == 0)
+  if (TAMP->BKP0R == 1U)
   {
-	  printf("Enter Previous App\r\n");
+	  printf("Enter Bank A\r\n");
 
-	  jump_to_prev_application();
+	  jump_to_prev_application(BANK_A_START_ADDRESS, BANK_A_RESET_VTOR);
+  }
+
+  else
+  {
+	  printf("Enter Bank B\r\n");
+	  jump_to_prev_application(BANK_B_START_ADDRESS, BANK_B_RESET_VTOR);
   }
   __HAL_RCC_PWR_CLK_ENABLE();
   __HAL_RCC_RTCAPB_CLK_ENABLE();

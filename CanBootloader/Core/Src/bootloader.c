@@ -11,7 +11,7 @@
 typedef void (*pFunction)(void);
 extern volatile uint32_t ImageSize;
 
-void jump_to_prev_application(void)
+void jump_to_prev_application(uint32_t iAppStartAdr, uint32_t iAppResetVtor)
 {
 
 	__disable_irq();                               // Mask interrupts during handoff
@@ -22,7 +22,7 @@ void jump_to_prev_application(void)
 
   // 3. Read the 32-bit execution address stored inside 0x08008004
   // We cast the number to a pointer to a volatile 32-bit unsigned integer, then dereference it.
-    uint32_t jump_address = *(volatile uint32_t*)APP_RESET_VECTOR;
+    uint32_t jump_address = *(volatile uint32_t*)iAppResetVtor;
 
     // 4. Cast that raw 32-bit memory address into our function pointer type
     pFunction app_reset_handler = (pFunction)jump_address;
@@ -30,7 +30,7 @@ void jump_to_prev_application(void)
     // 5. Relocate the CPU Vector Table to match the application boundary
     // This points to the ARM Cortex-M Vector Table Offset Register (VTOR)
     BootDiag_MpuDisable();  // the application must not inherit the stack guard
-    SCB->VTOR = APP_START_ADDRESS;
+    SCB->VTOR = iAppStartAdr;
 
     // 6. Call the function pointer to leap into the application
     app_reset_handler();

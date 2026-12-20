@@ -31,7 +31,6 @@
 #include "SEGGER_RTT.h"
 #include "bootloader.h"
 #include "boot_diag.h"
-#include "Led_image.h"
 
 /* USER CODE END Includes */
 
@@ -52,9 +51,9 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-volatile BootloaderState gBootloaderStates={};
-BootloaderData gBootloaderData={};
-volatile uint32_t ImageSize=0;
+extern volatile BootloaderState gBootloaderStates;
+extern BootloaderData gBootloaderData;
+extern volatile uint32_t ImageSize;
 
 
 extern volatile bool RxReady;   /* set by HAL_UART_RxCpltCallback (usart.c) */

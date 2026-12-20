@@ -9,7 +9,10 @@
 #include "boot_diag.h"
 #include "tim.h"
 typedef void (*pFunction)(void);
-extern volatile uint32_t ImageSize;
+
+volatile BootloaderState gBootloaderStates={};
+BootloaderData gBootloaderData={};
+volatile uint32_t ImageSize=0;
 
 void jump_to_prev_application(uint32_t iAppStartAdr, uint32_t iAppResetVtor)
 {
@@ -216,4 +219,64 @@ void AcquireNewImage(void)
 	}
 }
 
+
+volatile bool RxReady = false;
+volatile uint16_t gRxArmedLen = 0;   /* set by main before each image chunk is armed */
+volatile bool gRxErrorAbort = false; /* HAL ended the receive after an error          */
+void IncrementIndex(uint16_t iSize)
+{
+	/* Advance by what was actually armed and has now arrived. */
+	const uint32_t idx = gBootloaderData.ImageIdx + iSize;
+	gBootloaderData.ImageIdx = idx;
+	BOOT_DIAG_CHUNK_DONE(idx);
+	BootDiag_BytesLeft(ImageSize - idx);  /* bounds-checked before arming: idx <= ImageSize */
+	if (idx == ImageSize)
+	{
+		BootDiag_TransferDone(idx);   /* final chunk arrived: stop the timing marker */
+	}
+}
+void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t iSize)
+{
+	BOOT_DIAG_RX_CB_START();
+	uint32_t event = HAL_UARTEx_GetRxEventType(huart);
+    if (huart == &huart1)
+	{
+		memcpy(&gBootloaderData.ImageBuffer[gBootloaderData.ImageIdx], gBootloaderData.DmaBuffer, iSize);
+		IncrementIndex(iSize);
+		RxReady=true;
+    }
+	BOOT_DIAG_RX_CB_STOP();
+}
+
+void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
+{
+	BOOT_DIAG_RX_CB_START();
+	if (huart == &huart1)
+	{
+		RxReady = true;
+	}
+	BOOT_DIAG_RX_CB_STOP();
+}
+
+
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart)
+{
+	if (huart == &huart1)
+	{
+		/* In DMA mode any UART error can end RX. Check the HAL state. */
+		const bool rx_aborted = (huart->RxState == HAL_UART_STATE_READY);
+		BootDiag_UartError(huart->ErrorCode, (uint32_t)gBootloaderStates,
+		                   gBootloaderData.ImageIdx, rx_aborted);
+		if (((huart->ErrorCode & HAL_UART_ERROR_DMA) != 0u) &&
+		    (huart->hdmarx != NULL))
+		{
+			BootDiag_DmaError(huart->hdmarx->ErrorCode, (uint32_t)gBootloaderStates,
+			                  gBootloaderData.ImageIdx);
+		}
+		if (rx_aborted)
+		{
+			gRxErrorAbort = true;
+		}
+	}
+}
 

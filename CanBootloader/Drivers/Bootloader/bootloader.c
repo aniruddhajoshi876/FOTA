@@ -253,6 +253,12 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	BOOT_DIAG_RX_CB_START();
 	if (huart == &huart1)
 	{
+		if (gBootloaderStates == IMAGE)
+		{
+			uint16_t bytesReceived = RX_BUF_SIZE - __HAL_DMA_GET_COUNTER(huart->hdmarx);
+			IncrementIndex(bytesReceived);
+			Boot_ArmNextChunk();
+		}
 		RxReady = true;
 	}
 	BOOT_DIAG_RX_CB_STOP();

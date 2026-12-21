@@ -80,7 +80,7 @@ int ConfigureUart(int iFd)
 	tty.c_cflag |= (CLOCAL | CREAD);       // Ignore modem lines, enable RX
 	tty.c_iflag &= ~(IXON | IXOFF | IXANY); //allow certain to pass as is instead of controlling uart port
 
-  tty.c_cc[VMIN] = 0; //read timeout
+  tty.c_cc[VMIN] = 4; //read timeout
   tty.c_cc[VTIME] = 10; //wait 1s after first byte receievd
 
   //set i/o baud rate to 115200

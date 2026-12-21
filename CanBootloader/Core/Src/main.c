@@ -115,7 +115,8 @@ int main(void)
   printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n"); /* after Init: also reaches SystemView */
   BootDiag_StateChange((uint32_t)gBootloaderStates, (uint32_t)gBootloaderStates, 0u); /* initial state */
 
-  if (TAMP->BKP0R == 1U)
+//  if (TAMP->BKP0R == 1U)
+  if (1)
   {
 	  printf("Enter Bank A\r\n");
 

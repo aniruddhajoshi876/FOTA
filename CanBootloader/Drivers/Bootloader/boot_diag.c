@@ -627,8 +627,7 @@ bool Boot_ArmRx(uint8_t *buf, uint16_t len)
   }
   else
   {
-	st = HAL_UARTEx_ReceiveToIdle_DMA(&huart1, buf, len);
-	__HAL_DMA_DISABLE_IT(huart1.hdmarx, DMA_IT_HT);
+	st = HAL_UART_Receive_DMA(&huart1, buf, len);
   }
 
 
@@ -701,7 +700,7 @@ void Boot_ArmNextChunk(void)
 
   if (gBootloaderStates == IMAGE)
   {
-    if (Boot_ArmRx(gBootloaderData.DmaBuffer, (uint16_t)sizeof(gBootloaderData.DmaBuffer)))
+    if (Boot_ArmRx(gBootloaderData.DmaBuffer, gRxArmedLen))
     {
       BOOT_DIAG_CHUNK_ARMED(idx);
     }

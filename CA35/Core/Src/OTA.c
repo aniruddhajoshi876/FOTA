@@ -250,6 +250,10 @@ int main()
           }
 
         }
+        if (writeIdx == 51200)
+        {
+          puts("Last Chunk");
+        }
 				st = write(fd, &ImageBuffer[writeIdx], (ImageSize - writeIdx > 256) 
         ? 256 : (ImageSize - writeIdx));
 

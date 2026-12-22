@@ -255,7 +255,7 @@ void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
 	{
 		if (gBootloaderStates == IMAGE)
 		{
-			uint16_t bytesReceived = RX_BUF_SIZE - __HAL_DMA_GET_COUNTER(huart->hdmarx);
+			uint16_t bytesReceived = sizeof(gBootloaderData.DmaBuffer) - __HAL_DMA_GET_COUNTER(huart->hdmarx);
 			IncrementIndex(bytesReceived);
 			Boot_ArmNextChunk();
 		}

@@ -51,9 +51,9 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
-extern volatile BootloaderState gBootloaderStates;
-extern BootloaderData gBootloaderData;
-extern volatile uint32_t ImageSize;
+//extern volatile BootloaderState gBootloaderStates;
+//extern BootloaderData gBootloaderData;
+//extern volatile uint32_t ImageSize;
 
 
 extern volatile bool RxReady;   /* set by HAL_UART_RxCpltCallback (usart.c) */

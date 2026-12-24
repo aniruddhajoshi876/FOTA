@@ -18,7 +18,6 @@
   */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
-#include <boot_diag.h>
 #include "usart.h"
 
 /* USER CODE BEGIN 0 */

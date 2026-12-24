@@ -15,6 +15,7 @@
 #include "crc.h"
 #include "usart.h"
 #include <stdio.h>
+#include <stdlib.h>
 
 
 #define BOOTLOADER_ID		      (0x01)
@@ -30,6 +31,9 @@
 #define BANK_B_START_ADDRESS	  0x08040000U
 #define BANK_B_RESET_VTOR 		  BANK_B_START_ADDRESS + 4U
 
+#define BankA (TAMP->BKP10R)
+#define BankB (TAMP->BKP11R)
+
 
 typedef enum
 {
@@ -44,7 +48,7 @@ typedef enum
 typedef struct
 {
 	volatile uint8_t ImageSize[4];
-	__attribute__((aligned(8))) uint8_t ImageBuffer[MAX_BUFFER_SIZE];
+	__attribute__((aligned(8))) uint8_t* ImageBuffer;
 	volatile uint8_t ExpectedCRC[4];
 	volatile uint32_t ImageIdx;
 	volatile bool ImageComplete;
@@ -52,6 +56,12 @@ typedef struct
 	volatile uint16_t readIdx;
 	volatile uint16_t wrapCount;
 } BootloaderData;
+
+typedef enum
+{
+	PENDING=0U,
+	CONFIRMED=1U
+}BankStatus;
 
 /* Shared between main() and the USART1 callbacks (defined in main.c). */
 extern volatile BootloaderState gBootloaderStates;
@@ -61,6 +71,7 @@ extern volatile uint32_t ImageSize;
 void runBootloader();
 void AcquireNewImage(void);
 void jump_to_prev_application(uint32_t iAppStartAdr, uint32_t iAppResetVtor);
+
 
 
 #endif /* INC_BOOTLOADER_H_ */

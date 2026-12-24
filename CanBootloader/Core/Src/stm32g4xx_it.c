@@ -23,6 +23,7 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "boot_diag.h"
+#include "bootloader.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -94,6 +95,7 @@ void HardFault_Handler(void)
 {
   /* USER CODE BEGIN HardFault_IRQn 0 */
   BOOT_DIAG_FAULT_ENTRY(1);   /* BOOT_FAULT_HARD, does not return */
+
 
   /* USER CODE END HardFault_IRQn 0 */
   while (1)

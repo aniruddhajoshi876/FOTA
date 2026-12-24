@@ -21,6 +21,7 @@
 #include "crc.h"
 #include "dma.h"
 #include "fdcan.h"
+#include "iwdg.h"
 #include "tim.h"
 #include "usart.h"
 #include "gpio.h"
@@ -57,7 +58,6 @@
 
 
 extern volatile bool RxReady;   /* set by HAL_UART_RxCpltCallback (usart.c) */
-
 
 /* USER CODE END PV */
 
@@ -107,14 +107,39 @@ int main(void)
   MX_USART1_UART_Init();
   MX_CRC_Init();
   MX_TIM1_Init();
+  MX_IWDG_Init();
   /* USER CODE BEGIN 2 */
   HAL_TIM_Base_Start_IT(&htim1);
+
+  __HAL_RCC_PWR_CLK_ENABLE();
+  __HAL_RCC_RTCAPB_CLK_ENABLE();
+  HAL_PWR_EnableBkUpAccess();
 
   SEGGER_RTT_Init();
   BootDiag_Init();        /* SystemView (bare-metal config), MPU stack guard */
   printf("CanBootloader started (build " __DATE__ " " __TIME__ ")\n"); /* after Init: also reaches SystemView */
   BootDiag_StateChange((uint32_t)gBootloaderStates, (uint32_t)gBootloaderStates, 0u); /* initial state */
 
+//  if (TAMP->BKP0R == 1U)
+
+  if (__HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST) != RESET)
+  {
+	  	if (BankB == CONFIRMED)
+		{
+		  printf("Enter Bank B\r\n");
+		  jump_to_prev_application(BANK_B_START_ADDRESS, BANK_B_RESET_VTOR);
+
+		}
+
+	    if (BankA == CONFIRMED)
+	    {
+	    	printf("Enter Bank A\r\n");
+	    	jump_to_prev_application(BANK_A_START_ADDRESS, BANK_A_RESET_VTOR);
+	    }
+  }
+
+  __HAL_RCC_CLEAR_RESET_FLAGS();
+  HAL_IWDG_Refresh(&hiwdg);
   if (TAMP->BKP0R == 1U)
   {
 	  printf("Enter Bank A\r\n");
@@ -179,9 +204,10 @@ void SystemClock_Config(void)
   /** Initializes the RCC Oscillators according to the specified parameters
   * in the RCC_OscInitTypeDef structure.
   */
-  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI;
+  RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI|RCC_OSCILLATORTYPE_LSI;
   RCC_OscInitStruct.HSIState = RCC_HSI_ON;
   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+  RCC_OscInitStruct.LSIState = RCC_LSI_ON;
   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_NONE;
   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
   {

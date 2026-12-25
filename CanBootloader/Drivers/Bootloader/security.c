@@ -51,3 +51,18 @@ bool Boot_ECDSA_Verify(const uint8_t publicKey[64],
     int wStatus = uECC_verify(publicKey, hash, 32U, signature, wCurve);
     return (wStatus == 1);
 }
+
+bool Boot_AuthenticateImage(const uint8_t *image,
+                            uint32_t size,
+                            const uint8_t signature[64])
+{
+    uint8_t wHash[32];
+
+    /* Only verify the signature if the image was hashed successfully. */
+    if (signature == NULL || !Boot_SHA256(image, size, wHash))
+    {
+        return false;
+    }
+
+    return Boot_ECDSA_Verify(gPublicKey, wHash, signature);
+}

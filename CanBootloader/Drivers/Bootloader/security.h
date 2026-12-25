@@ -14,4 +14,9 @@ bool Boot_ECDSA_Verify(const uint8_t publicKey[64],
                       const uint8_t hash[32],
                       const uint8_t signature[64]);
 
+/* Authenticate the image with the embedded public key and raw r || s signature. */
+bool Boot_AuthenticateImage(const uint8_t *image,
+                            uint32_t size,
+                            const uint8_t signature[64]);
+
 #endif /* INC_SECURITY_H_ */

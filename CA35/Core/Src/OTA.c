@@ -13,6 +13,7 @@
 #include <fcntl.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include "../Inc/firmware_sign.h"
 
 static int fd;
 
@@ -101,10 +102,10 @@ int ConfigureUart(int iFd)
 }
 
 
-static uint8_t buffer_crc[4];
+static int buffer_crc[4];
 static int ImageSize=0;
 uint8_t* ImageBuffer = NULL;
-
+static uint8_t ImageSignature[64];
 void CalculateCrc(void)
 {
     uint32_t crc = 0xFFFFFFFFU;
@@ -128,7 +129,7 @@ void CalculateCrc(void)
     buffer_crc[0] = (uint8_t)crc;
 }
 
-int fill_buffer_and_crc()
+int fill_buffer_and_sig()
 {
   /*
     - open file
@@ -159,7 +160,8 @@ int fill_buffer_and_crc()
     return 1;
   }
 
-  CalculateCrc();
+  Firmware_Sign(ImageBuffer, ImageSize, ImageSignature);
+
   return 0;
 }
 
@@ -167,7 +169,7 @@ int main()
 {
     int fd, st;
 
-    (void)fill_buffer_and_crc();
+    (void)fill_buffer_and_sig();
 
     //opens uart for i/o and not the controlling terminal. just a serial port
     if ((fd = open("/dev/ttySTM3", O_RDWR | O_NOCTTY)) == -1) {
@@ -218,15 +220,15 @@ int main()
         }
       }
 
-      uint8_t crc_ack[4];
+      uint8_t signature_ack[sizeof(ImageSignature)];
       while (1)
       {
-        write(fd, buffer_crc, sizeof(buffer_crc));
-        read(fd, crc_ack, sizeof(crc_ack));
+        write(fd, ImageSignature, sizeof(ImageSignature));
+        read(fd, signature_ack, sizeof(signature_ack));
 
-        if (!memcmp(crc_ack, buffer_crc, sizeof(buffer_crc)))
+        if (memcmp(signature_ack, ImageSignature, sizeof(ImageSignature)) == 0)
         {
-          puts("Expected CRC received");
+          puts("Expected Signature received");
           break;
         }
       }

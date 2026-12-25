@@ -15,14 +15,14 @@
  * Only use signature on success. It contains big-endian r || s.
  */
 static inline bool Firmware_Sign(const uint8_t *firmware, uint32_t size,
-                                 const char *keyPath, uint8_t signature[64])
+                                 uint8_t signature[64])
 {
-    if (!firmware || !size || !keyPath || !signature)
+    if (!firmware || !size || !signature)
     {
         return false;
     }
 
-    FILE *file = fopen(keyPath, "rb");
+    FILE *file = fopen("/root/FOTA/private.pem", "rb");
     if (!file)
     {
         return false;

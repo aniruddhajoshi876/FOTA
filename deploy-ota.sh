@@ -30,6 +30,7 @@ echo "===== BUILDING OTA DEBUG ====="
         "$source_file" \
         $LDFLAGS \
         -lsocketcan \
+        -lcrypto \
         -o "$executable"
 )
 

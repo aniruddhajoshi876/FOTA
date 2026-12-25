@@ -124,6 +124,7 @@ int main(void)
 
   if (__HAL_RCC_GET_FLAG(RCC_FLAG_IWDGRST) != RESET)
   {
+	  printf("Watchdog Reset\r\n");
 	  	if (BankB == CONFIRMED)
 		{
 		  printf("Enter Bank B\r\n");
